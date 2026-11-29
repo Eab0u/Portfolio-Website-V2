@@ -7,6 +7,7 @@ const CONTROLS = [
   ["Mouse", "Move the pointer to tilt the view and light the nearby islands."],
   ["Crystal", "Click or tap the hero crystal to squash it."],
   ["Hello", "Press the hello pill, top left, to greet in another language."],
+  ["Windows", "About, contact and projects open small windows: who Rahul is, how to reach him, and what he built."],
   ["Touch", "Tap the buttons to open windows."],
   ["Keyboard", "Tab to move between buttons, Enter to open, Esc to close a window."],
 ];
