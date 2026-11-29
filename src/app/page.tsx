@@ -4,6 +4,7 @@ import Letterbox from "@/components/Letterbox";
 import Preloader from "@/components/Preloader";
 import HelloPill from "@/components/HelloPill";
 import HelpButton from "@/components/HelpButton";
+import ContactButton from "@/components/ContactButton";
 import AboutButton from "@/components/AboutButton";
 import ProjectsButton from "@/components/ProjectsButton";
 import SettingsButton from "@/components/SettingsButton";
@@ -25,6 +26,7 @@ export default function Home() {
       <CursorDot />
       <HelloPill />
       <HelpButton />
+      <ContactButton />
       <AboutButton />
       <ProjectsButton />
       <SettingsButton />

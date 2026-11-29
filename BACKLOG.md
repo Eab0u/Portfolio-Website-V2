@@ -243,7 +243,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Show experience entries on the `/timeline` route as a career strip above the snapshots
 - [x] Add a Projects `WindowPanel` listing project cards from `content/projects.ts` (hide link buttons when a link is null) (Needs: WindowPanel)
 - [ ] Add a project detail view inside the Projects window
-- [ ] Add a Contact `WindowPanel` with email and social links (Needs: WindowPanel)
+- [x] Add a Contact `WindowPanel` with email and social links (Needs: WindowPanel)
 - [ ] Add a Tools list (React, Three.js, TypeScript, AI agents) to About
 - [ ] Add an "Adept Systems" highlight card to About
 - [ ] Add a Credits `WindowPanel` with an attributions section (Needs: WindowPanel)
