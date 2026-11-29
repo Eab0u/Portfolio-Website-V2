@@ -3,6 +3,7 @@
 import { usePanel } from "@/context/PanelContext";
 import WindowPanel from "./WindowPanel";
 import { profile } from "../../content/profile";
+import { experience } from "../../content/experience";
 
 const skillRows = [
   ["Languages", profile.skills.languages],
@@ -42,6 +43,18 @@ export default function AboutButton() {
                 <dd className="inline opacity-80">{profile.interests.join(" · ")}</dd>
               </div>
             </dl>
+            <h2 className="pt-1 font-mono text-xs text-[var(--accent)]">Experience</h2>
+            <ul className="space-y-2">
+              {experience.map((e) => (
+                <li key={`${e.org}-${e.title}`}>
+                  <p className="font-medium">{e.title}</p>
+                  <p className="text-xs opacity-70">
+                    {e.org} · {e.start ? `${e.start} to ` : ""}
+                    {e.end}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         </WindowPanel>
       )}
