@@ -43,13 +43,13 @@ export default function AboutButton() {
                 <dd className="inline opacity-80">{profile.interests.join(" · ")}</dd>
               </div>
             </dl>
-            <h2 className="pt-1 font-mono text-xs text-[var(--accent)]">Experience</h2>
+            <h2 className="mt-4 border-t border-white/10 pt-3 font-mono text-sm text-[var(--accent)]">Experience</h2>
             <ul className="space-y-2">
               {experience.map((e) => (
                 <li key={`${e.org}-${e.title}`}>
                   <p className="font-medium">{e.title}</p>
                   <p className="text-xs opacity-70">
-                    {e.org} · {e.start ? `${e.start} to ` : ""}
+                    {e.org}{e.place ? `, ${e.place}` : ""} · {e.start ? `${e.start} to ` : ""}
                     {e.end}
                   </p>
                 </li>

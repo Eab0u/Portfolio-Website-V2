@@ -147,3 +147,14 @@ Newest entries at the bottom.
 - style: header pill glows follow the accent color (code approved, artist 7.50 change mode). Deploy status checked after push.
 - Skipped: Priority (model) tickets (same as earlier runs), stale tickets (Hub click glow, Ring island variety), tram track retry, Clouds merge (per step emissive cannot survive one vertex colored material). No rate-limit stop.
 - Notes: `npm run check` printed a Next upgrade notice on every other run and passed on retry; the notice's upgrade command was not run. The checkout was a detached HEAD, so `main` was re-pointed before pushing.
+
+## 2026-11-28 (run started 21:29 ET, planned 7, made 7)
+- style: preloader gem glow follows the accent color (code approved; artist skipped, default mint looks identical). Deploy success.
+- feat: About window with bio, skills and interests (code approved; artist rejected once for the pill overlapping Projects and a mid-scramble title in the shot, fixed with right-80 and a longer wait, then 7.67 change mode). Deploy success.
+- feat: experience list in the About window (code approved, artist 7.50). Deploy success.
+- feat: Contact window with GitHub and LinkedIn, email hidden while null (code approved, artist 7.67; added rel noopener and tighter pill gap). Deploy success.
+- docs: help panel lists the About, Contact and Projects windows (code approved, text only). Deploy success.
+- style: focus ring and hover lift on timeline and credits back links (code approved, no artist: class-only). Deploy status checked after push.
+- style: About window Experience heading divider and place next to org (code approved, artist 7.88).
+- Skipped: Priority (model) tickets (same as earlier runs), stale tickets, tram track retry, "Adept Systems" card (not in content/, would be invented). The Tools list ticket is already covered by the About window Tools row.
+- Notes: `npm run check` failed on the Next upgrade notice about every other run and passed on retry. Checkout was a detached HEAD again; `main` was re-pointed with `git checkout -B main` before pushing. No rate-limit stop.
