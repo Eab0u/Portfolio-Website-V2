@@ -4,6 +4,7 @@ import Letterbox from "@/components/Letterbox";
 import Preloader from "@/components/Preloader";
 import HelloPill from "@/components/HelloPill";
 import HelpButton from "@/components/HelpButton";
+import AboutButton from "@/components/AboutButton";
 import ProjectsButton from "@/components/ProjectsButton";
 import SettingsButton from "@/components/SettingsButton";
 import ScrambleText from "@/components/ScrambleText";
@@ -24,6 +25,7 @@ export default function Home() {
       <CursorDot />
       <HelloPill />
       <HelpButton />
+      <AboutButton />
       <ProjectsButton />
       <SettingsButton />
       <header className="pointer-events-none absolute inset-x-0 bottom-12 text-center">
