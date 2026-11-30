@@ -158,3 +158,8 @@ Newest entries at the bottom.
 - style: About window Experience heading divider and place next to org (code approved, artist 7.88).
 - Skipped: Priority (model) tickets (same as earlier runs), stale tickets, tram track retry, "Adept Systems" card (not in content/, would be invented). The Tools list ticket is already covered by the About window Tools row.
 - Notes: `npm run check` failed on the Next upgrade notice about every other run and passed on retry. Checkout was a detached HEAD again; `main` was re-pointed with `git checkout -B main` before pushing. No rate-limit stop.
+
+## 2026-11-29 (run started 21:28 ET, planned 1, made 1)
+- feat: market island, coral island at upper right (code approved, artist 7.50 change mode). Deploy status checked after push.
+- Skipped: Review tickets (not on the Food theme), tram track. Minor note: island may crop at narrow aspect ratios, same as FootballIsland. No rate-limit stop.
+- Notes: `npm run check` printed a Next upgrade prompt on the first try (ignored) and passed on retry. Checkout was a detached HEAD; `main` re-pointed before pushing.

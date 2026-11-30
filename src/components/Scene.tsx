@@ -19,6 +19,7 @@ import HubPines from "./scene/HubPines";
 import Island from "./scene/Island";
 import ModelErrorBoundary from "./ModelErrorBoundary";
 import IslandRing from "./IslandRing";
+import MarketIsland from "./MarketIsland";
 import MountainRow from "./MountainRow";
 import PointerLight from "./PointerLight";
 import Particles from "./Particles";
@@ -92,6 +93,9 @@ export default function Scene() {
             <RacingIsland />
             <Guarded>
               <FootballIsland />
+            </Guarded>
+            <Guarded>
+              <MarketIsland />
             </Guarded>
           </Satellites>
           <Sun />

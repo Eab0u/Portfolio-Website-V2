@@ -25,7 +25,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Tram track, new approach (replaces the old ellipse): a low flat ribbon loop lying on the plane under the ring islands (`PALETTE.night`, offWhite edge), at most 12 instanced sleepers, kept clear of the sun and crystal island; check the hero shot reads it as a loop. Only after the Food theme tickets that fit are done
 
 ## Week of 2026-11-30 theme: Food culture, a night market block (generic stalls and dishes, no brands, no signage text)
-- [ ] Market island: add a `MarketIsland` component (island.glb tinted `PALETTE.coral` via `useTintedIsland`, scale about 0.3) at a free ring spot the camera sees from above; read `IslandRing` positions first, own bob phase, still when reduced motion, in its own `Guarded`
+- [x] Market island: add a `MarketIsland` component (island.glb tinted `PALETTE.coral` via `useTintedIsland`, scale about 0.3) at a free ring spot the camera sees from above; read `IslandRing` positions first, own bob phase, still when reduced motion, in its own `Guarded`
 - [ ] (Needs: Market island) Stall: one procedural `Stall` component, a box counter in `PALETTE.sand`, four thin posts and a striped awning of 5 flat slabs alternating `coral` and `offWhite`; place two on the island, sharing its bob
 - [ ] (Needs: Stall) Lantern string: a row of 7 instanced small octahedron lanterns (`PALETTE.sun`, emissive, slight sway) strung between the stalls on a thin offWhite line; static under reduced motion
 - [ ] (Needs: Stall) Steam: 10 instanced offWhite shards rising from each stall counter, fading over 2 s, one `useFrame`, off under reduced motion
