@@ -6,6 +6,16 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 
 **Current theme: Food culture, a night market block of colorful stalls with steam and lanterns (week of 2026-11-30). Procedural and code-first. Public transit is parked until the tram track has a new approach; Racing stays open under Priority.**
 
+## Review 2026-11-29 (visual review, small, do after Priority)
+- [ ] Bump: the 2026-11-16 "Preloader ritual" ticket (percent counter then Start pill) is the biggest gap to the brief and has waited three reviews; do it before other polish tickets
+- [ ] Far mountains: tint the `MountainRow` cones from near-black grey to `PALETTE.night` blended 30 percent toward `PALETTE.violet` (or the nearest purple in the palette), with a thin `PALETTE.mint` rim light on the top face; colors only, then one desktop shot to confirm they read as indigo, not grey
+- [ ] Bottom right cloud: move the cloud that overlaps the title at 1280 px about 1.5 units right and down (or scale 0.85) so it clears the tagline; check 1280 and 390 px shots
+- [ ] Sky band: add a faint `PALETTE.violet` gradient to the top 25 percent of the background so the sky above the stars is not a flat near-black band (CSS or background color only)
+- [ ] Ring island cursor: use `useCursor` pointer on hovered ring islands so they read as clickable (cursor only, no new motion, skipped nowhere)
+- [ ] Timeline thumbnails: add `loading="lazy"` and `width`/`height` to the snapshot images so the grid does not shift, and give each card a visible focus ring
+- [ ] Credits: add one line to `/credits` listing the Draco decoder and each GLB size in KB, from real file sizes only
+- [ ] Hero hint: after 6 s of no input show a small mono "move to look around" line under the tagline that fades out on the first pointer move; hidden under reduced motion
+
 ## Review 2026-11-29 (code review fixes, small, do after Priority)
 - [ ] Reduced motion: in `HubHover` skip setting the click time for `HubBurst` (or return early in `HubBurst`) when reduced motion is on, so the shards do not fly; take one 390 px shot to confirm the pop still works
 - [ ] Palette hygiene: replace the hex shadows in `WindowPanel` (`#2f1f8a66`, `#f4f1ea40`) and `#0a0b10` in `ModelPreviewScene` with CSS variable or `PALETTE` based values (colors only, no layout change)
