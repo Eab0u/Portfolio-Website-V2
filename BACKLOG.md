@@ -4,12 +4,28 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done, `[!]` blocked (reason after i
 Each ticket is ONE small problem (about 30 to 50 changed lines). Take the top unchecked ticket that fits the current theme. If none fit, take the top unchecked ticket. Reviewers add new tickets at the top.
 Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before planning new tickets.
 
-**Current theme: Public transit, a low-poly tram line looping the islands (week of 2026-11-23). Procedural and code-first, so it does not depend on the stalled model loop. Football is parked until its pitch deck is unblocked; Racing stays open under Priority.**
+**Current theme: Food culture, a night market block of colorful stalls with steam and lanterns (week of 2026-11-30). Procedural and code-first. Public transit is parked until the tram track has a new approach; Racing stays open under Priority.**
+
+## Review 2026-11-29 (code review fixes, small, do after Priority)
+- [ ] Reduced motion: in `HubHover` skip setting the click time for `HubBurst` (or return early in `HubBurst`) when reduced motion is on, so the shards do not fly; take one 390 px shot to confirm the pop still works
+- [ ] Palette hygiene: replace the hex shadows in `WindowPanel` (`#2f1f8a66`, `#f4f1ea40`) and `#0a0b10` in `ModelPreviewScene` with CSS variable or `PALETTE` based values (colors only, no layout change)
+- [ ] Fix the Next build notice that fails the first `npm run check`: bump `next` (and `eslint-config-next` if it must match) to the patched version the notice names. This ticket explicitly allows that dependency change; keep the diff to `package.json` and the lockfile
+- [ ] Docs only: in `AUTOPILOT.md` build run section add "start with `git fetch origin && git checkout -B main origin/main`" (runs keep ending on a detached HEAD) and quote the exact commit trailer `Co-Authored-By: Claude <noreply@anthropic.com>`
+- [ ] Chore: set `rules.run_time_et` in `.autopilot/state.json` to "about 21:30" to match the real run time
+- [ ] Tram track, new approach (replaces the old ellipse): a low flat ribbon loop lying on the plane under the ring islands (`PALETTE.night`, offWhite edge), at most 12 instanced sleepers, kept clear of the sun and crystal island; check the hero shot reads it as a loop. Only after the Food theme tickets that fit are done
+
+## Week of 2026-11-30 theme: Food culture, a night market block (generic stalls and dishes, no brands, no signage text)
+- [ ] Market island: add a `MarketIsland` component (island.glb tinted `PALETTE.coral` via `useTintedIsland`, scale about 0.3) at a free ring spot the camera sees from above; read `IslandRing` positions first, own bob phase, still when reduced motion, in its own `Guarded`
+- [ ] (Needs: Market island) Stall: one procedural `Stall` component, a box counter in `PALETTE.sand`, four thin posts and a striped awning of 5 flat slabs alternating `coral` and `offWhite`; place two on the island, sharing its bob
+- [ ] (Needs: Stall) Lantern string: a row of 7 instanced small octahedron lanterns (`PALETTE.sun`, emissive, slight sway) strung between the stalls on a thin offWhite line; static under reduced motion
+- [ ] (Needs: Stall) Steam: 10 instanced offWhite shards rising from each stall counter, fading over 2 s, one `useFrame`, off under reduced motion
+- [ ] (Needs: Stall) Stall hover: hovering a stall sets pointer cursor and brightens its awning 0.3 over 0.2 s; a click makes a small `Html` pill read "Fresh" with a 3 s fade (plain text, no brands)
+- [ ] (model) Noodle bowl (`bowl.glb`): a faceted bowl in `PALETTE.coral` and `offWhite` with a heap of sun colored noodle ridges, a mint garnish and two chopsticks, under 3k triangles, no printing or logos, to sit on a stall counter
+- [ ] (model) Dumpling steamer stack (`steamer.glb`): three stacked faceted bamboo trays in `PALETTE.sand` tones with a mint lid, a tiny glowing sun lamp on top, under 3k triangles, generic, no marks
+- [ ] Help panel: add one line for the market ("hover the stalls for a snack")
 
 ## Review 2026-11-22 (visual review, small, do after Priority)
-- [ ] Hub click glow: cap the emissive pulse at about 0.6 intensity and tint it `PALETTE.mint` so the grass and rim stay readable instead of washing to white (one constant plus a clamp)
 - [x] Crystal hover: when the pointer is over the crystal island, ramp its emissive up 0.3 over 0.2 s and use `useCursor` pointer; ease back on leave; skipped under reduced motion
-- [ ] Ring island variety: give each ring island a distinct scale (0.8 to 1.2) and a tint from `PALETTE` so no two neighbours match (data change in `IslandRing`, no new meshes)
 - [x] Ring island hover: hovered ring islands lift 0.08 and tilt 3 degrees toward the cursor, then settle; reuse the existing bob group
 - [x] Far layer: add one distant row of 5 dark `PALETTE.night` faceted mountain cones low in the sky behind the ring with a slow parallax of 0.02 on pointer move, one instanced mesh
 - [x] Sky top gradient: add a soft `PALETTE.violet` band at the top of the sky gradient in `globals.css` so the dark top reads as dusk, not a flat fill
