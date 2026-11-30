@@ -46,5 +46,17 @@
     "summary": "",
     "caption": "Pines, a football island, stars and a credits card.",
     "deploymentUrl": null
+  },
+  {
+    "week": 6,
+    "date": "2026-11-30",
+    "image": "/snapshots/week-06.png",
+    "sha": "57ecb78",
+    "commits": 22,
+    "added": 618,
+    "removed": 85,
+    "summary": "",
+    "caption": "",
+    "deploymentUrl": null
   }
 ]
