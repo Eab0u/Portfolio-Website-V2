@@ -13,13 +13,13 @@
   },
   "weekly_cap": 50,
   "week_start": "2026-11-30",
-  "week_commits": 1,
+  "week_commits": 2,
   "plan": [
     {
       "date": "2026-11-30",
       "commits": 2,
-      "status": "pending",
-      "made": 1
+      "status": "done",
+      "made": 2
     },
     {
       "date": "2026-12-01",

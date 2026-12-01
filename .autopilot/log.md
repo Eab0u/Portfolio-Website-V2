@@ -163,3 +163,9 @@ Newest entries at the bottom.
 - feat: market island, coral island at upper right (code approved, artist 7.50 change mode). Deploy status checked after push.
 - Skipped: Review tickets (not on the Food theme), tram track. Minor note: island may crop at narrow aspect ratios, same as FootballIsland. No rate-limit stop.
 - Notes: `npm run check` printed a Next upgrade prompt on the first try (ignored) and passed on retry. Checkout was a detached HEAD; `main` re-pointed before pushing.
+
+## 2026-11-30 (run started 21:28 ET, planned 2, made 2)
+- feat: two striped stalls on the market island (code approved; artist rejected twice at 4.83 and 7.00 on contradicting tilt notes, then 7.50 change mode after the awning was kept tilted up toward the low camera). Deploy success.
+- feat: lantern string between the stalls (artist 7.67 change mode; code rejected once for lanterns floating below the line, fixed with a fixed hang offset, then approved). Deploy status checked after push.
+- Skipped: Priority (model) tickets (same as earlier runs), Review tickets (not on the Food theme), tram track.
+- Notes: first commit trailer used the Sonnet 5.5 form from the harness reminder instead of the CLAUDE.md `Co-Authored-By: Claude <noreply@anthropic.com>`; fixed from commit 2 on. `npm run check` printed the Next upgrade notice and needed a retry; the notice command was not run. A stale `next start` on port 3000 served old chunks until killed. No rate-limit stop.
