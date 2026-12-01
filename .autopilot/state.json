@@ -12,44 +12,38 @@
     "run_time_et": "about 22:40 nightly"
   },
   "weekly_cap": 50,
-  "week_start": "2026-11-23",
-  "week_commits": 20,
+  "week_start": "2026-11-30",
+  "week_commits": 1,
   "plan": [
     {
-      "date": "2026-11-23",
-      "commits": 1,
-      "status": "done",
+      "date": "2026-11-30",
+      "commits": 2,
+      "status": "pending",
       "made": 1
     },
     {
-      "date": "2026-11-25",
-      "commits": 3,
-      "status": "done",
-      "made": 3
+      "date": "2026-12-01",
+      "commits": 5,
+      "status": "pending",
+      "made": 0
     },
     {
-      "date": "2026-11-26",
-      "commits": 4,
-      "status": "done",
-      "made": 4
+      "date": "2026-12-02",
+      "commits": 5,
+      "status": "pending",
+      "made": 0
     },
     {
-      "date": "2026-11-27",
-      "commits": 4,
-      "status": "done",
-      "made": 4
-    },
-    {
-      "date": "2026-11-28",
+      "date": "2026-12-04",
       "commits": 7,
-      "status": "done",
-      "made": 7
+      "status": "pending",
+      "made": 0
     },
     {
-      "date": "2026-11-29",
-      "commits": 1,
-      "status": "done",
-      "made": 1
+      "date": "2026-12-05",
+      "commits": 10,
+      "status": "pending",
+      "made": 0
     }
   ]
 }
