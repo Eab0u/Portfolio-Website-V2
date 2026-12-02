@@ -4,7 +4,7 @@ import { setSeed, rnd, rr } from "../lib/rng.mjs";
 import { V, Soup } from "../lib/soup.mjs";
 import { band, fan } from "../lib/rings.mjs";
 import { extrude, rect, circle } from "../lib/extrude.mjs";
-import { C, P, HI, CLIFF, SNOW2, STONE, VHI, VIOLET, GARNET, STAND } from "./palette.mjs";
+import { C, P, HI, CLIFF, CLIFFU, SNOW, SNOW2, STONE, VHI, VIOLET, GARNET, STAND, FLAGS, WHITE, POLE, CORAL, VIOLETL, VIOLETD, SUNS, CREAM } from "./palette.mjs";
 export { rnd, rr, V, band, fan, extrude, rect, circle };
 
 setSeed(20261109);
@@ -13,21 +13,36 @@ export const main = new Soup(HI);
 export const paint = new Soup();
 export const lamp = new Soup();
 export const glow = new Soup();
-export const ember = new Soup(); // coral spikes and tip, with a faint coral glow so their shade side stays coral
+// Off-white parts (kerbs, barrier, white flags) share a cream-glow mesh, so the fill light cannot grey them;
+// mint posts get a mint-glow mesh. Flags are double-sided: coral and sun flags (and sun-yellow trims, which
+// go olive in plain light) share a warm-glow mesh.
+export const cream = new Soup(), mint = new Soup(), flagsWarm = new Soup();
+export const flag = (a, b, t, k) => {
+  const soup = k % 3 === 2 ? cream : flagsWarm, c = FLAGS[k % 3];
+  soup.tri(a, b, t, c, V(0, 0, 1)); soup.tri(a, b, t, c, V(0, 0, -1));
+};
+export const ember = new Soup(); // coral spikes, tip and kerbs, with a faint coral glow so their shade side stays coral
 // Underside bands in their own meshes, each with a soft same-hue glow: the scene's ice fill light would
 // otherwise turn the ice wall denim, the strata indigo and the sand brown on the faces it reaches.
 export const wall = new Soup(), strata = new Soup(HI), stone = new Soup(HI);
+// Sun-facing upper-band faces take the warm cream step (red above blue); they go to their own mesh with a
+// warm glow, since the cool fill light turns a cream albedo grey.
+export const wallWarm = new Soup();
+const wallTri = wall.tri.bind(wall);
+wall.tri = (a, b, c, color, out) => (color.r > color.b ? wallWarm.tri(a, b, c, color, out) : wallTri(a, b, c, color, out));
 // Garnet trim and the grandstand walls get the same treatment (garnet goes near-black, sand goes tan).
 export const accent = new Soup(), stand = new Soup();
-const ROUTE = new Map([[CLIFF, wall], [SNOW2, wall], [STONE, stone], [VHI, strata], [VIOLET, strata], [GARNET, accent], [STAND, stand]]);
+const ROUTE = new Map([[CLIFF, wall], [CLIFFU, wall], [SNOW, wall], [SNOW2, wall], [STONE, stone], [VHI, strata], [VIOLET, strata], [VIOLETL, strata], [VIOLETD, strata], [SUNS, flagsWarm], [GARNET, accent], [STAND, stand], [CREAM, stand], [WHITE, cream], [POLE, mint], [CORAL, ember]]);
 const mainLit = main.lit.bind(main);
 main.lit = (a, b, c, set, out) => (ROUTE.get(set) ?? { lit: mainLit }).lit(a, b, c, set, out);
 // Facet play: the glow evens out shading on the glowing bands, so faces step light / mid / dark in a
 // fixed scrambled order. Pairs share a value so quads stay whole. Variants keep upward-ledge highlights.
-function facetPlay(soup, lightFn, darkFn) {
+// Sets in `skip` keep their own pattern (the cone's checkered violets).
+function facetPlay(soup, lightFn, darkFn, skip = new Set()) {
   const base = soup.lit.bind(soup), VAR = new Map();
   let k = 0;
   soup.lit = (a, b, c, set, out) => {
+    if (skip.has(set)) return base(a, b, c, set, out);
     if (!VAR.has(set)) {
       const v = [set, set.map(lightFn), set.map(darkFn)];
       if (soup.highlights.has(set)) v.forEach((s) => soup.highlights.set(s, soup.highlights.get(set)));
@@ -36,10 +51,12 @@ function facetPlay(soup, lightFn, darkFn) {
     base(a, b, c, VAR.get(set)[[0, 2, 1, 2, 0, 1, 2][(k++ >> 1) % 7]], out);
   };
 }
-// Ice wall: light steps toward bright ice, dark steps lean violet so they never read cold steel.
-facetPlay(wall, (x) => x.clone().lerp(C(P.ice), 0.5).lerp(C(P.white), 0.1), (x) => x.clone().lerp(C(P.violet), 0.14).multiplyScalar(0.72));
+// Ice wall: light steps toward bright ice, dark steps toward violet-blue #6f9fe0 so they never read steel.
+// A warm step (red above blue) only survives in the base variant, so warm lands on about a third of sun faces.
+const cool = (x, f) => (x.r > x.b ? f(CLIFF[0].clone()) : f(x.clone()));
+facetPlay(wall, (x) => cool(x, (y) => y.lerp(C(P.white), 0.1)), (x) => cool(x, (y) => y.lerp(C("#6f86e0"), 0.55).multiplyScalar(0.88)));
 // Violet strata: same-hue value steps.
-facetPlay(strata, (x) => x.clone().lerp(C(P.white), 0.14), (x) => x.clone().multiplyScalar(0.74));
+facetPlay(strata, (x) => x.clone().lerp(C(P.white), 0.14), (x) => x.clone().multiplyScalar(0.74), new Set([VIOLETL, VIOLETD]));
 export const UP = V(0, 1, 0);
 
 // Track: a stadium oval (straights of 2L along x, end radius R), centerline shifted DZ toward +z so
@@ -82,11 +99,14 @@ export function ring(key, frac, y, n, wob = 0.07) {
 }
 export const radialOut = (p) => V(p.x, -0.3, p.z);
 // Bridge ring a to ring b (a.length a multiple of b.length) with lit faces.
-export function bridge(a, b, set, outFn = radialOut) {
+// `pick(j)` may swap the set per column (checkered rows).
+export function bridge(a, b, set, outFn = radialOut, pick = () => set) {
   const step = a.length / b.length;
-  const soup = ROUTE.get(set) ?? main, face = (p, q, r) => soup.lit(p, q, r, set, outFn(V().addVectors(p, q).add(r).divideScalar(3)));
+  let cur = set;
+  const face = (p, q, r) => (ROUTE.get(cur) ?? main).lit(p, q, r, cur, outFn(V().addVectors(p, q).add(r).divideScalar(3)));
   for (let j = 0; j < b.length; j++) {
     const j1 = (j + 1) % b.length;
+    cur = pick(j);
     for (let s = 0; s < step; s++) face(a[j * step + s], a[(j * step + s + 1) % a.length], b[j]);
     face(a[(j1 * step) % a.length], b[j1], b[j]);
   }

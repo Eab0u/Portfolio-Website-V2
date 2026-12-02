@@ -10,10 +10,14 @@ export { rr, V, band, fan, ball, extrude, chamfer, circle };
 
 // Routes each face by its color step: sun-step faces to `warm`, the rest to `cool`, so the two halves
 // can carry different emissive tints (a warm tint greys the shade, a cool tint greys the sun side).
+// Colors in an optional `shadeSteps` set go to a third soup, `shade`, with its own tint.
 // A set may carry `under`: a color used only on clearly downward faces (limb and neck undersides).
 class SplitSoup extends Soup {
-  warm = new Soup(); cool = new Soup();
-  tri(a, b, c, color, out) { (this.sunSteps.has(color) ? this.warm : this.cool).tri(a, b, c, color, out); this.tris++; }
+  warm = new Soup(); cool = new Soup(); shade = new Soup();
+  tri(a, b, c, color, out) {
+    (this.sunSteps.has(color) ? this.warm : this.shadeSteps?.has(color) ? this.shade : this.cool).tri(a, b, c, color, out);
+    this.tris++;
+  }
   lit(a, b, c, set, out) {
     const n = nrm(a, b, c);
     if (out && n.dot(out) < 0) n.negate();
@@ -30,21 +34,22 @@ export const sock = new Soup();
 export const dark = new Soup();
 export const hair = new Soup();
 export const glow = new Soup();
+export const trim = new Soup();
 export const grass = new Soup();
 export const UP = V(0, 1, 0);
 export const Z = V(0, 0, 1);
 
-// Pose: running toward +x, left side at +z. Left leg forward with the knee up, right leg pushing off
-// behind with its toe on the grass; arms counter-swing (right arm forward, left arm back).
+// Pose: running toward +x, left side at +z. Left leg forward, bent and planted on the grass, right leg
+// kicked up behind with the knee bent about 90 degrees; arms counter-swing (right arm forward, left arm back).
 export const BASE_Y = 0.15;
 export const HIP = V(0.0, 1.02, 0), NECK = V(0.15, 1.6, 0), HEAD = V(0.23, 1.87, 0);
 export const LEGS = {
-  left: { hip: V(0.05, 1.0, 0.12), knee: V(0.5, 0.94, 0.15), ankle: V(0.34, 0.56, 0.15), toe: V(0.52, 0.56, 0.15) },
-  right: { hip: V(-0.05, 1.0, -0.12), knee: V(-0.22, 0.6, -0.14), ankle: V(-0.62, 0.38, -0.15), toe: V(-0.5, BASE_Y + 0.035, -0.15) },
+  left: { hip: V(0.05, 1.0, 0.12), knee: V(0.36, 0.66, 0.15), ankle: V(0.24, 0.29, 0.15), toe: V(0.45, 0.29, 0.15) },
+  right: { hip: V(-0.05, 1.0, -0.12), knee: V(-0.2, 0.62, -0.15), ankle: V(-0.52, 0.75, -0.15), toe: V(-0.6, 0.52, -0.15) },
 };
 export const ARMS = {
-  right: { sh: V(0.15, 1.51, -0.27), el: V(0.3, 1.24, -0.58), hand: V(0.27, 1.53, -0.66) },
-  left: { sh: V(0.1, 1.51, 0.27), el: V(-0.12, 1.32, 0.53), hand: V(-0.2, 1.1, 0.62) },
+  right: { sh: V(0.15, 1.51, -0.27), el: V(0.3, 1.24, -0.58), hand: V(0.33, 1.52, -0.7) },
+  left: { sh: V(0.1, 1.51, 0.27), el: V(-0.12, 1.32, 0.53), hand: V(0.04, 1.2, 0.66) },
 };
 
 // Loft: sweep profile `prof` ([u, v] points) along axis points `pts`, scaled by `sc[i]`.
@@ -69,6 +74,9 @@ export function loft(soup, pts, prof, sc, set, { side = Z, pick, caps = true } =
 // A round tube from a to b with n sides, radius ra at a and rb at b.
 export const tube = (soup, a, b, ra, rb, set, opts = {}) =>
   extrude(soup, a, b, circle(ra, opts.n ?? 6, opts.k ?? 0.5), set, { scaleB: rb / ra, ...opts });
+
+// A chamfered block bridging two limb segments (knee, elbow), so joints read as bevelled corners.
+export const joint = (soup, a, b, size, set) => extrude(soup, a, b, chamfer(size, size, size * 0.3), set, { side: Z });
 
 // Geosphere: icosahedron subdivided `div` times, radius r, stretched by `sy`. Calls emit(a, b, c, dir)
 // for each face, where dir is the face centroid's unit direction from the center (before stretch).
