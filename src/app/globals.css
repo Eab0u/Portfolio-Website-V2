@@ -39,6 +39,8 @@ body {
 
 /* Sub-page shards: faint triangles that rise slowly and turn. Hidden under reduced motion. */
 .shard { position: absolute; bottom: -8%; width: 0; height: 0; border-style: solid; border-color: transparent; opacity: 0.35; animation: shard-rise linear infinite; }
+@keyframes stall-pill { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+.stall-pill { animation: stall-pill 3s forwards; }
 @keyframes shard-rise { to { transform: translateY(-115dvh) rotate(200deg); } }
 @media (prefers-reduced-motion: reduce) { .shard { display: none; } }
 
