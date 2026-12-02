@@ -51,7 +51,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] (Needs: Stall) Stall hover: hovering a stall sets pointer cursor and brightens its awning 0.3 over 0.2 s; a click makes a small `Html` pill read "Fresh" with a 3 s fade (plain text, no brands)
 - [ ] (model) Noodle bowl (`bowl.glb`): a faceted bowl in `PALETTE.coral` and `offWhite` with a heap of sun colored noodle ridges, a mint garnish and two chopsticks, under 3k triangles, no printing or logos, to sit on a stall counter
 - [ ] (model) Dumpling steamer stack (`steamer.glb`): three stacked faceted bamboo trays in `PALETTE.sand` tones with a mint lid, a tiny glowing sun lamp on top, under 3k triangles, generic, no marks
-- [ ] Help panel: add one line for the market ("hover the stalls for a snack")
+- [x] Help panel: add one line for the market ("hover the stalls for a snack")
 
 ## Review 2026-11-22 (visual review, small, do after Priority)
 - [x] Crystal hover: when the pointer is over the crystal island, ramp its emissive up 0.3 over 0.2 s and use `useCursor` pointer; ease back on leave; skipped under reduced motion
