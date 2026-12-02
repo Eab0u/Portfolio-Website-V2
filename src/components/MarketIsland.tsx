@@ -9,6 +9,7 @@ import { PALETTE } from "@/lib/palette";
 import { useTintedIsland } from "@/hooks/useTintedIsland";
 import Stall from "./Stall";
 import LanternString from "./LanternString";
+import Steam from "./Steam";
 
 const BASE: [number, number, number] = [5.3, 1.2, -1];
 
@@ -28,6 +29,7 @@ export default function MarketIsland() {
       <Stall position={[-0.4, 0.14, 0.14]} rotation={[0, 0.45, 0]} scale={0.62} />
       <Stall position={[0.38, 0.14, 0.02]} rotation={[0, -0.5, 0]} scale={0.62} />
       <LanternString />
+      <Steam />
     </group>
   );
 }

@@ -47,7 +47,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Market island: add a `MarketIsland` component (island.glb tinted `PALETTE.coral` via `useTintedIsland`, scale about 0.3) at a free ring spot the camera sees from above; read `IslandRing` positions first, own bob phase, still when reduced motion, in its own `Guarded`
 - [x] (Needs: Market island) Stall: one procedural `Stall` component, a box counter in `PALETTE.sand`, four thin posts and a striped awning of 5 flat slabs alternating `coral` and `offWhite`; place two on the island, sharing its bob
 - [x] (Needs: Stall) Lantern string: a row of 7 instanced small octahedron lanterns (`PALETTE.sun`, emissive, slight sway) strung between the stalls on a thin offWhite line; static under reduced motion
-- [ ] (Needs: Stall) Steam: 10 instanced offWhite shards rising from each stall counter, fading over 2 s, one `useFrame`, off under reduced motion
+- [x] (Needs: Stall) Steam: 10 instanced offWhite shards rising from each stall counter, fading over 2 s, one `useFrame`, off under reduced motion
 - [ ] (Needs: Stall) Stall hover: hovering a stall sets pointer cursor and brightens its awning 0.3 over 0.2 s; a click makes a small `Html` pill read "Fresh" with a 3 s fade (plain text, no brands)
 - [ ] (model) Noodle bowl (`bowl.glb`): a faceted bowl in `PALETTE.coral` and `offWhite` with a heap of sun colored noodle ridges, a mint garnish and two chopsticks, under 3k triangles, no printing or logos, to sit on a stall counter
 - [ ] (model) Dumpling steamer stack (`steamer.glb`): three stacked faceted bamboo trays in `PALETTE.sand` tones with a mint lid, a tiny glowing sun lamp on top, under 3k triangles, generic, no marks
