@@ -10,6 +10,7 @@ import ProjectsButton from "@/components/ProjectsButton";
 import SettingsButton from "@/components/SettingsButton";
 import ScrambleText from "@/components/ScrambleText";
 import TitleReveal from "@/components/TitleReveal";
+import LookHint from "@/components/LookHint";
 import ShootingStar from "@/components/ShootingStar";
 import SceneClient from "@/components/SceneClient";
 import { profile } from "../../content/profile";
@@ -31,6 +32,7 @@ export default function Home() {
       <ProjectsButton />
       <SettingsButton />
       <header className="pointer-events-none absolute inset-x-0 bottom-12 text-center">
+        <LookHint />
         <TitleReveal>
           <h1 className="px-4 text-4xl font-semibold tracking-tight text-balance"><ScrambleText text={profile.name.replace("-", "\u2011")} /></h1>
           <p className="mt-2 text-sm opacity-70">{profile.tagline}</p>
