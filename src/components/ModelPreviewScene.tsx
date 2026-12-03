@@ -40,7 +40,7 @@ function Model({ src, unlit }: { src: string; unlit: boolean }) {
 export default function ModelPreviewScene({ src, angle, unlit = false }: { src: string; angle: number; unlit?: boolean }) {
   return (
     <Canvas key={angle} camera={{ position: ANGLES[angle], fov: 45 }} dpr={[1, 2]}>
-      <color attach="background" args={["#0a0b10"]} />
+      <color attach="background" args={[PALETTE.night]} />
       <ambientLight intensity={0.5} />
       {/* Same lights, bloom and vignette as src/components/Scene.tsx so the critic sees what the site shows. */}
       <directionalLight position={[3, 4, 2]} intensity={2} />

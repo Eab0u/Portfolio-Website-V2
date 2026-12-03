@@ -36,7 +36,7 @@ export default function WindowPanel({ path, onClose, children }: Props) {
       ref={panelRef}
       role="dialog"
       aria-label={path}
-      className="window-pop fixed right-4 top-16 z-40 w-[min(92vw,26rem)] overflow-hidden rounded-xl border border-[var(--violet)]/40 bg-[var(--navy)]/75 text-[var(--fg)] shadow-[0_12px_40px_#2f1f8a66,inset_0_1px_0_#f4f1ea40] backdrop-blur-xl"
+      className="window-pop fixed right-4 top-16 z-40 w-[min(92vw,26rem)] overflow-hidden rounded-xl border border-[var(--violet)]/40 bg-[var(--navy)]/75 text-[var(--fg)] shadow-[0_12px_40px_color-mix(in_srgb,var(--violet)_30%,transparent),inset_0_1px_0_color-mix(in_srgb,var(--fg)_25%,transparent)] backdrop-blur-xl"
     >
       <header className="flex items-center justify-between border-b border-white/10 bg-black/30 px-3 py-2 font-mono text-xs">
         <span className="flex min-w-0 items-center gap-1.5 text-[var(--accent)]">
