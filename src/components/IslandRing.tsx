@@ -33,7 +33,7 @@ function SmallIsland({ top, scale, position, phase }: { top: string; scale: numb
   const tilt = useRef(0);
   const tiltTo = useRef(0);
   const active = hovered && !reduced;
-  useCursor(active);
+  useCursor(hovered);
   useFrame((state, delta) => {
     // Hover lifts the island 0.08 units and leans it toward the pointer with an eased lerp (no lift or tilt when reduced motion).
     const k = 1 - Math.exp(-delta * 8);

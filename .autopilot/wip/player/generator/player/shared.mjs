@@ -34,7 +34,6 @@ export const sock = new Soup();
 export const dark = new Soup();
 export const hair = new Soup();
 export const glow = new Soup();
-export const trim = new Soup();
 export const grass = new Soup();
 export const UP = V(0, 1, 0);
 export const Z = V(0, 0, 1);
@@ -42,14 +41,14 @@ export const Z = V(0, 0, 1);
 // Pose: running toward +x, left side at +z. Left leg forward, bent and planted on the grass, right leg
 // kicked up behind with the knee bent about 90 degrees; arms counter-swing (right arm forward, left arm back).
 export const BASE_Y = 0.15;
-export const HIP = V(0.0, 1.02, 0), NECK = V(0.15, 1.6, 0), HEAD = V(0.23, 1.87, 0);
+export const HIP = V(0.0, 1.02, 0), NECK = V(0.15, 1.6, 0), HEAD = V(0.23, 1.885, 0);
 export const LEGS = {
-  left: { hip: V(0.05, 1.0, 0.12), knee: V(0.36, 0.66, 0.15), ankle: V(0.24, 0.29, 0.15), toe: V(0.45, 0.29, 0.15) },
-  right: { hip: V(-0.05, 1.0, -0.12), knee: V(-0.2, 0.62, -0.15), ankle: V(-0.52, 0.75, -0.15), toe: V(-0.6, 0.52, -0.15) },
+  left: { hip: V(0.05, 1.0, 0.12), knee: V(0.36, 0.66, 0.14), ankle: V(0.22, 0.3, 0.15), toe: V(0.44, 0.3, 0.15), k: 1.08 },
+  right: { hip: V(-0.05, 1.0, -0.12), knee: V(-0.2, 0.62, -0.15), ankle: V(-0.52, 0.75, -0.15), toe: V(-0.676, 0.66, -0.15), k: 0.9 },
 };
 export const ARMS = {
-  right: { sh: V(0.15, 1.51, -0.27), el: V(0.3, 1.24, -0.58), hand: V(0.33, 1.52, -0.7) },
-  left: { sh: V(0.1, 1.51, 0.27), el: V(-0.12, 1.32, 0.53), hand: V(0.04, 1.2, 0.66) },
+  right: { sh: V(0.15, 1.51, -0.27), el: V(0.33, 1.25, -0.42), hand: V(0.47, 1.48, -0.47) },
+  left: { sh: V(0.1, 1.51, 0.27), el: V(-0.14, 1.33, 0.42), hand: V(-0.06, 1.12, 0.5) },
 };
 
 // Loft: sweep profile `prof` ([u, v] points) along axis points `pts`, scaled by `sc[i]`.

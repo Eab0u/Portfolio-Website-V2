@@ -13,7 +13,7 @@
   },
   "weekly_cap": 50,
   "week_start": "2026-11-30",
-  "week_commits": 7,
+  "week_commits": 12,
   "plan": [
     {
       "date": "2026-11-30",
@@ -30,8 +30,8 @@
     {
       "date": "2026-12-02",
       "commits": 5,
-      "status": "pending",
-      "made": 0
+      "status": "done",
+      "made": 5
     },
     {
       "date": "2026-12-04",

@@ -1,49 +1,53 @@
-// Legs in a running stride: cream shorts legs with a sand hem band, tapered six-sided sand thighs and
-// shins with bevelled block knees and wedge calves, coral socks with two cream bands, and chunky violet-navy boots with a heel
-// collar, a lighter violet toe cap and a glowing sun sole.
-import { CREAM, CREAM_HEM, SKIN, THIGH, SOCK, BOOT, BOOT_TOE, SOLE, TREAD, MINT } from "./palette.mjs";
-import { pale, skin, sock, dark, glow, trim, tube, extrude, chamfer, joint, V, Z, LEGS } from "./shared.mjs";
+// Legs in a running stride: plain ice-tinted off-white shorts legs with a fold facet, tapered six-sided sand
+// thighs and shins with bevelled block knees and thick wedge calves, solid coral socks with a sun cuff, and chunky violet
+// wedge boots with a heel collar, a lighter violet toe cap and a darker violet tread.
+import { SHORTS, SKIN, SOCK, CUFF, BOOT, BOOT_TOE, TREAD } from "./palette.mjs";
+import { pale, skin, sock, dark, glow, tube, extrude, chamfer, joint, V, Z, LEGS } from "./shared.mjs";
+import { ringAround } from "../lib/shapes.mjs";
 
 const at = (a, b, t) => a.clone().lerp(b, t);
 
-function boot(ankle, toe) {
+// One wedge boot scaled by k: a chamfered violet block slimmer at the toe, a lighter toe cap, an ankle
+// collar, and a darker violet tread tucked flush under the body (no rim, no plate). The raised back boot
+// uses a smaller k so, nearer the camera, it reads the same size as the planted one.
+function boot(ankle, toe, k) {
   const f = V().subVectors(toe, ankle).normalize(), down = V().crossVectors(f, Z).normalize();
-  const heel = ankle.clone().addScaledVector(f, -0.07).addScaledVector(down, 0.02);
-  const tip = toe.clone().addScaledVector(down, 0.02);
-  // Body: a chamfered block, slimmer at the toe, with a lighter toe cap and a collar around the ankle.
-  const body = extrude(dark, heel, at(heel, tip, 0.72), chamfer(0.17, 0.14, 0.04), BOOT, { side: Z, caps: "a", scaleB: 0.96 });
-  extrude(dark, at(heel, tip, 0.72), tip, chamfer(0.164, 0.135, 0.04), BOOT_TOE, { side: Z, caps: "b", scaleB: 0.78 });
-  tube(dark, ankle.clone().addScaledVector(down, -0.02), ankle.clone().addScaledVector(down, -0.075), 0.098, 0.094, BOOT, { n: 7 });
-  // Sole: a sun slab under the whole boot, a touch wider than the body.
-  const s0 = heel.clone().addScaledVector(down, 0.075).addScaledVector(f, 0.015), s1 = tip.clone().addScaledVector(down, 0.06).addScaledVector(f, 0.01);
-  // The tread face (profile face 1, on the down side) is sun-orange, so a raised sole is a rim, not a yellow plate.
-  extrude(glow, s0, s1, chamfer(0.172, 0.036, 0.012), SOLE, { side: Z, scaleB: 0.8, pick: (i) => (i === 1 ? TREAD : SOLE) });
-  // Two thin mint laces across the instep.
-  for (const t of [0.5, 0.66]) {
-    const c = at(heel, tip, t).addScaledVector(down, -0.076);
-    tube(trim, c.clone().addScaledVector(Z, -0.068), c.clone().addScaledVector(Z, 0.068), 0.019, 0.019, MINT, { n: 4, k: 0 });
-  }
+  const heel = ankle.clone().addScaledVector(f, -0.075 * k).addScaledVector(down, 0.02);
+  const tip = toe.clone().addScaledVector(f, 0.015).addScaledVector(down, 0.02);
+  const body = extrude(dark, heel, at(heel, tip, 0.72), chamfer(0.17 * k, 0.14 * k, 0.04), BOOT, { side: Z, caps: "a", scaleB: 0.96 });
+  extrude(dark, at(heel, tip, 0.72), tip, chamfer(0.164 * k, 0.135 * k, 0.04), BOOT_TOE, { side: Z, caps: "b", scaleB: 0.78 });
+  tube(dark, ankle.clone().addScaledVector(down, -0.02), ankle.clone().addScaledVector(down, -0.075), 0.1 * k, 0.096 * k, BOOT, { n: 7 });
+  // Tread: a thin darker violet block just inside the body outline, flush with its underside.
+  const s0 = heel.clone().addScaledVector(down, 0.07 * k).addScaledVector(f, 0.01), s1 = tip.clone().addScaledVector(down, 0.052 * k).addScaledVector(f, -0.01);
+  extrude(dark, s0, s1, chamfer(0.16 * k, 0.024, 0.007), TREAD, { side: Z, scaleB: 0.78 });
   return body;
 }
 
-function leg({ hip, knee, ankle, toe }) {
-  // Shorts leg with a hem band.
+// A fold facet: a low three-sided pyramid on the outer front of the shorts leg, so the shorts carry a
+// crease whose turned-away faces take the soft blue-violet shade step.
+function fold(hip, knee) {
+  const ax = V().subVectors(knee, hip).normalize(), side = Z.clone().multiplyScalar(Math.sign(hip.z));
+  const n = side.addScaledVector(V(1, 0, 0), 1.3).projectOnPlane(ax).normalize();
+  const c = at(hip, knee, 0.2).addScaledVector(n, 0.142), apex = c.clone().addScaledVector(n, 0.04);
+  const tri = ringAround(c, n, 0.075, 3, 0.1);
+  tri.forEach((p, i) => pale.lit(p, tri[(i + 1) % 3], apex, SHORTS, V().subVectors(p, c).addScaledVector(n, 0.5)));
+}
+
+function leg({ hip, knee, ankle, toe, k }) {
+  // Plain shorts leg with a fold facet (no hem rim).
   const hem = at(hip, knee, 0.42);
-  tube(pale, at(hip, knee, -0.08), hem, 0.15, 0.145, CREAM, { n: 8 });
-  tube(pale, at(hip, knee, 0.37), at(hip, knee, 0.45), 0.158, 0.156, CREAM_HEM, { n: 8 });
-  // Mint side seam down the outer side of the shorts leg.
-  const out = Z.clone().multiplyScalar(Math.sign(hip.z) * 0.142);
-  extrude(trim, at(hip, knee, -0.02).add(out), at(hip, knee, 0.37).add(out), chamfer(0.03, 0.06, 0.01), MINT, { side: Z });
+  tube(pale, at(hip, knee, -0.08), hem, 0.15, 0.145, SHORTS, { n: 8 });
+  fold(hip, knee);
   // Thigh tapers from a thick hip to about 70 percent at the knee, which is a bevelled block.
-  tube(skin, at(hip, knee, 0.3), knee, 0.132, 0.092, THIGH, { n: 6 });
+  tube(skin, at(hip, knee, 0.3), knee, 0.132, 0.092, SKIN, { n: 6 });
   joint(skin, at(hip, knee, 0.9), at(knee, ankle, 0.12), 0.17, SKIN);
   // Calf: a tapered wedge, deeper front to back than side to side.
-  extrude(skin, knee, at(knee, ankle, 0.46), chamfer(0.16, 0.2, 0.05), SKIN, { side: Z, scaleB: 0.62 });
-  // Sock from mid shin to the boot (tapering to the ankle), with two cream bands near the top.
-  tube(sock, at(knee, ankle, 0.42), ankle, 0.104, 0.084, SOCK, { n: 7 });
-  tube(pale, at(knee, ankle, 0.44), at(knee, ankle, 0.52), 0.108, 0.107, CREAM, { n: 7 });
-  tube(pale, at(knee, ankle, 0.6), at(knee, ankle, 0.65), 0.107, 0.106, CREAM, { n: 7 });
-  boot(ankle, toe);
+  extrude(skin, knee, at(knee, ankle, 0.46), chamfer(0.184, 0.265, 0.055), SKIN, { side: Z, scaleB: 0.52 });
+  // Solid coral sock from mid shin to the boot, tapering to the ankle.
+  tube(sock, at(knee, ankle, 0.42), ankle, 0.112, 0.097, SOCK, { n: 7 });
+  // Tertiary touch: a sun-yellow turned-down cuff at the top of the sock.
+  tube(glow, at(knee, ankle, 0.39), at(knee, ankle, 0.47), 0.124, 0.12, CUFF, { n: 7 });
+  boot(ankle, toe, k);
 }
 
 export function buildLegs() {
