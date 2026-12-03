@@ -44,11 +44,11 @@ export const CREAM = [ramp(mix(ROSE, P.white, 0.3)).mid, ramp(ROSE).mid, TIERSH]
 // (plain sand goes olive there), and it never matches the ice wall.
 // The back wall faces away from the sun into the ice fill, so its shade step is a light peach-cream.
 // Mid and shade steps lean coral-rose then violet-rose, so no step under the roof or on the stairs goes brown.
-export const STAND = [ramp(mix(P.sand, P.white, 0.25)).mid, mix(P.sand, P.coral, 0.22), C(mix(mix(P.coral, P.violet, 0.3), P.white, 0.2)).offsetHSL(0, 0.1, 0)];
+export const STAND = [ramp(mix(P.sand, P.white, 0.25)).mid, ramp(mix(mix(ROSE, P.coral, 0.3), P.violet, 0.08)).mid, C(mix(mix(P.coral, P.violet, 0.3), P.white, 0.2)).offsetHSL(0, 0.1, 0)];
 // Masts and posts: one bright mint ramp (they sit in a mint-glow mesh so they stay mint when lit).
 export const POLE = set(P.mint);
-// Bunting and pennants: coral, sun yellow and off-white only.
-export const FLAGS = [C(P.coral), C(P.sun), C(P.white)];
+// Bunting and pennants: coral, mint, sun yellow and off-white, in that order.
+export const FLAGS = [C(P.coral), C(P.mint), C(P.sun), C(P.white)];
 export const CORAL = set(P.coral);
 // Small accents: electric violet and sun yellow, value-only steps so none of them goes near-black navy.
 export const VIOLETP = [val(P.violet, 0.08), C(P.violet), val(P.violet, -0.08)];
@@ -66,28 +66,30 @@ const ICEMID = mix(P.ice, P.blue, 0.36);
 // Steps about 15% apart: pale ice light, mid ice, and a violet-blue shade step (never teal).
 // The mid is pre-shifted toward electric blue so it lights to a saturated ~#8fc4ee, not grey-cyan.
 export const CLIFF = [ramp("#d0f2fa").mid, ramp(mix(P.ice, P.blue, 0.22)).mid, ramp("#6f86e0").mid];
-// The rim bevel catches warm sun: its sun-facing step is a sand-cream, routed to a warm-glow mesh in
-// shared.mjs so the cool fill light cannot grey it. The jagged skirt below stays ice.
-const WARM = mix(P.white, P.sand, 0.3);
-export const SNOW = [WARM, CLIFF[1], CLIFF[2]];
-// Upper wall band (jagged skirt and the cliff rows above the mint ledge): sun-facing faces of the base
-// facet variant take a warm cream with a 15% coral mix (about a third of the sun side; see shared.mjs).
-const WARM2 = mix(mix(P.white, "#e8e6dc", 0.5), P.coral, 0.15);
-export const SNOW2 = [WARM2, CLIFF[0], CLIFF[2]];
-export const CLIFFU = [WARM2, CLIFF[1], CLIFF[2]];
+// Rim bevel, jagged skirt and upper cliff rows: the same three ice steps (no warm facets on the wall).
+export const SNOW = [CLIFF[0], CLIFF[1], CLIFF[2]];
+export const SNOW2 = [CLIFF[0], CLIFF[1], CLIFF[2]];
+export const CLIFFU = [CLIFF[0], CLIFF[1], CLIFF[2]];
 export const BERM2 = CLIFF;
 // One sand band with a violet-leaning shade (never orange or olive).
 // Mixing sand toward violet drains chroma (grey under shade light), so the mix gets its saturation back.
 // The ice fill light strips red, so every step keeps a peach lean (a pale or dull sand goes olive or brown there).
 const SANDSH = mix(P.sand, P.coral, 0.3);
 export const STONE = [ramp(mix(ROSE, P.white, 0.25)).mid, ramp(mix(ROSE, P.white, 0.12)).mid, ramp(ROSE).mid];
+// Lower sand row one value step deeper (coral-rose), split from the upper row by a thin garnet-rose line.
+const SD = ramp(mix(ROSE, P.coral, 0.55));
+export const STONED = [SD.light, SD.mid, SD.mid.clone().lerp(SD.shadow, 0.5)];
+export const GROSE = set(mix(P.garnet, ROSE, 0.3));
+// One violet-blue accent band on the lower ice wall (strata mesh keeps it violet under the fill light).
+const WV = ramp(mix(mix(P.blue, P.violet, 0.55), P.ice, 0.25));
+export const ICEV = [WV.light, WV.mid, WV.shadow];
 // Stair tiers (plain body mesh, no warm glow, so the sides stay violet-blue): upward treads take the HI
 // highlight, alternating sand and coral-rose.
 const VB = ramp(mix(mix(P.blue, P.violet, 0.4), P.white, 0.5));
 export const TIER = [VB.light, VB.mid, VB.shadow];
 export const TIER2 = [VB.light, VB.mid, VB.shadow];
 // One muted mid-violet close to the hub's strata; VHI is the same hue one value step up.
-const VMID = mix(mix(P.violet, P.navy, 0.18), P.white, 0.08);
+const VMID = mix(P.violet, P.navy, 0.06);
 export const VHI = [val(VMID, 0.16), val(VMID, 0.07), val(VMID, -0.08)];
 export const VIOLET = [val(VMID, 0.09), VMID, val(VMID, -0.14)];
 // Creased ribbons of the cone alternate electric violet and a darker violet. Neither is in HI, so crease
@@ -96,7 +98,10 @@ export const VIOLETL = set("#a58cff");
 export const VIOLETD = set("#6a3fd0");
 // Spikes and tip stay one coral; the shade step stays near the token so lit shade lands coral, not brown-red.
 // Two-tone: coral on the lit and mid sides, garnet-violet on the shade side (a sand tip is added in underside.mjs).
-export const SPIKE = [ramp(P.coral).light, ramp(P.coral).mid, ramp("#8a2f6a").mid];
+export const SPIKE = [ramp(P.coral).light, ramp(P.coral).mid, ramp(P.coral).shadow];
+// Peach tip facets alternate with the coral ones on the bottom point, so its big faces read apart.
+const PK = ramp(mix(P.coral, P.sun, 0.35));
+export const PEACH = [PK.light, PK.mid, ramp(P.coral).mid]; // shade step is the coral token, never brown
 export const TIP = SPIKE;
 // Glow: sun lamps and ice crystals (mint root to white point, like the hub's crystals).
 export const SUN = C(P.sun);

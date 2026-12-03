@@ -1,8 +1,8 @@
 // Small props: light poles with glowing sun lenses, tyre stacks and cones on the apron and infield ends,
 // faceted ice boulders, and glowing ice crystals (one cluster on top, one trio below).
 import * as THREE from "three";
-import { WHITE, POLE, RED, GARNET, SUNS, APRON2, CRYSTAL, SUN } from "./palette.mjs";
-import { main, lamp, glow, box, extrude, circle, stad, apronPt, outAt, rr, V, UP } from "./shared.mjs";
+import { WHITE, POLE, RED, GARNET, SUNS, APRON2, CRYSTAL, SUN, VIOLETP, TRACK } from "./palette.mjs";
+import { main, lamp, glow, cream, box, extrude, circle, stad, apronPt, outAt, rr, V, UP } from "./shared.mjs";
 
 // Light poles: a mint mast with a garnet collar, a garnet lamp housing facing the track,
 // and a glowing sun lens on its front and underside.
@@ -72,4 +72,29 @@ export function buildDecor(rings) {
   const base = V(p.x * 0.86, p.y - 0.03, p.z * 0.86), side = V(-n.z, 0, n.x).normalize();
   [[0, 0.09, 0.42], [0.1, 0.065, 0.3], [-0.1, 0.06, 0.26]].forEach(([o, r, h]) =>
     crystal(base.clone().addScaledVector(side, o), n.clone().addScaledVector(side, o * 2.5), r, h, 0.16));
+}
+
+// Focal piece in the infield: a three-step violet podium with sun-yellow caps, and a generic sun-yellow
+// cup on the top step (garnet foot, flared bowl, two handles) with a small glowing lens on its rim.
+export function buildPodium() {
+  const x = 0.2, z = 0.34, top = 0.26, S = 1.3;
+  [[0, top, 0.22], [-0.23, 0.17, 0.21], [0.23, 0.11, 0.21]].forEach(([dx, h, w]) => {
+    box(main, x + dx, -0.01, z, w, h, 0.22, VIOLETP);
+    box(main, x + dx, h - 0.01, z, w + 0.024, 0.026, 0.245, SUNS);
+  });
+  const y = top + 0.014, at = (dy) => V(x, y + dy * S, z);
+  extrude(main, at(0), at(0.04), circle(0.045 * S, 8), GARNET, { scaleB: 0.8 });
+  extrude(main, at(0.04), at(0.11), circle(0.016 * S, 6), SUNS, { caps: false });
+  extrude(main, at(0.11), at(0.22), circle(0.024 * S, 8), SUNS, { scaleB: 2.3 });
+  for (const s of [-1, 1]) box(main, x + s * 0.06 * S, y + 0.15 * S, z, 0.022, 0.07, 0.022, SUNS);
+  extrude(lamp, at(0.22), at(0.227), circle(0.046 * S, 8), [SUN, SUN, SUN], { caps: "b" });
+  // Tall mint mast behind the podium with a waving checkered flag (indigo and off-white cells, both sides).
+  const mx = x - 0.4, mz = z - 0.08, mh = 1.05, cw = 0.085, ch = 0.075;
+  box(main, mx, -0.01, mz, 0.03, mh + 0.03, 0.03, POLE);
+  const pt = (i, j) => V(mx + 0.015 + i * cw, mh - j * ch - i * 0.012, mz + 0.03 * Math.sin(i * 1.7));
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) {
+    const [a, b, c, d] = [pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1)], soup = (i + j) % 2 ? main : cream;
+    const col = (i + j) % 2 ? TRACK[0] : WHITE[0];
+    for (const n of [V(0, 0, 1), V(0, 0, -1)]) { soup.tri(a, b, c, col, n); soup.tri(a, c, d, col, n); }
+  }
 }

@@ -1,7 +1,7 @@
 // Rim and underside, in the hub island's family: a snow bevel with hanging icicles, an ice cliff
 // band, a sand stone lip, violet strata with ice-lit ledges, a three-point coral tip, and fused
 // stalactites. Rings follow the island's own outline (ANG and rimR in shared.mjs).
-import { POLE, SUN, SNOW, SNOW2, CLIFF, CLIFFU, ICE, STONE, VHI, VIOLET, VIOLETL, VIOLETD, TIP, SPIKE } from "./palette.mjs";
+import { POLE, SUN, SNOW, SNOW2, CLIFF, CLIFFU, ICE, STONE, STONED, GROSE, ICEV, PEACH, GARNET, VHI, VIOLET, VIOLETL, VIOLETD, TIP, SPIKE } from "./palette.mjs";
 import { main, ember, lamp, box, ring, bridge, rimR, rimPt, rr, V, N } from "./shared.mjs";
 
 // [y, radius fraction, points, band, jitter key]. Outward steps make ice-lit ledges; the lower cone
@@ -9,9 +9,10 @@ import { main, ember, lamp, box, ring, bridge, rimR, rimPt, rr, V, N } from "./s
 // ledge splits the ice cliff into three bands (upper ice, mint, lower ice).
 const PROFILE = [
   [-0.32, 0.985, 64, CLIFFU, "a"], [-0.335, 1.015, 64, POLE, "a"], [-0.41, 1.015, 64, POLE, "a"], [-0.425, 0.985, 64, CLIFF, "a"],
-  [-0.5, 0.985, 64, CLIFF, "a"], [-0.56, 1.0, 64, STONE, "a"], [-0.78, 0.95, 64, STONE, "a"],
+  [-0.5, 0.985, 64, ICEV, "a"], [-0.56, 1.0, 64, STONE, "a"],
+  [-0.655, 0.982, 64, STONE, "a"], [-0.68, 0.982, 64, GROSE, "a"], [-0.78, 0.95, 64, STONED, "a"],
   [-0.88, 0.8, 32, VHI, "b"], [-1.3, 0.62, 32, VHI, "c"], [-1.36, 0.66, 32, VHI, "c"], [-1.46, 0.63, 32, VIOLET, "c"],
-  [-1.95, 0.44, 16, VIOLET, "d"], [-2.0, 0.47, 16, VIOLET, "d"], [-2.1, 0.44, 16, VIOLET, "d"],
+  [-1.95, 0.44, 16, VIOLET, "d"], [-2.0, 0.47, 16, VIOLET, "d"], [-2.1, 0.44, 16, VIOLET, "d"], [-2.2, 0.41, 16, VHI, "d"],
   [-2.3, 0.33, 8, VIOLET, "e"], [-2.34, 0.37, 8, VHI, "e"], [-2.66, 0.24, 8, VIOLET, "e"], [-2.8, 0.15, 8, TIP, "e"],
 ];
 
@@ -39,9 +40,10 @@ export function buildUnderside(rim) {
   const tips = [[-3.55, 0.5], [-3.15, 2.6], [-3.3, 4.6]].map(([y, a]) => V(Math.cos(a) * 0.14, y, Math.sin(a) * 0.14));
   const out = (p) => V(p.x, -0.5, p.z), cut = [0, 3, 5, 8];
   for (let s = 0; s < 3; s++) {
-    for (let i = cut[s]; i < cut[s + 1]; i++) ember.lit(prev[i], prev[(i + 1) % 8], tips[s], TIP, out(prev[i]));
+    // Big tip facets alternate coral and peach so the bottom point reads as cut planes, not a smooth cone.
+    for (let i = cut[s]; i < cut[s + 1]; i++) main.lit(prev[i], prev[(i + 1) % 8], tips[s], i % 2 ? PEACH : TIP, out(prev[i]));
     const b = prev[cut[s + 1] % 8];
-    ember.lit(b, tips[s], tips[(s + 1) % 3], TIP, out(b));
+    main.lit(b, tips[s], tips[(s + 1) % 3], PEACH, out(b));
   }
   ember.lit(tips[0], tips[1], tips[2], TIP, V(0, -1, 0));
   return rings;
@@ -70,9 +72,10 @@ export function buildSpikes() {
     const low = mid.map((p) => p.clone().lerp(tip, 0.6)), out = (p) => V(p.x - c.x, -0.2, p.z - c.z);
     for (let i = 0; i < 6; i++) {
       const j = (i + 1) % 6;
-      ember.lit(top[i], top[j], mid[j], SPIKE, out(top[i])); ember.lit(top[i], mid[j], mid[i], SPIKE, out(top[i]));
+      // Saturated garnet base, coral middle, peach point.
+      main.lit(top[i], top[j], mid[j], GARNET, out(top[i])); main.lit(top[i], mid[j], mid[i], GARNET, out(top[i]));
       ember.lit(mid[i], mid[j], low[j], SPIKE, out(mid[i])); ember.lit(mid[i], low[j], low[i], SPIKE, out(mid[i]));
-      main.lit(low[i], low[j], tip, STONE, out(low[i])); // sand tip
+      main.lit(low[i], low[j], tip, PEACH, out(low[i])); // peach tip
     }
   });
 }
