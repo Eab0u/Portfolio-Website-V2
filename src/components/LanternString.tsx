@@ -2,18 +2,23 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { InstancedMesh, Object3D, Quaternion, Vector3 } from "three";
+import { InstancedMesh, MeshStandardMaterial, Object3D, Quaternion, Vector3 } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PALETTE } from "@/lib/palette";
 
 const COUNT = 7;
+const REST = 1.2; // steady emissive intensity, and the reduced motion value
+const GLOW_MID = 1.1; // the breathing runs 0.8 to 1.4
+const GLOW_AMP = 0.3;
+const GLOW_PERIOD = 3; // seconds
 const FROM = new Vector3(-0.4, 0.37, 0.14);
 const TO = new Vector3(0.38, 0.37, 0.02);
 
 // Seven small sun lanterns hung on a thin offWhite line between the two stalls.
-// One instanced mesh; they sway slightly, and stay still under reduced motion.
+// One instanced mesh; they sway and glow slowly, and stay still (intensity REST) under reduced motion.
 export default function LanternString() {
   const ref = useRef<InstancedMesh>(null);
+  const glow = useRef<MeshStandardMaterial>(null);
   const reduced = useReducedMotion();
   const dummyRef = useRef<Object3D | null>(null);
   const line = useMemo(() => {
@@ -36,9 +41,14 @@ export default function LanternString() {
     mesh.instanceMatrix.needsUpdate = true;
   };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => place(0), [reduced]);
+  useEffect(() => {
+    place(0);
+    if (reduced && glow.current) glow.current.emissiveIntensity = REST;
+  }, [reduced]);
   useFrame((state) => {
-    if (!reduced) place(state.clock.elapsedTime);
+    if (reduced) return;
+    place(state.clock.elapsedTime);
+    if (glow.current) glow.current.emissiveIntensity = GLOW_MID + Math.sin((state.clock.elapsedTime * Math.PI * 2) / GLOW_PERIOD) * GLOW_AMP;
   });
   return (
     <group>
@@ -48,7 +58,7 @@ export default function LanternString() {
       </mesh>
       <instancedMesh ref={ref} args={[undefined, undefined, COUNT]}>
         <octahedronGeometry args={[0.028]} />
-        <meshStandardMaterial color={PALETTE.sun} emissive={PALETTE.sun} emissiveIntensity={1.2} flatShading />
+        <meshStandardMaterial ref={glow} color={PALETTE.sun} emissive={PALETTE.sun} emissiveIntensity={REST} flatShading />
       </instancedMesh>
     </group>
   );

@@ -44,7 +44,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Tram track, new approach (replaces the old ellipse): a low flat ribbon loop lying on the plane under the ring islands (`PALETTE.night`, offWhite edge), at most 12 instanced sleepers, kept clear of the sun and crystal island; check the hero shot reads it as a loop. Only after the Food theme tickets that fit are done
 
 ## Week of 2026-11-30 theme: Food culture, a night market block (generic stalls and dishes, no brands, no signage text)
-- [ ] Lantern glow: in the existing `LanternString` frame loop, ease the lantern material `emissiveIntensity` (set through a ref, no state, no allocation per frame) between 0.8 and 1.4 on a 3 s sine; fixed at 1.2 under reduced motion
+- [x] Lantern glow: in the existing `LanternString` frame loop, ease the lantern material `emissiveIntensity` (set through a ref, no state, no allocation per frame) between 0.8 and 1.4 on a 3 s sine; fixed at 1.2 under reduced motion
 - [ ] Market warm light: in `MarketIsland`, add one `PALETTE.coral` point light (intensity 0.6, distance 2) above the counters so the stalls glow on the island; read `quality` from `useSettings` and skip the light when it is low
 - [ ] Plates: a new `Plates.tsx` renders 6 flat offWhite octagon plates in one instanced mesh (3 per counter, positions taken from the two `Stall` placements in `MarketIsland`); plates only, no food yet
 - [ ] (Needs: Plates) Dumplings: in `Plates.tsx`, put a sun-colored cone dumpling on 4 of the 6 plates in a second instanced mesh, flat shading, no model
