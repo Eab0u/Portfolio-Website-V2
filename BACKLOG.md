@@ -41,7 +41,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Fix the Next build notice that fails the first `npm run check`: bump `next` (and `eslint-config-next` if it must match) to the patched version the notice names. This ticket explicitly allows that dependency change; keep the diff to `package.json` and the lockfile
 - [x] Docs only: in `AUTOPILOT.md` build run section add "start with `git fetch origin && git checkout -B main origin/main`" (runs keep ending on a detached HEAD) and quote the exact commit trailer `Co-Authored-By: Claude <noreply@anthropic.com>`
 - [x] Chore: set `rules.run_time_et` in `.autopilot/state.json` to "about 21:30" to match the real run time
-- [ ] Tram track, new approach (replaces the old ellipse): a low flat ribbon loop lying on the plane under the ring islands (`PALETTE.night`, offWhite edge), at most 12 instanced sleepers, kept clear of the sun and crystal island; check the hero shot reads it as a loop. Only after the Food theme tickets that fit are done
+- [x] Tram track, new approach (replaces the old ellipse): a low flat ribbon loop lying on the plane under the ring islands (`PALETTE.night`, offWhite edge), at most 12 instanced sleepers, kept clear of the sun and crystal island; check the hero shot reads it as a loop. Only after the Food theme tickets that fit are done
 
 ## Week of 2026-11-30 theme: Food culture, a night market block (generic stalls and dishes, no brands, no signage text)
 - [x] Market island: add a `MarketIsland` component (island.glb tinted `PALETTE.coral` via `useTintedIsland`, scale about 0.3) at a free ring spot the camera sees from above; read `IslandRing` positions first, own bob phase, still when reduced motion, in its own `Guarded`

@@ -1,0 +1,41 @@
+"use client";
+
+import { useLayoutEffect, useRef } from "react";
+import { Object3D, type InstancedMesh } from "three";
+import { PALETTE } from "@/lib/palette";
+
+const R = 5.4; // x radius of the loop; z is squashed so it reads as a wide oval under the ring islands
+const SQUASH = 0.5;
+const SLEEPERS = 12;
+
+// A low flat tram loop: a night ribbon with an offWhite edge and 12 instanced sleepers. Static, so reduced motion needs nothing.
+export default function TramLoop() {
+  const sleepers = useRef<InstancedMesh>(null);
+  useLayoutEffect(() => {
+    const dummy = new Object3D();
+    for (let i = 0; i < SLEEPERS; i++) {
+      const a = (i / SLEEPERS) * Math.PI * 2;
+      dummy.position.set(Math.cos(a) * R, 0.02, Math.sin(a) * R * SQUASH);
+      dummy.rotation.y = -Math.atan2(Math.sin(a), Math.cos(a) * SQUASH); // long side across the track, along the oval's normal
+      dummy.updateMatrix();
+      sleepers.current?.setMatrixAt(i, dummy.matrix);
+    }
+    if (sleepers.current) sleepers.current.instanceMatrix.needsUpdate = true;
+  }, []);
+  return (
+    <group position={[0, -2.6, -2.5]}>
+      <mesh rotation-x={-Math.PI / 2} scale={[1, SQUASH, 1]}>
+        <ringGeometry args={[R - 0.28, R + 0.28, 64]} />
+        <meshStandardMaterial color={PALETTE.offWhite} flatShading />
+      </mesh>
+      <mesh rotation-x={-Math.PI / 2} position-y={0.01} scale={[1, SQUASH, 1]}>
+        <ringGeometry args={[R - 0.2, R + 0.2, 64]} />
+        <meshStandardMaterial color={PALETTE.night} flatShading />
+      </mesh>
+      <instancedMesh ref={sleepers} args={[undefined, undefined, SLEEPERS]} frustumCulled={false}>
+        <boxGeometry args={[0.5, 0.03, 0.12]} />
+        <meshStandardMaterial color={PALETTE.sand} flatShading />
+      </instancedMesh>
+    </group>
+  );
+}

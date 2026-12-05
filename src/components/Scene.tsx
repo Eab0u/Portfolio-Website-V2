@@ -26,6 +26,7 @@ import Particles from "./Particles";
 import RacingIsland from "./RacingIsland";
 import Stars from "./Stars";
 import Sun from "./Sun";
+import TramLoop from "./TramLoop";
 import VolleyballIsland from "./VolleyballIsland";
 
 // A very small red/blue split that grows toward the screen edge; kept as one shared vector so it is not rebuilt per render.
@@ -99,6 +100,9 @@ export default function Scene() {
             </Guarded>
           </Satellites>
           <Sun />
+          <Guarded>
+            <TramLoop />
+          </Guarded>
           <Guarded>
             <CloudLayer />
           </Guarded>
