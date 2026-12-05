@@ -29,7 +29,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Bump: the 2026-11-16 "Preloader ritual" ticket (percent counter then Start pill) is the biggest gap to the brief and has waited three reviews; do it before other polish tickets
 - [x] Far mountains: tint the `MountainRow` cones from near-black grey to `PALETTE.night` blended 30 percent toward `PALETTE.violet` (or the nearest purple in the palette), with a thin `PALETTE.mint` rim light on the top face; colors only, then one desktop shot to confirm they read as indigo, not grey
 - [ ] Bottom right cloud: move the cloud that overlaps the title at 1280 px about 1.5 units right and down (or scale 0.85) so it clears the tagline; check 1280 and 390 px shots
-- [ ] Sky band: add a faint `PALETTE.violet` gradient to the top 25 percent of the background so the sky above the stars is not a flat near-black band (CSS or background color only)
+- [x] Sky band: add a faint `PALETTE.violet` gradient to the top 25 percent of the background so the sky above the stars is not a flat near-black band (CSS or background color only)
 - [x] Ring island cursor: use `useCursor` pointer on hovered ring islands so they read as clickable (cursor only, no new motion, skipped nowhere)
 - [x] (already done: next/image sets width, height and lazy loading) Timeline thumbnails: add `loading="lazy"` and `width`/`height` to the snapshot images so the grid does not shift, and give each card a visible focus ring
 - [x] Credits: add one line to `/credits` listing the Draco decoder and each GLB size in KB, from real file sizes only
