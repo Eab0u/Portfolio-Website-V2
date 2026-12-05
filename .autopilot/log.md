@@ -191,3 +191,17 @@ Newest entries at the bottom.
 - (model) tire-stack: attempt, builder opus, 6 critic passes, avgs 6.33/7.00/7.17/7.17/7.17/7.17 (every score 7+ from pass 2). Early stop. Best round 12 (2,870 tris, 312 KB) saved to .autopilot/wip/tire-stack/. Open: pale hairlines at blue/cream seams, dark crescent under base tire, lugs read as tilted cubes, cream bead too close to recess. Ticket stays [ ].
 - Skipped: Food models bowl and steamer (three-model-ticket cap reached), tram track, Bump preloader ticket (stale, already redone), Timeline thumbnails and HubBurst reduced motion (already done, marked [x]), bottom right cloud (no overlap at 1280 now).
 - Notes: checkout was shallow and detached; unshallowed and main re-pointed. A stale `next start` on port 3000 (lsof not available, use fuser) served old chunks once. Failed model attempts did not use planned commits. No rate-limit stop.
+
+## 2026-12-04 (run started 21:28 ET, planned 7, made 7)
+- style: sky top gets a two-step violet dusk band (code approved, artist 7.83 change mode). Deploy success.
+- feat: tram loop, a low night ribbon with offWhite edge and 12 sleepers (code rejected once for sleepers along the track instead of across, fixed, then code approved and artist 7.17 change mode). Deploy success.
+- docs: refill backlog with 6 Food tickets (code rejected once for a stale Hello pill ticket and an oversized plates ticket, revised and approved). Deploy success.
+- feat: market lanterns breathe between 0.8 and 1.4 emissive (code rejected once for no reduced motion reset, fixed; artist first flagged a title scramble frame as a regression, re-shot, approved 7.50). Deploy success.
+- feat: coral point light makes the market stalls glow (ticket intensity 0.6 was invisible, used 3 with distance 2.5; code approved, artist 7.50). Deploy success.
+- feat: six offWhite plates lean on the market counters (plates lean 1 rad because the camera sees counters from below; code and artist 7.50 approved). Deploy success.
+- feat: sun cone dumplings on four plates (code approved, artist 7.67; Plates.tsx was run through prettier, so the diff is 57 lines). Deploy status checked after push.
+- (model) player: attempt, builder opus, 4 critic passes, avgs 6.67/7.33/7.33/7.33 (every score 7+). Early stop. Best round 6 saved to .autopilot/wip/player/. Ticket stays [ ].
+- (model) tire-stack: attempt, builder opus, 7 critic passes, avgs 7.00/7.17/7.17/7.33/7.33/7.17/7.17 (every score 7+). Early stop. Best round 21 (4,410 tris, 477 KB) saved to .autopilot/wip/tire-stack/. Ticket stays [ ].
+- (model) bowl: attempt (third model, cap reached), builder opus, 7 critic passes, avgs 6.50/7.00/6.83/7.17/7.17/7.17/7.17 (every score 7+). Early stop. Best round 10 (2,644 tris, 286 KB) saved to .autopilot/wip/bowl/. Ticket stays [ ].
+- Skipped: steamer model (three-model cap), Bump preloader (stale), bottom right cloud (no overlap at 1280). Failed model attempts did not use planned commits. No rate-limit stop.
+- Notes: checkout was shallow and detached; unshallowed and main re-pointed. Lint prints unused-variable warnings from the saved wip generators. Wip saves, log and state are folded into the last commit.

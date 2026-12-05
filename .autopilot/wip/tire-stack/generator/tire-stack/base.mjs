@@ -34,7 +34,7 @@ function tuft(x, z) {
 
 export function buildBase() {
   slab();
-  const spots = [[-0.73, 0.2], [-0.79, -0.05], [-0.6, -0.33], [-0.8, -0.95], [-0.8, 0.3], [-0.6, 0.9], [0.85, 0.85], [0.6, -0.95], [-0.82, -0.2], [0.88, 0.2]];
+  const spots = [[-0.8, 0.26], [-0.86, -0.05], [-0.66, -0.38], [-0.8, -0.95], [-0.84, 0.36], [-0.6, 0.9], [0.92, 1.0], [0.6, -0.95], [-0.87, -0.22], [0.88, 0.2]];
   for (const [x, z] of spots) tuft(x + rr(-0.03, 0.03), z + rr(-0.03, 0.03));
   for (const [x, z, r, kind] of ROCKS) ball(kind === "coral" ? coral : sand, V(x, BASE.y + r * 0.35, z), r, kind === "coral" ? CORAL_ALT : SAND, 0.6);
 }
