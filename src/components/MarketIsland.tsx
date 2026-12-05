@@ -5,6 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import type { Group } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useSettings } from "@/context/SettingsContext";
 import { PALETTE } from "@/lib/palette";
 import { useTintedIsland } from "@/hooks/useTintedIsland";
 import Stall from "./Stall";
@@ -14,10 +15,11 @@ import Steam from "./Steam";
 const BASE: [number, number, number] = [5.3, 1.2, -1];
 
 // The coral island for the night market block, upper right, clear of the ring and the sun.
-// Two stalls share its bob. Bobs on its own phase, still when reduced motion is on.
+// Two stalls share its bob. A small coral point light (skipped on low quality) makes the counters glow. Bobs on its own phase, still when reduced motion is on.
 export default function MarketIsland() {
   const ref = useRef<Group>(null);
   const reduced = useReducedMotion();
+  const { quality } = useSettings();
   const { scene } = useGLTF("/models/island.glb");
   const copy = useTintedIsland(scene, PALETTE.coral);
   useFrame((state) => {
@@ -28,6 +30,7 @@ export default function MarketIsland() {
       <primitive object={copy} scale={0.3} rotation={[0, 2.1, 0.04]} />
       <Stall position={[-0.4, 0.14, 0.14]} rotation={[0, 0.45, 0]} scale={0.62} />
       <Stall position={[0.38, 0.14, 0.02]} rotation={[0, -0.5, 0]} scale={0.62} />
+      {quality !== "low" && <pointLight position={[0, 0.5, 0.1]} color={PALETTE.coral} intensity={3} distance={2.5} />}
       <LanternString />
       <Steam />
     </group>
