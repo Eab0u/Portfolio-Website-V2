@@ -76,7 +76,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 
 ## Week of 2026-11-23 theme: Public transit, a tram line between the islands (generic, no real network, route colors or signage)
 - [!] (2026-11-22: 3 artist passes, avg 5.17 / 7.33 / 6.17, critic notes contradicted each other: grey sleepers and tube, smooth tube, halo ellipse crossing sun and crystal island. Best state: ice tube radius 0.06 with 5 radial segments, 0.65x0.1x0.2 offWhite emissive sleepers, loop as tilted ellipse rx 5.4 ry 1.5 at z -3.6. Retry with a lower loop that threads between ring islands and clears the sun) Tram track: one `TramLine` component in `Satellites` drawing a closed loop through the ring as a thin tube or flat ribbon (`PALETTE.night`, `offWhite` edge) with about 20 small instanced sleepers; high above the islands, still when reduced motion
-- [ ] (Needs: Tram track) Tram car: a procedural generic car (a chamfered box body in `PALETTE.mint`, a `PALETTE.offWhite` roof, 4 window boxes, a coral nose wedge, no numbers or logos) that glides along the track curve with `CatmullRomCurve3`; slow, paused under reduced motion
+- [x] (Needs: Tram track) Tram car: a procedural generic car (a chamfered box body in `PALETTE.mint`, a `PALETTE.offWhite` roof, 4 window boxes, a coral nose wedge, no numbers or logos) that glides along the track curve with `CatmullRomCurve3`; slow, paused under reduced motion
 - [ ] (Needs: Tram track) Three stations: a small platform box with a roof slab and a glowing `PALETTE.sun` lamp on three ring islands, each placed on the track; platforms share the island bob
 - [ ] (Needs: Tram car) Tram hover: hovering the car shows `useCursor` pointer and a soft ice rim; clicking it makes it stop for 2 s and puffs 6 small offWhite steam shards
 - [ ] (Needs: Three stations) Route map pill: a small mono pill in the header area drawing a 3 dot route line (CSS only, station dots light up as the car passes), `aria-hidden`, hidden below `sm`
@@ -145,7 +145,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 ## Week of 2026-11-09 theme: Racing district, a generic circuit island
 - [x] Add a `RacingIsland` component: island.glb tinted `PALETTE.ice`, scale 0.2, front left of the hub (about [-3.9, -1.5, 0.4]), own bob phase, still when reduced motion; render it inside the `Satellites` group in `Scene`
 - [ ] Put `race-car.glb` on the track and loop it around the oval at a steady pace, tilting into the bends; park it still when reduced motion (Needs: race-car model, track)
-- [ ] Place two tire stacks (clone the GLB) on the outer track edge, sharing the island bob (Needs: tire-stack model, RacingIsland)
+- [!] Place two tire stacks (clone the GLB) on the outer track edge, sharing the island bob (Needs: tire-stack model, RacingIsland) (2026-12-05: code critic rejected twice; the tire-stack GLB carries a 2 by 2.4 unit grass slab, so it only fits the narrow apron at scale 0.12, which is about 2 px at the hero camera, invisible. Retry with a placement the camera can see, or a smaller prop-only GLB)
 - [ ] Lap timer: click the car to start a lap, show a pill badge with `Html` (same style as the serve badge) with the current lap time and the best lap in React state (Needs: car loop)
 
 ## Review 2026-11-02 (visual review, do after Priority)

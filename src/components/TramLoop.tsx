@@ -3,12 +3,13 @@
 import { useLayoutEffect, useRef } from "react";
 import { Object3D, type InstancedMesh } from "three";
 import { PALETTE } from "@/lib/palette";
+import TramCar from "./TramCar";
 
 const R = 5.4; // x radius of the loop; z is squashed so it reads as a wide oval under the ring islands
 const SQUASH = 0.5;
 const SLEEPERS = 12;
 
-// A low flat tram loop: a night ribbon with an offWhite edge and 12 instanced sleepers. Static, so reduced motion needs nothing.
+// A low flat tram loop: a night ribbon with an offWhite edge and 12 instanced sleepers. The loop is static; the TramCar on it glides (parked under reduced motion).
 export default function TramLoop() {
   const sleepers = useRef<InstancedMesh>(null);
   useLayoutEffect(() => {
@@ -36,6 +37,7 @@ export default function TramLoop() {
         <boxGeometry args={[0.5, 0.03, 0.12]} />
         <meshStandardMaterial color={PALETTE.sand} flatShading />
       </instancedMesh>
+      <TramCar />
     </group>
   );
 }
