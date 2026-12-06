@@ -79,7 +79,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] (Needs: Tram track) Tram car: a procedural generic car (a chamfered box body in `PALETTE.mint`, a `PALETTE.offWhite` roof, 4 window boxes, a coral nose wedge, no numbers or logos) that glides along the track curve with `CatmullRomCurve3`; slow, paused under reduced motion
 - [ ] (Needs: Tram track) Three stations: a small platform box with a roof slab and a glowing `PALETTE.sun` lamp on three ring islands, each placed on the track; platforms share the island bob
 - [x] (Needs: Tram car) Tram hover: hovering the car shows `useCursor` pointer and a soft ice rim; clicking it makes it stop for 2 s (done 2026-12-05; the steam puffs are the next ticket)
-- [ ] (Needs: Tram hover) Tram puffs: clicking the tram car also puffs 6 small offWhite shards upward from it that fade in 0.8 s (one instanced mesh, one `useFrame`, none under reduced motion)
+- [x] (Needs: Tram hover) Tram puffs: clicking the tram car also puffs 6 small offWhite shards upward from it that fade in 0.8 s (one instanced mesh, one `useFrame`, none under reduced motion)
 - [ ] (Needs: Three stations) Route map pill: a small mono pill in the header area drawing a 3 dot route line (CSS only, station dots light up as the car passes), `aria-hidden`, hidden below `sm`
 - [ ] (Needs: Tram car) Help panel: add one line for the tram ("watch the tram loop the islands, click it to stop it")
 - [ ] (model) Generic tram car, ONE car in its own GLB (`tram.glb`): a rounded faceted body in `PALETTE.mint` and `offWhite`, two glowing window bands, a pantograph arm, small bogies, under 4k triangles, no numbers, stripes or logos. Only attempt if the procedural car looks flat after review; counts toward the three model cap
