@@ -31,6 +31,12 @@ const coralSet = (hex, k) => {
 };
 export const CORAL = coralSet(P.coral, 0.3);
 export const CORAL_ALT = coralSet(mix(P.coral, P.sun, 0.12), 0.4);
+// Darker lower step on each barrier: coral leaning garnet, so the block has a plinth, not one flat tone.
+export const CORAL_LOW = coralSet(mix(P.coral, P.garnet, 0.34), 0.2);
+// Barrier stripe: cream warmed toward peach and sand, shade from ramp() pulled back to the token so
+// shaded faces stay warm sand, never grey-beige. Lives in its own mesh with a soft peach emissive.
+const r = ramp(mix(mix(P.white, P.sand, 0.55), P.coral, 0.14));
+export const STRIPE = [r.mid.clone().lerp(r.light, 0.15), r.mid, ramp(mix(P.sand, P.coral, 0.3)).mid];
 export const SUN = set(P.sun, 0.25);
 // Hub holes, lift slots and pins: night blue leaning toward electric blue.
 export const DEEP = set(mix(P.navy, P.blue, 0.35), 0.3);

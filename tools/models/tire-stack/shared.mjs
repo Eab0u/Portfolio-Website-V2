@@ -17,6 +17,7 @@ export const sand = new Soup();   // sand patch under the barriers, sand pebbles
 export const reflect = new Soup(); // barrier reflector squares
 export const violet = new Soup(); // barrier base skirts
 export const mint = new Soup();   // hub cap on the top tire
+export const stripe = new Soup(); // peach-cream barrier stripes
 
 // Layout: the tire stack stands left of centre on grass; three barrier blocks (about 60% of the
 // stack height) stand in a straight, slightly staggered row to its right, a sun cone ends the row.

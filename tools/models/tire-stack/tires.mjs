@@ -44,12 +44,12 @@ function tire(cx, cz, y0, k, warm, top, t) {
   for (let i = 0; i < LUGS; i++) {
     const a = ((i + 0.5 + 0.5 * t) / LUGS) * Math.PI * 2, d = V(Math.cos(a), 0, Math.sin(a));
     const p = (rad) => V(cx + d.x * rad, ym, cz + d.z * rad);
-    extrude(blue, p(R - e - 0.012), p(R - e + 0.016), chamfer(0.05, 0.056, 0.006), lug, { side: V(0, 1, 0), caps: "b" });
+    extrude(blue, p(R - e - 0.01), p(R - e + 0.028), chamfer(0.064, 0.058, 0.008), lug, { side: V(0, 1, 0), caps: "b" });
   }
   // Dark navy bead ring filling the seam where this tire sits on the one below.
   if (t > 0) {
     // Closed profile: its lips tuck into the chamfers above and below, so no slot shows.
-    const J = [[R - 0.022, y0], [R + 0.004, y0 + 0.004], [R + 0.008, y0 + 0.018], [R + 0.004, y0 + 0.032], [R - 0.012, y0 + 0.037]]
+    const J = [[R - 0.02, y0 + 0.006], [R - 0.002, y0 + 0.009], [R + 0.002, y0 + 0.017], [R - 0.002, y0 + 0.025], [R - 0.014, y0 + 0.029]]
       .map(([rad, y]) => ring(cx, cz, rad, y, 0, 28));
     for (let j = 0; j < 4; j++) band(deep, J[j], J[j + 1], SEAM, (p) => radial(p).add(V(0, j < 2 ? -0.5 : 0.5, 0)));
   }
@@ -60,17 +60,21 @@ function tire(cx, cz, y0, k, warm, top, t) {
     const T = CREAM_TOP, Hd = y1 - 0.025, ya = Hd + 0.035;
     const l0 = ring(cx, cz, R - c - 0.012, y1 + 0.014, k), l1 = ring(cx, cz, R - c - 0.034, y1 + 0.014, k), l2 = ring(cx, cz, R - c - 0.046, y1, k);
     band(soup, R4, l0, T, slope(1)); band(soup, l0, l1, T, UP); band(soup, l1, l2, T, (p) => radial(p).negate().add(V(0, 0.5, 0)));
-    const s0 = ring(cx, cz, R - 0.095, y1, k), s1 = ring(cx, cz, R - 0.125, y1, k);
-    band(soup, l2, s0, T, UP); band(sunny, s0, s1, SUN, UP); band(soup, s1, H0, T, UP);
-    band(cream, H0, H1, T, (p) => V(cx - p.x, 0.3, cz - p.z));
-    const cap = ring(cx, cz, r, Hd, k);
-    band(deep, H1, cap, SEAM, (p) => V(cx - p.x, 0, cz - p.z));
+    const s0 = ring(cx, cz, 0.212, y1, k), s1 = ring(cx, cz, 0.188, y1, k), rt = 0.15;
+    const G0 = ring(cx, cz, rt + 0.022, y1, k), G1 = ring(cx, cz, rt, y1 - 0.03, k);
+    band(soup, l2, s0, T, UP); band(sunny, s0, s1, SUN, UP); band(soup, s1, G0, T, UP);
+    band(cream, G0, G1, T, (p) => V(cx - p.x, 0.3, cz - p.z));
+    const cap = ring(cx, cz, rt, Hd, k), boss = ring(cx, cz, 0.05, ya + 0.012, k + 0.5, 8);
+    band(deep, G1, cap, SEAM, (p) => V(cx - p.x, 0, cz - p.z));
     fan(mint, cap, V(cx, ya, cz), MINT, UP);
-    miniCone(cx + Math.cos(2.4) * 0.19, cz + Math.sin(2.4) * 0.19, y1);
+    // Raised sun boss in the cap's middle, so the hub reads from a distance.
+    const bossBase = ring(cx, cz, 0.06, ya - 0.004, k + 0.5, 8);
+    band(sunny, bossBase, boss, SUN, (p) => V(p.x - cx, 0.4, p.z - cz)); fan(sunny, boss, V(cx, ya + 0.02, cz), SUN, UP);
+    miniCone(cx + Math.cos(2.4) * 0.2, cz + Math.sin(2.4) * 0.2, y1);
     // Bolt ring: eight small sun bolts on the cap's slope.
     for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2, x = cx + Math.cos(a) * 0.065, z = cz + Math.sin(a) * 0.065, y = ya - 0.035 * (0.065 / r);
-      extrude(sunny, V(x, y - 0.004, z), V(x, y + 0.014, z), rect(0.018, 0.018), SUN, { side: V(Math.cos(a), 0, Math.sin(a)), caps: "b" });
+      const a = (i / 8) * Math.PI * 2, x = cx + Math.cos(a) * 0.105, z = cz + Math.sin(a) * 0.105, y = ya - 0.035 * (0.105 / rt);
+      extrude(sunny, V(x, y - 0.006, z), V(x, y + 0.018, z), rect(0.026, 0.026), SUN, { side: V(Math.cos(a), 0, Math.sin(a)), caps: "b" });
     }
   } else {
     // Top sidewall: the ledge an off-centre tire above leaves exposed.
