@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useRef, type RefObject } from "react";
+import { useRef, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Object3D, type InstancedMesh } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PALETTE } from "@/lib/palette";
 
+const dummy = new Object3D(); // one scratch object for every frame
 const LIFE = 0.8; // seconds a puff lives
 const SPOTS: [number, number][] = [[-0.2, -0.06], [-0.1, 0.07], [0, -0.03], [0.1, 0.06], [0.2, -0.07], [0.28, 0.02]]; // x, z over the roof
 
@@ -14,7 +15,6 @@ const SPOTS: [number, number][] = [[-0.2, -0.06], [-0.1, 0.07], [0, -0.03], [0.1
 export default function TramPuffs({ startRef }: { startRef: RefObject<number> }) {
   const mesh = useRef<InstancedMesh>(null);
   const reduced = useReducedMotion();
-  const dummy = useMemo(() => new Object3D(), []);
   useFrame(() => {
     const m = mesh.current;
     if (!m || reduced) return;
