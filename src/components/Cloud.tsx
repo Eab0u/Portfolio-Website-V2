@@ -1,6 +1,7 @@
 "use client";
 
-import { Color, CylinderGeometry, IcosahedronGeometry, MeshStandardMaterial } from "three";
+import { BufferAttribute, Color, CylinderGeometry, IcosahedronGeometry, Matrix4, MeshStandardMaterial, Quaternion, Vector3, type BufferGeometry } from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { PALETTE } from "@/lib/palette";
 
 // Puffs: x, radius, value step (0 light, 1 mid, 2 shade). Each sits on the base plane (center y = 0.8 * radius).
@@ -11,36 +12,36 @@ const PUFFS: [number, number, number][] = [
   [-0.2, 0.28, 2],
   [1.02, 0.14, 0],
 ];
+const GLOW = [0.45, 0.25, 0.2]; // the old per-step emissive, folded into the vertex colors (brighter by about GLOW * 1.6)
 
-// Shared geometry and per-dim material sets, so every cloud reuses the same two geometries and three materials.
-const PUFF_GEO = new IcosahedronGeometry(1, 1);
-const BASE_GEO = new CylinderGeometry(1, 0.85, 1, 9);
-const MATERIALS = new Map<number, MeshStandardMaterial[]>();
+// One shared material (colors live in the vertices) and one merged geometry per dim, so every cloud is a single draw call.
+const MATERIAL = new MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.9 });
+const GEOMETRIES = new Map<number, BufferGeometry>();
 
-function materialsFor(dim: number) {
-  let mats = MATERIALS.get(dim);
-  if (!mats) {
-    mats = [
+function part(geo: BufferGeometry, [x, y, z]: number[], [sx, sy, sz]: number[], color: Color) {
+  const g = (geo.index ? geo.toNonIndexed() : geo.clone()).applyMatrix4(new Matrix4().compose(new Vector3(x, y, z), new Quaternion(), new Vector3(sx, sy, sz)));
+  const rgb = Array.from({ length: g.attributes.position.count }, () => [color.r, color.g, color.b]).flat();
+  return g.setAttribute("color", new BufferAttribute(new Float32Array(rgb), 3));
+}
+
+function geometryFor(dim: number) {
+  let geo = GEOMETRIES.get(dim);
+  if (!geo) {
+    const colors = [
       new Color(PALETTE.offWhite).lerp(new Color(PALETTE.sand), 0.12),
       new Color(PALETTE.ice).lerp(new Color(PALETTE.offWhite), 0.3),
       new Color(PALETTE.violet).lerp(new Color(PALETTE.ice), 0.4),
-    ]
-      .map((c) => c.lerp(new Color(PALETTE.navy).lerp(new Color(PALETTE.violet), 0.5), dim))
-      .map((c, i) => new MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: [0.45, 0.25, 0.2][i], flatShading: true, roughness: 0.9 }));
-    MATERIALS.set(dim, mats);
+    ].map((c, i) => c.lerp(new Color(PALETTE.navy).lerp(new Color(PALETTE.violet), 0.5), dim).multiplyScalar(1 + GLOW[i] * 1.6));
+    const puff = new IcosahedronGeometry(1, 1);
+    const parts = PUFFS.map(([x, r, step], i) => part(puff, [x, r * 0.8, (i % 3) * 0.1 - 0.1], [r, r * 0.8, r], colors[step]));
+    parts.push(part(new CylinderGeometry(1, 0.85, 1, 9), [0, 0, 0], [1.25, 0.07, 0.55], colors[2]));
+    geo = mergeGeometries(parts)!;
+    GEOMETRIES.set(dim, geo);
   }
-  return mats;
+  return geo;
 }
 
-// One cloud: clustered flat-shaded puffs on a flat base, in off-white, ice and violet value steps.
+// One cloud: clustered flat-shaded puffs on a flat base, in off-white, ice and violet value steps, merged into one mesh.
 export default function Cloud({ position = [0, 0, 0], scale = 1, dim = 0 }: { position?: [number, number, number]; scale?: number; dim?: number }) {
-  const mats = materialsFor(dim);
-  return (
-    <group position={position} scale={scale}>
-      {PUFFS.map(([x, r, step], i) => (
-        <mesh key={i} position={[x, r * 0.8, (i % 3) * 0.1 - 0.1]} scale={[r, r * 0.8, r]} geometry={PUFF_GEO} material={mats[step]} />
-      ))}
-      <mesh position={[0, 0, 0]} scale={[1.25, 0.07, 0.55]} geometry={BASE_GEO} material={mats[2]} />
-    </group>
-  );
+  return <mesh position={position} scale={scale} geometry={geometryFor(dim)} material={MATERIAL} />;
 }
