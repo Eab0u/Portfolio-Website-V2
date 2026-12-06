@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
+import { useCursor } from "@react-three/drei";
 import { BoxGeometry, ExtrudeGeometry, MeshStandardMaterial, Shape, type Group } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PALETTE } from "@/lib/palette";
@@ -17,6 +18,7 @@ const makeBody = () => {
   const shape = new Shape().moveTo(-x + C, -y).lineTo(x - C, -y).lineTo(x, -y + C).lineTo(x, y - C).lineTo(x - C, y).lineTo(-x + C, y).lineTo(-x, y - C).lineTo(-x, -y + C).closePath();
   return new ExtrudeGeometry(shape, { depth: 0.22, bevelEnabled: false }).translate(0, 0, -0.11);
 };
+const STOP_MS = 2000; // a click holds the car this long
 const WINDOWS = [-0.21, -0.07, 0.07, 0.21];
 
 const place = (g: Group, a: number) => {
@@ -25,15 +27,19 @@ const place = (g: Group, a: number) => {
 };
 
 // A generic tram car: a mint body, offWhite roof, four ice windows and a coral nose wedge. It glides around the TramLoop
-// oval and parks at a fixed spot under reduced motion. Render it inside the TramLoop group so the offsets match.
+// oval and parks at a fixed spot under reduced motion.
+// Hovering shows a pointer cursor and a soft ice rim; a click holds it still for 2 s. Render it inside the TramLoop group so the offsets match.
 export default function TramCar() {
   const car = useRef<Group>(null);
   const reduced = useReducedMotion();
+  const [hover, setHover] = useState(false);
+  const angle = useRef(0);
+  const stopUntil = useRef(0);
+  useCursor(hover);
   const win = useMemo(() => new BoxGeometry(0.09, 0.06, 0.25), []);
   const body = useMemo(() => makeBody(), []);
   const mats = useMemo(
     () => ({
-      body: new MeshStandardMaterial({ color: PALETTE.mint, flatShading: true }),
       roof: new MeshStandardMaterial({ color: PALETTE.offWhite, flatShading: true }),
       glass: new MeshStandardMaterial({ color: PALETTE.ice, emissive: PALETTE.ice, emissiveIntensity: 0.5, flatShading: true }),
       nose: new MeshStandardMaterial({ color: PALETTE.coral, flatShading: true }),
@@ -41,11 +47,25 @@ export default function TramCar() {
     [],
   );
   useEffect(() => () => { win.dispose(); body.dispose(); Object.values(mats).forEach((m) => m.dispose()); }, [win, body, mats]);
-  useEffect(() => { if (car.current) place(car.current, reduced ? 0.6 : 0); }, [reduced]);
-  useFrame((state) => { if (car.current && !reduced) place(car.current, state.clock.elapsedTime * SPEED); });
+  useEffect(() => {
+    if (reduced) angle.current = 0.6;
+    if (car.current) place(car.current, angle.current);
+  }, [reduced]);
+  useFrame((_, delta) => {
+    if (!car.current || reduced) return;
+    if (performance.now() >= stopUntil.current) angle.current += Math.min(delta, 0.1) * SPEED;
+    place(car.current, angle.current);
+  });
   return (
-    <group ref={car}>
-      <mesh geometry={body} material={mats.body} />
+    <group
+      ref={car}
+      onPointerOver={(e) => { e.stopPropagation(); setHover(true); }}
+      onPointerOut={() => setHover(false)}
+      onClick={(e) => { e.stopPropagation(); stopUntil.current = performance.now() + STOP_MS; }}
+    >
+      <mesh geometry={body}>
+        <meshStandardMaterial color={PALETTE.mint} emissive={PALETTE.ice} emissiveIntensity={hover ? 0.35 : 0} flatShading />
+      </mesh>
       <mesh material={mats.roof} position={[0, 0.08, 0]}><boxGeometry args={[0.5, 0.04, 0.2]} /></mesh>
       {WINDOWS.map((x) => <mesh key={x} geometry={win} material={mats.glass} position={[x, 0.02, 0]} />)}
       <mesh material={mats.nose} position={[0.36, 0, 0]} rotation={[0, 0, -Math.PI / 2]}><coneGeometry args={[0.1, 0.14, 4]} /></mesh>
