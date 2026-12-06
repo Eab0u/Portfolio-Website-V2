@@ -12,6 +12,7 @@ import Stall from "./Stall";
 import LanternString from "./LanternString";
 import Steam from "./Steam";
 import Plates from "./Plates";
+import MarketLampPosts from "./MarketLampPosts";
 import { STALLS, STALL_SCALE } from "@/lib/stalls";
 
 const BASE: [number, number, number] = [5.3, 1.2, -1];
@@ -34,6 +35,7 @@ export default function MarketIsland() {
         <Stall key={rotY} position={[...position]} rotation={[0, rotY, 0]} scale={STALL_SCALE} />
       ))}
       <Plates />
+      <MarketLampPosts />
       {quality !== "low" && <pointLight position={[0, 0.5, 0.1]} color={PALETTE.coral} intensity={3} distance={2.5} />}
       <LanternString />
       <Steam />
