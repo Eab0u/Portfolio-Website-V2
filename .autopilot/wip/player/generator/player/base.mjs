@@ -1,7 +1,7 @@
 // Grass tuft base: a chunky ten-sided turf disc with soft irregular patches on top, a
 // light bevel lip, a deep green skirt, blade tufts in three greens around the rim and two sun flowers.
-import { GRASS_HI, GRASS, GRASS_SOFT, GRASS_DEEP, FLOWER, SOCK } from "./palette.mjs";
-import { grass, glow, sock, band, fan, rr, V, UP, BASE_Y } from "./shared.mjs";
+import { GRASS_HI, GRASS, GRASS_SOFT, GRASS_DEEP, FLOWER, SOCK, BALL_SUN, BALL_VIOLET } from "./palette.mjs";
+import { grass, glow, sock, hair, band, fan, rr, geosphere, V, UP, BASE_Y } from "./shared.mjs";
 
 const N = 10, R = 0.62, CX = -0.07;
 const ring = (r, y, jit, k = 0) => Array.from({ length: N }, (_, i) => {
@@ -55,4 +55,7 @@ export function buildTufts() {
   T.forEach(([x, z, s, set]) => tuft(x, z, s, set));
   flower(-0.22, 0.3, 0.05);
   flower(0.3, -0.3, 0.045);
+  // A small faceless toy ball near the planted boot: sun facets with violet patches.
+  const r = 0.07, c = V(0.3, BASE_Y + r * 0.92, 0.4);
+  geosphere(c, r, 1, 1, (a, b, e, d) => (Math.abs(d.x) > 0.62 || Math.abs(d.z) > 0.8 ? hair : glow).lit(a, b, e, Math.abs(d.x) > 0.62 || Math.abs(d.z) > 0.8 ? BALL_VIOLET : BALL_SUN, d));
 }

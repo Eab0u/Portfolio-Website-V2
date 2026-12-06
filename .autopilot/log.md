@@ -205,3 +205,20 @@ Newest entries at the bottom.
 - (model) bowl: attempt (third model, cap reached), builder opus, 7 critic passes, avgs 6.50/7.00/6.83/7.17/7.17/7.17/7.17 (every score 7+). Early stop. Best round 10 (2,644 tris, 286 KB) saved to .autopilot/wip/bowl/. Ticket stays [ ].
 - Skipped: steamer model (three-model cap), Bump preloader (stale), bottom right cloud (no overlap at 1280). Failed model attempts did not use planned commits. No rate-limit stop.
 - Notes: checkout was shallow and detached; unshallowed and main re-pointed. Lint prints unused-variable warnings from the saved wip generators. Wip saves, log and state are folded into the last commit.
+
+## 2026-12-05 (run started 21:28 ET, planned 10, made 10)
+- (model) tire-stack: builder opus, artist critic APPROVE 7.50 on pass 1 (4,530 tris, 490 KB), code critic approved. Committed as feat: tire stack and barrier model. Deploy success.
+- feat: two lamp posts with sun lanterns at the market island edge (code rejected once for unshared materials, fixed; artist 7.50 change mode). Deploy success.
+- feat: market island drifts against the pointer (code approved; no artist run, motion only). Deploy success.
+- feat: mint tram car glides around the tram loop (code rejected once for a missing chamfer, fixed, approved; artist 7.50 change mode). Deploy success.
+- feat: tram car hover glow, pointer cursor and 2 s stop on click (code approved; no artist run, hover and click state only). Deploy success.
+- feat: clicking the tram car puffs six shards (code approved; no artist run, click only). It was pushed with a react-hooks/immutability lint error because my shell chained the commit after the check without stopping on failure.
+- fix: tram puffs scratch object moved to module level to pass lint (code approved). Counts as one commit. Deploy success.
+- docs: help panel lists the tram (code approved). Deploy success.
+- perf: merge each cloud into one vertex-colored mesh, 36 draw calls down to 6 (code approved; artist 7.67 change mode after the glow was folded into brighter vertex colors).
+- feat: three tram stations on the loop with coral roofs and sun lamps (code approved; artist 7.33 then 7.50 after coral roof and bigger lamp).
+- (model) player: attempt, builder opus, 5 critic passes, avgs 6.83/7.17/7.17/7.17/7.17 (every score 7+). Early stop. Best round 73 (2,172 tris, 245 KB) saved to .autopilot/wip/player/. Ticket stays [ ].
+- (model) bowl: attempt (third model, cap reached), builder opus, 5 critic passes, avgs 7.00/7.17/7.33/7.33/7.33 (every score 7+). Early stop. Best round 82 (2,932 tris, 320 KB) saved to .autopilot/wip/bowl/. Ticket stays [ ].
+- Blocked: "Place two tire stacks on the racing island" marked [!]: code critic rejected twice (footprint of the GLB slab only fits the apron at scale 0.12, about 2 px at the hero camera). Reverted, no commit.
+- Skipped: steamer model (three-model cap), Bump preloader and bottom right cloud (stale). Mobile top bar was already done, marked [x].
+- Notes: checkout was shallow and detached, unshallowed and main re-pointed. Failed model attempts did not use planned commits. No rate-limit stop. Lesson: run npm run check and stop on a nonzero exit before committing.
