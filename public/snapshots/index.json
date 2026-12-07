@@ -58,5 +58,17 @@
     "summary": "",
     "caption": "Hover glow, far mountains, About and Contact windows, accent color and a market island.",
     "deploymentUrl": null
+  },
+  {
+    "week": 7,
+    "date": "2026-12-07",
+    "image": "/snapshots/week-07.png",
+    "sha": "8c0c950",
+    "commits": 37,
+    "added": 2909,
+    "removed": 875,
+    "summary": "",
+    "caption": "",
+    "deploymentUrl": null
   }
 ]
