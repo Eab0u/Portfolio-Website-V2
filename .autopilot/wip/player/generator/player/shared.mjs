@@ -35,8 +35,6 @@ export const dark = new Soup();
 export const hair = new Soup();
 export const glow = new Soup();
 export const trim = new Soup();
-export const sole = new Soup();
-export const mint = new Soup();
 export const grass = new Soup();
 export const UP = V(0, 1, 0);
 export const Z = V(0, 0, 1);
@@ -46,12 +44,12 @@ export const Z = V(0, 0, 1);
 export const BASE_Y = 0.15;
 export const HIP = V(0.0, 1.02, 0), NECK = V(0.15, 1.6, 0), HEAD = V(0.22, 1.845, 0);
 export const LEGS = {
-  left: { hip: V(0.05, 1.0, 0.12), knee: V(0.41, 0.68, 0.23), ankle: V(0.21, 0.3, 0.15), toe: V(0.43, 0.3, 0.15), k: 1.08 },
-  right: { hip: V(-0.05, 1.0, -0.14), knee: V(-0.2, 0.7, -0.2), ankle: V(-0.45, 1.0, -0.2), toe: V(-0.516, 0.948, -0.2), k: 0.9 },
+  left: { hip: V(0.05, 1.0, 0.13), knee: V(0.41, 0.71, 0.23), ankle: V(0.21, 0.31, 0.15), toe: V(0.45, 0.31, 0.15), k: 1.2 },
+  right: { hip: V(-0.05, 1.0, -0.15), knee: V(-0.22, 0.73, -0.36), ankle: V(-0.47, 1.06, -0.37), toe: V(-0.545, 1.005, -0.37), k: 1.02 },
 };
 export const ARMS = {
   right: { sh: V(0.15, 1.51, -0.29), el: V(0.36, 1.3, -0.5), hand: V(0.53, 1.62, -0.6), f: 0.5 },
-  left: { sh: V(0.1, 1.51, 0.29), el: V(-0.14, 1.33, 0.42), hand: V(-0.06, 1.12, 0.5), f: 0.75 },
+  left: { sh: V(0.1, 1.51, 0.29), el: V(-0.2, 1.32, 0.43), hand: V(-0.17, 1.08, 0.51), f: 0.75 },
 };
 
 // Loft: sweep profile `prof` ([u, v] points) along axis points `pts`, scaled by `sc[i]`.

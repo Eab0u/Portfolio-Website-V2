@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Color, Object3D, type InstancedMesh } from "three";
 import { PALETTE } from "@/lib/palette";
 import PitchFlags from "./PitchFlags";
+import PitchLights from "./PitchLights";
 
 const W = 0.4; // pitch length (x)
 const D = 0.26; // pitch depth (z)
@@ -47,6 +48,7 @@ export default function Pitch() {
         <meshStandardMaterial color={PALETTE.offWhite} flatShading />
       </instancedMesh>
       <PitchFlags w={W} d={D} />
+      <PitchLights w={W} d={D} />
       <group rotation-x={-Math.PI / 2} position-y={0.0095}>
         <mesh>
           <ringGeometry args={[0.046, 0.052, 24]} />

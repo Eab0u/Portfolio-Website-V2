@@ -222,3 +222,14 @@ Newest entries at the bottom.
 - Blocked: "Place two tire stacks on the racing island" marked [!]: code critic rejected twice (footprint of the GLB slab only fits the apron at scale 0.12, about 2 px at the hero camera). Reverted, no commit.
 - Skipped: steamer model (three-model cap), Bump preloader and bottom right cloud (stale). Mobile top bar was already done, marked [x].
 - Notes: checkout was shallow and detached, unshallowed and main re-pointed. Failed model attempts did not use planned commits. No rate-limit stop. Lesson: run npm run check and stop on a nonzero exit before committing.
+
+## 2026-12-07 (run started 21:28 ET, planned 5, made 5)
+- Rolled the week plan for 2026-12-07 (6 days: 12-07 x5, 12-09 x8, 12-10 x7, 12-11 x9, 12-12 x7, 12-13 x7); saved in the first commit.
+- feat: football island moved to a front left spot the camera sees from above, scale 0.3 (code rejected once for a long comment and missing overlap evidence, fixed and approved; artist 7.67 change mode). Deploy success.
+- feat: grass pitch with 5 mowing stripes and offWhite lines on the football island (code approved; artist 7.50 change mode). Deploy success.
+- feat: center circle and spot on the pitch (code approved; artist 7.67). Deploy success.
+- feat: four swaying corner flags, 4 degree sway, still under reduced motion (code approved; artist 7.50). Deploy success.
+- feat: two floodlights with sun point lights, skipped on low quality (artist rejected the ticket values, 6.33, grass blown out and lamps like flames; lowered light to 0.7, emissive 0.4, added thin posts, then artist 7.50 and code approved). Deploy status checked after push.
+- (model) player: attempt, builder opus, 7 critic passes, avgs 7.00/6.83/7.00/7.17/7.17/7.17/7.00 (every score 7+ except facets 6 on passes 1 and 2). Early stop. Best round 113 (1,928 tris, 216 KB) saved to .autopilot/wip/player/. Ticket stays [ ]. Note: after pass 2 scored lower than round 103 the builder continued from round 105 (it had landed the trim fix) instead of reverting to 103.
+- Skipped: no other Priority tickets were open. Failed model attempt did not use a planned commit. No rate-limit stop.
+- Notes: checkout was shallow and detached, unshallowed and main re-pointed. Screenshot needs a 7 s wait and a clean port 3000 (a stale server served an old build once).

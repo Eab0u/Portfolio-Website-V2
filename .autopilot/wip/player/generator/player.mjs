@@ -1,11 +1,11 @@
-// Generic faceless footballer: one chunky low-poly runner in mid-stride, a solid electric blue shirt (sun hem and collar band, pale-blue yoke) and
+// Generic faceless footballer: one chunky low-poly runner in mid-stride, a solid electric blue shirt (pale-blue yoke, no trim bands) and
 // plain warm cream off-white shorts (no stripes, trim, numbers or crest), sand skin, a violet hair cap, solid coral
-// socks, sun sock cuffs, violet wedge boots with sand soles and thin mint side seams, on a grass tuft base with sun flowers. No real kits.
+// socks, sun sock cuffs, violet wedge boots with darker violet soles and cleats, on a grass tuft base with sun flowers. No real kits.
 // Base sits at y = 0, the runner faces +x. Parts live in tools/models/player/.
 // Run from repo root: node tools/models/player.mjs (GLB is uncompressed, no Draco here).
 import { P, C, mix } from "./lib/palette.mjs";
 import { material, writeGlb } from "./lib/export.mjs";
-import { shirt, pale, skin, sock, dark, hair, glow, trim, sole, mint, grass } from "./player/shared.mjs";
+import { shirt, pale, skin, sock, dark, hair, glow, grass } from "./player/shared.mjs";
 import { buildBase, buildTufts } from "./player/base.mjs";
 import { PALE_SUN, PALE_SHADE, SKIN_SUN } from "./player/palette.mjs";
 import { buildLegs } from "./player/legs.mjs";
@@ -32,9 +32,6 @@ await writeGlb("public/models/player.glb", "Footballer", [
   { soup: skin.cool, name: "SkinShade", material: material("SkinShadeFlat", { roughness: 0.8, emissive: mix(P.sand, P.coral, 0.35), emissiveIntensity: 0.45 }) },
   { soup: sock, name: "Socks", material: material("SockFlat", { roughness: 0.8, emissive: mix(P.coral, P.garnet, 0.2), emissiveIntensity: 0.45 }) },
   { soup: dark, name: "Boots", material: material("BootFlat", { roughness: 0.6, emissive: C(P.violet), emissiveIntensity: 0.15 }) },
-  { soup: sole, name: "Soles", material: material("SoleFlat", { roughness: 0.7, emissive: mix(P.sand, P.coral, 0.25), emissiveIntensity: 0.45 }) },
   { soup: hair, name: "Hair", material: material("HairFlat", { roughness: 0.6, emissive: C(P.violet), emissiveIntensity: 0.18 }) },
-  { soup: mint, name: "Laces", material: material("MintFlat", { roughness: 0.6, emissive: C(P.mint), emissiveIntensity: 0.2 }) },
-  { soup: trim, name: "ShirtTrim", material: material("TrimFlat", { roughness: 0.6, emissive: mix(P.sun, P.coral, 0.15), emissiveIntensity: 0.6 }) },
   { soup: glow, name: "SunAccents", material: material("SunFlat", { roughness: 0.5, emissive: C(P.sun), emissiveIntensity: 0.35 }) },
 ]);
