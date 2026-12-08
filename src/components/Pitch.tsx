@@ -22,7 +22,7 @@ function place(mesh: InstancedMesh, boxes: [number, number, number, number][], y
 }
 
 // A flat grass pitch on the football island: 5 lighter mowing stripes (one instanced mesh) and offWhite
-// outline plus halfway line boxes (one more). Static, so it shares the island bob and needs no motion rule.
+// outline plus halfway line boxes (one more), a center circle ring and spot. Static, so it shares the island bob and needs no motion rule.
 export default function Pitch() {
   const stripes = useRef<InstancedMesh>(null);
   const lines = useRef<InstancedMesh>(null);
@@ -45,6 +45,16 @@ export default function Pitch() {
         <boxGeometry />
         <meshStandardMaterial color={PALETTE.offWhite} flatShading />
       </instancedMesh>
+      <group rotation-x={-Math.PI / 2} position-y={0.0095}>
+        <mesh>
+          <ringGeometry args={[0.046, 0.052, 24]} />
+          <meshStandardMaterial color={PALETTE.offWhite} flatShading />
+        </mesh>
+        <mesh>
+          <circleGeometry args={[0.01, 8]} />
+          <meshStandardMaterial color={PALETTE.offWhite} flatShading />
+        </mesh>
+      </group>
     </group>
   );
 }
