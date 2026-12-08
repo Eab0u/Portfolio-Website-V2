@@ -7,6 +7,7 @@ import type { Group } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PALETTE } from "@/lib/palette";
 import { useTintedIsland } from "@/hooks/useTintedIsland";
+import Pitch from "./Pitch";
 
 const BASE: [number, number, number] = [-2.9, -2.1, 1.6];
 
@@ -23,6 +24,7 @@ export default function FootballIsland() {
   return (
     <group ref={ref} position={BASE}>
       <primitive object={copy} scale={0.3} rotation={[0, 0.5, 0.05]} />
+      <Pitch />
     </group>
   );
 }
