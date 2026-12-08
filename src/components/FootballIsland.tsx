@@ -8,9 +8,9 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PALETTE } from "@/lib/palette";
 import { useTintedIsland } from "@/hooks/useTintedIsland";
 
-const BASE: [number, number, number] = [-5.2, 0.9, -1];
+const BASE: [number, number, number] = [-2.9, -2.1, 1.6];
 
-// The grass island for the football district, upper left, clear of the ring and the title band.
+// Grass island for the football district, front left and low so the pitch top shows.
 // Bobs on its own phase, still when reduced motion is on.
 export default function FootballIsland() {
   const ref = useRef<Group>(null);
@@ -22,7 +22,7 @@ export default function FootballIsland() {
   });
   return (
     <group ref={ref} position={BASE}>
-      <primitive object={copy} scale={0.2} rotation={[0, 0.5, 0.05]} />
+      <primitive object={copy} scale={0.3} rotation={[0, 0.5, 0.05]} />
     </group>
   );
 }
