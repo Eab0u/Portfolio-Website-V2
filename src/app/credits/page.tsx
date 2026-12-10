@@ -23,6 +23,8 @@ const MODELS: [string, number][] = [
   ["race-car.glb", 419],
   ["racing-island.glb", 932],
   ["referee-chair.glb", 213],
+  ["stand.glb", 312],
+  ["tire-stack.glb", 490],
   ["volleyball-net.glb", 214],
 ];
 
