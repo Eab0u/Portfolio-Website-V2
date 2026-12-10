@@ -233,3 +233,17 @@ Newest entries at the bottom.
 - (model) player: attempt, builder opus, 7 critic passes, avgs 7.00/6.83/7.00/7.17/7.17/7.17/7.00 (every score 7+ except facets 6 on passes 1 and 2). Early stop. Best round 113 (1,928 tris, 216 KB) saved to .autopilot/wip/player/. Ticket stays [ ]. Note: after pass 2 scored lower than round 103 the builder continued from round 105 (it had landed the trim fix) instead of reverting to 103.
 - Skipped: no other Priority tickets were open. Failed model attempt did not use a planned commit. No rate-limit stop.
 - Notes: checkout was shallow and detached, unshallowed and main re-pointed. Screenshot needs a 7 s wait and a clean port 3000 (a stale server served an old build once).
+
+## 2026-12-09 (run started 21:28 ET, planned 8, made 8)
+- (model) player: attempt, builder opus, 5 critic passes, avgs 6.67/6.67/7.00/7.00/7.00 (every score 7+ from pass 3). Early stop (no gain over the best of the earlier passes). Round 123 did not beat the saved round 113, so .autopilot/wip/player/ is unchanged. Ticket stays [ ]. Failed attempt did not use a planned commit.
+- feat: instanced crowd of 24 bobbing fans along the pitch side (code approved; artist 7.67 change mode). Deploy success.
+- (model) stand: builder opus, artist critic REJECT 7.17 on pass 1, APPROVE 7.50 on pass 2 (2,854 tris, 312 KB), code critic approved. Committed as feat: grandstand model. Deploy success.
+- feat: grandstand placed behind the football pitch in PitchStand.tsx (code approved; artist 7.67). Deploy success. Added the placement ticket myself because the model ticket text only built the model.
+- feat: football island 25 percent larger and turned (artist rejected once: crystal touched the racing island underside; island rotated about 3.1 rad so the crystal faces away, then artist 7.83 and code approved). Deploy success.
+- Blocked: Procedural footballer marked [!]: artist critic rejected twice (at 2x and 3x the figure is under 6 px and its blue shirt is lost in the pitch stripes and bloom). Reverted, no commit.
+- docs: credits list stand and tire stack models (code approved; no artist run, text only). Deploy success.
+- feat: preloader caption cycles three lines under the gem (code approved; artist 7.71). Deploy success.
+- feat: mobile top bar pills shrink to fit two rows below 480 px (code rejected once for a possible Hello and projects overlap at 360 px, fixed by moving about and contact beside Hello on row 2, then both approved; artist 7.67). Deploy success.
+- fix: tram ribbon polygonOffset and a bigger gap between the rings (code approved; artist approved in change mode, mobile dashes only partly reduced). Deploy status checked after push.
+- Skipped: no other Priority tickets open. Third model slot unused. No rate-limit stop.
+- Notes: checkout was shallow; unshallowed. A stray dev server on port 3100 survived my first kill (use pkill -f next-server), which made one screenshot show a stale build. The player builder left a stray sheet-round114.png in the repo root, deleted before committing.
