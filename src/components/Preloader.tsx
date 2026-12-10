@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useProgress } from "@react-three/drei";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { markRevealing, useSceneReady } from "@/lib/sceneReady";
+import PreloaderCaption from "./PreloaderCaption";
 import PreloaderGem from "./PreloaderGem";
 
 // Full-screen loading overlay: faceted gem that fades out on its own once loading reaches 100%. Sound stays off.
@@ -53,6 +54,7 @@ export default function Preloader() {
       }`}
     >
       <PreloaderGem leaving={done} />
+      <PreloaderCaption />
       <span className="sr-only">Loading</span>
     </div>
   );

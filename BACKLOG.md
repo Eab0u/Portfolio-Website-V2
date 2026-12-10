@@ -8,7 +8,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 
 ## Review 2026-12-06 visual (small, do after Priority)
 - [x] Credits: add `["tire-stack.glb", 490]` to `MODELS` in `src/app/credits/page.tsx` (check the real size with `ls -l public/models`) so credits lists every shipped model
-- [ ] Preloader caption: under the gem in `Preloader.tsx` add one mono line (text only, no counter, no button) that cycles "waking the islands", "lighting the lanterns", "laying the tram rails" every 0.8 s, mint at 70 percent opacity; static first line under reduced motion
+- [x] Preloader caption: under the gem in `Preloader.tsx` add one mono line (text only, no counter, no button) that cycles "waking the islands", "lighting the lanterns", "laying the tram rails" every 0.8 s, mint at 70 percent opacity; static first line under reduced motion
 - [ ] Mobile top bar: below 480 px shrink pill text to 11 px and padding to 6 by 10 px so the six pills fit in two rows (today three) and stop covering the crystal island
 - [ ] Mobile ring ribbon: at 390 px the tram ribbon shows white dashes and z-fights with the hub underside; lift the offWhite edge ring 0.01 above the night ring and set `polygonOffset` on both materials in `TramLoop.tsx`
 - [ ] Boulders: the bottom rocks in `Cloud.tsx` read grey (off-white center, blue-grey sides). Shift the three value steps to lit sand-rose, mid violet-rose and dark indigo so they stay inside the palette, no new objects
