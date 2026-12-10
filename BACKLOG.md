@@ -53,7 +53,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Floodlight glow: two `PALETTE.sun` point lights of intensity 1.5 and distance 2 above opposite pitch corners with small emissive lamp octahedra; skipped when `quality` is low (Needs: Pitch deck)
 - [x] Crowd dots: 24 instanced tiny cubes in `PALETTE.blue`, `garnet`, `sun` and `offWhite` along one long side of the pitch as a distant crowd, each with a small random bob height; still under reduced motion (Needs: Pitch deck)
 - [x] (model) Grandstand block (`stand.glb`): ONE short faceted stand with three tiers of seats in blue and garnet-mood bands, a violet roof slab, two small sun lamps, no crest, no text, under 3k triangles, placed along one long side of the pitch
-- [ ] Place `stand.glb` on the football island along the back long side of the pitch in a new `PitchStand.tsx` (useGLTF, scale so it is about 0.2 wide, face the pitch, share the island bob); the model carries its own small pitch strip, so hide or sink that strip under the real pitch (Needs: stand.glb)
+- [x] Place `stand.glb` on the football island along the back long side of the pitch in a new `PitchStand.tsx` (useGLTF, scale so it is about 0.2 wide, face the pitch, share the island bob); the model carries its own small pitch strip, so hide or sink that strip under the real pitch (Needs: stand.glb)
 
 ## Review 2026-11-29 (visual review, small, do after Priority)
 - [x] Far mountains: tint the `MountainRow` cones from near-black grey to `PALETTE.night` blended 30 percent toward `PALETTE.violet` (or the nearest purple in the palette), with a thin `PALETTE.mint` rim light on the top face; colors only, then one desktop shot to confirm they read as indigo, not grey
