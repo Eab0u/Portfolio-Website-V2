@@ -9,7 +9,7 @@ import { PALETTE } from "@/lib/palette";
 import { useTintedIsland } from "@/hooks/useTintedIsland";
 import Pitch from "./Pitch";
 
-const BASE: [number, number, number] = [-2.9, -2.1, 1.6];
+const BASE: [number, number, number] = [-3.05, -2.2, 1.8];
 
 // Grass island for the football district, front left and low so the pitch top shows.
 // Bobs on its own phase, still when reduced motion is on.
@@ -23,7 +23,7 @@ export default function FootballIsland() {
   });
   return (
     <group ref={ref} position={BASE}>
-      <primitive object={copy} scale={0.3} rotation={[0, 0.5, 0.05]} />
+      <primitive object={copy} scale={0.375} rotation={[0, 3.64, 0.05]} />
       <Pitch />
     </group>
   );
