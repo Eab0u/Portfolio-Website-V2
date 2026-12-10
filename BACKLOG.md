@@ -51,7 +51,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Center circle: a thin `PALETTE.offWhite` ring (one `ringGeometry`, 24 segments) and a small center spot on the pitch deck, flat shaded, no animation (Needs: Pitch deck)
 - [x] Corner flags: four tiny `PALETTE.coral` and `PALETTE.garnet` triangle flags on thin posts at the pitch corners, one instanced mesh for the cloths, a slow sway of 4 degrees that stops under reduced motion (Needs: Pitch deck)
 - [x] Floodlight glow: two `PALETTE.sun` point lights of intensity 1.5 and distance 2 above opposite pitch corners with small emissive lamp octahedra; skipped when `quality` is low (Needs: Pitch deck)
-- [ ] Crowd dots: 24 instanced tiny cubes in `PALETTE.blue`, `garnet`, `sun` and `offWhite` along one long side of the pitch as a distant crowd, each with a small random bob height; still under reduced motion (Needs: Pitch deck)
+- [x] Crowd dots: 24 instanced tiny cubes in `PALETTE.blue`, `garnet`, `sun` and `offWhite` along one long side of the pitch as a distant crowd, each with a small random bob height; still under reduced motion (Needs: Pitch deck)
 - [ ] (model) Grandstand block (`stand.glb`): ONE short faceted stand with three tiers of seats in blue and garnet-mood bands, a violet roof slab, two small sun lamps, no crest, no text, under 3k triangles, placed along one long side of the pitch
 
 ## Review 2026-11-29 (visual review, small, do after Priority)
