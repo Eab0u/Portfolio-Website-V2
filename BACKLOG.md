@@ -19,7 +19,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 ## Priority (do these first, in order)
 - [x] Add island name labels using drei `Html` (Needs: island ring)
 - [x] Focus the camera on an island when its label is clicked (GSAP tween) (Needs: island ring)
-- [ ] Add a "back to hub" button
+- [x] Add a "back to hub" button
 - [ ] Add keyboard navigation between islands (left and right arrows) (Needs: island ring)
 - [ ] Add swipe navigation between islands on touch (Needs: island ring)
 - [ ] Add a small map panel listing islands with click-to-fly (Needs: island ring)
