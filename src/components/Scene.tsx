@@ -18,6 +18,7 @@ import CameraRig from "./scene/CameraRig";
 import HubPines from "./scene/HubPines";
 import Island from "./scene/Island";
 import ModelErrorBoundary from "./ModelErrorBoundary";
+import IslandLabels from "./IslandLabels";
 import IslandRing from "./IslandRing";
 import MarketIsland from "./MarketIsland";
 import MountainRow from "./MountainRow";
@@ -88,6 +89,7 @@ export default function Scene() {
           </HubHover>
           <Satellites>
             <IslandRing />
+            <IslandLabels />
             <Guarded>
               <VolleyballIsland />
             </Guarded>

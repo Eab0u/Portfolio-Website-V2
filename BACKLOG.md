@@ -17,7 +17,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Ring islands vs football: the football island at left is too small to read, so after the move ticket in the football theme, raise its scale about 25 percent and nudge it away from the racing island so the two silhouettes do not touch at 1280 px
 
 ## Priority (do these first, in order)
-- [ ] Add island name labels using drei `Html` (Needs: island ring)
+- [x] Add island name labels using drei `Html` (Needs: island ring)
 - [ ] Focus the camera on an island when its label is clicked (GSAP tween) (Needs: island ring)
 - [ ] Add a "back to hub" button
 - [ ] Add keyboard navigation between islands (left and right arrows) (Needs: island ring)
