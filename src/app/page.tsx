@@ -5,6 +5,7 @@ import Preloader from "@/components/Preloader";
 import HelloPill from "@/components/HelloPill";
 import HelpButton from "@/components/HelpButton";
 import ContactButton from "@/components/ContactButton";
+import IslandKeys from "@/components/IslandKeys";
 import BackToHub from "@/components/BackToHub";
 import AboutButton from "@/components/AboutButton";
 import ProjectsButton from "@/components/ProjectsButton";
@@ -33,6 +34,7 @@ export default function Home() {
       <ProjectsButton />
       <SettingsButton />
       <BackToHub />
+      <IslandKeys />
       <header className="pointer-events-none absolute inset-x-0 bottom-12 text-center">
         <LookHint />
         <TitleReveal>

@@ -6,3 +6,6 @@ export const STOPS = [
   { id: "volleyball", name: "Volleyball", pos: [3.9, -1.5, 0.4], lift: 1.0 },
   { id: "market", name: "Night market", pos: [5.3, 1.2, -1], lift: 0.7 },
 ] as const;
+
+// Left to right order for arrow-key stepping; the hub sits in the middle.
+export const TOUR = ["racing", "football", "hub", "volleyball", "market"] as const;
