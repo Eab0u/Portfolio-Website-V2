@@ -1,18 +1,36 @@
 "use client";
 
+import { useRef } from "react";
 import { Html } from "@react-three/drei";
+import { Vector3, type Group } from "three";
 import { STOPS } from "@/lib/islands";
+import { flyTo } from "@/lib/focus";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-// Small name tags floating over the district islands. Text only for now, so they ignore the pointer.
+function Label({ name, position }: { name: string; position: [number, number, number] }) {
+  const ref = useRef<Group>(null);
+  const reduced = useReducedMotion();
+  return (
+    <group ref={ref} position={position}>
+      <Html center zIndexRange={[10, 0]}>
+        <button
+          type="button"
+          onClick={() => ref.current && flyTo(ref.current.getWorldPosition(new Vector3()), reduced)}
+          className="whitespace-nowrap rounded-full border border-[var(--accent)]/60 bg-black/40 px-2 py-0.5 font-mono text-[11px] text-[var(--accent)] backdrop-blur transition hover:bg-[var(--accent)]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+        >
+          {name}
+        </button>
+      </Html>
+    </group>
+  );
+}
+
+// Name tags floating over the district islands. Clicking one flies the camera to that island.
 export default function IslandLabels() {
   return (
     <>
       {STOPS.map(({ id, name, pos, lift }) => (
-        <Html key={id} position={[pos[0], pos[1] + lift, pos[2]]} center zIndexRange={[10, 0]} className="pointer-events-none">
-          <span className="whitespace-nowrap rounded-full border border-[var(--accent)]/60 bg-black/40 px-2 py-0.5 font-mono text-[11px] text-[var(--accent)] backdrop-blur">
-            {name}
-          </span>
-        </Html>
+        <Label key={id} name={name} position={[pos[0], pos[1] + lift, pos[2]]} />
       ))}
     </>
   );
