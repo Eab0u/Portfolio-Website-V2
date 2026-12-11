@@ -28,9 +28,9 @@ function geometryFor(dim: number) {
   let geo = GEOMETRIES.get(dim);
   if (!geo) {
     const colors = [
-      new Color(PALETTE.offWhite).lerp(new Color(PALETTE.sand), 0.12),
-      new Color(PALETTE.ice).lerp(new Color(PALETTE.offWhite), 0.3),
-      new Color(PALETTE.violet).lerp(new Color(PALETTE.ice), 0.4),
+      new Color(PALETTE.sand).lerp(new Color(PALETTE.garnet), 0.2), // lit sand-rose
+      new Color(PALETTE.violet).lerp(new Color(PALETTE.navy), 0.35).lerp(new Color(PALETTE.garnet), 0.15), // mid violet-rose
+      new Color(PALETTE.violet).lerp(new Color(PALETTE.navy), 0.8), // dark indigo
     ].map((c, i) => c.lerp(new Color(PALETTE.navy).lerp(new Color(PALETTE.violet), 0.5), dim).multiplyScalar(1 + GLOW[i] * 1.6));
     const puff = new IcosahedronGeometry(1, 1);
     const parts = PUFFS.map(([x, r, step], i) => part(puff, [x, r * 0.8, (i % 3) * 0.1 - 0.1], [r, r * 0.8, r], colors[step]));

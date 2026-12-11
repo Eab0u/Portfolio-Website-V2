@@ -42,14 +42,14 @@ export const Z = V(0, 0, 1);
 // Pose: running toward +x, left side at +z. Left leg forward, bent and planted on the grass, right leg
 // kicked up behind in the side plane, the ankle above the knee and the sole facing up and back; arms counter-swing (right arm forward, left arm back).
 export const BASE_Y = 0.15;
-export const HIP = V(0.0, 1.02, 0), NECK = V(0.15, 1.6, 0), HEAD = V(0.22, 1.845, 0);
+export const HIP = V(0.0, 1.02, 0), NECK = V(0.2, 1.6, 0), HEAD = V(0.3, 1.885, 0);
 export const LEGS = {
   left: { hip: V(0.05, 1.0, 0.13), knee: V(0.41, 0.71, 0.23), ankle: V(0.21, 0.31, 0.15), toe: V(0.45, 0.31, 0.15), k: 1.2 },
-  right: { hip: V(-0.05, 1.0, -0.15), knee: V(-0.22, 0.73, -0.36), ankle: V(-0.47, 1.06, -0.37), toe: V(-0.545, 1.005, -0.37), k: 1.02 },
+  right: { hip: V(-0.05, 1.0, -0.15), knee: V(-0.27, 0.72, -0.42), ankle: V(-0.51, 1.08, -0.36), toe: V(-0.585, 1.025, -0.36), k: 1.02 },
 };
 export const ARMS = {
-  right: { sh: V(0.15, 1.51, -0.29), el: V(0.36, 1.3, -0.5), hand: V(0.53, 1.62, -0.6), f: 0.5 },
-  left: { sh: V(0.1, 1.51, 0.29), el: V(-0.2, 1.32, 0.43), hand: V(-0.17, 1.08, 0.51), f: 0.75 },
+  right: { sh: V(0.19, 1.51, -0.29), el: V(0.39, 1.3, -0.5), hand: V(0.56, 1.62, -0.6), f: 0.5 },
+  left: { sh: V(0.14, 1.48, 0.29), el: V(-0.24, 1.32, 0.5), hand: V(-0.3, 1.08, 0.62), f: 0.75 },
 };
 
 // Loft: sweep profile `prof` ([u, v] points) along axis points `pts`, scaled by `sc[i]`.

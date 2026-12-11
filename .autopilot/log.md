@@ -247,3 +247,15 @@ Newest entries at the bottom.
 - fix: tram ribbon polygonOffset and a bigger gap between the rings (code approved; artist approved in change mode, mobile dashes only partly reduced). Deploy status checked after push.
 - Skipped: no other Priority tickets open. Third model slot unused. No rate-limit stop.
 - Notes: checkout was shallow; unshallowed. A stray dev server on port 3100 survived my first kill (use pkill -f next-server), which made one screenshot show a stale build. The player builder left a stray sheet-round114.png in the repo root, deleted before committing.
+
+## 2026-12-10 (run started 21:28 ET, planned 7, made 7)
+- feat: floating name labels over the four district islands (code approved; artist 7.83). Deploy success.
+- feat: clicking an island label flies the camera there with a GSAP tween (code approved; artist 8.00). Deploy success.
+- feat: back to hub button (code rejected once for overlapping the Hello pill under 640 px, moved to top center, then approved; artist 7.67). Deploy success.
+- feat: left and right arrow keys step between islands (code rejected once for bundling an Escape shortcut, removed, plus repeat guard and required id, then approved). Deploy success.
+- feat: horizontal swipe steps between islands on touch (code approved). Deploy success.
+- feat: map panel lists the islands and flies to the pick (code approved; artist rejected once at 6.50 for a cursor-dot screenshot artifact, an overlay on mobile and low pill fill, fill made opaque and list closes on pick, then 7.50). Deploy status checked after push.
+- fix: boulders shifted from grey to sand-rose, dusty violet-rose and indigo in Cloud.tsx (artist rejected once at 6.17: too saturated, steps too close; retuned, then 7.50; code approved). Deploy status checked after push.
+- (model) player: attempt, builder opus, 6 critic passes (rounds 117 to 122), avgs 7.00/7.17/7.33/7.33/7.33/7.33 (every score 7+). Early stop (no gain over the best earlier passes). Best round 122 (1,849 tris, 208 KB) saved to .autopilot/wip/player/ (replaces the older save). Ticket stays [ ]. Failed attempt did not use a planned commit. Open: fist and forearm still two stacked slabs at angle 2, knee block step, toe studs read as a card.
+- Skipped: no Priority ticket was skipped (all six code tickets done, player model attempted). Only one model attempt this run.
+- Notes: checkout was shallow, unshallowed. Needed fuser -k -9 3000/tcp and a sleep before rebuilding, a stale server served a broken build once. Camera focus currently aims edge-on at the Football island (lift is small); could be tuned later.

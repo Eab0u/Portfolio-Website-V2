@@ -56,5 +56,5 @@ export function buildTufts() {
   flower(-0.22, 0.3, 0.05);
   flower(0.3, -0.3, 0.045);
   // A small sun flower by the planted heel.
-  flower(0.08, 0.37, 0.04);
+  flower(-0.02, 0.44, 0.04);
 }
