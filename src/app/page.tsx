@@ -5,6 +5,7 @@ import Preloader from "@/components/Preloader";
 import HelloPill from "@/components/HelloPill";
 import HelpButton from "@/components/HelpButton";
 import ContactButton from "@/components/ContactButton";
+import IslandMap from "@/components/IslandMap";
 import IslandSwipe from "@/components/IslandSwipe";
 import IslandKeys from "@/components/IslandKeys";
 import BackToHub from "@/components/BackToHub";
@@ -37,6 +38,7 @@ export default function Home() {
       <BackToHub />
       <IslandKeys />
       <IslandSwipe />
+      <IslandMap />
       <header className="pointer-events-none absolute inset-x-0 bottom-12 text-center">
         <LookHint />
         <TitleReveal>

@@ -49,9 +49,13 @@ export function flyHome(reduced: boolean) {
   gsap.to(focus, { m: 0, duration: reduced ? 0 : 1.2, ease: "power3.inOut" });
 }
 
-// Move one stop along the tour (left to right), stopping at either end.
-export function step(dir: 1 | -1, reduced: boolean) {
-  const id = TOUR[Math.max(0, Math.min(TOUR.length - 1, stop + dir))];
+// Fly to a stop by id ("hub" goes home).
+export function go(id: string, reduced: boolean) {
   if (id === "hub") flyHome(reduced);
   else if (points[id]) flyTo(points[id](), reduced, id);
+}
+
+// Move one stop along the tour (left to right), stopping at either end.
+export function step(dir: 1 | -1, reduced: boolean) {
+  go(TOUR[Math.max(0, Math.min(TOUR.length - 1, stop + dir))], reduced);
 }

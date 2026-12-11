@@ -9,3 +9,5 @@ export const STOPS = [
 
 // Left to right order for arrow-key stepping; the hub sits in the middle.
 export const TOUR = ["racing", "football", "hub", "volleyball", "market"] as const;
+
+export const NAMES: Record<string, string> = { hub: "Hub", ...Object.fromEntries(STOPS.map((s) => [s.id, s.name])) };
