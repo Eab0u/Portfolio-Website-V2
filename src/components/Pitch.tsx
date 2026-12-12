@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Color, Object3D, type InstancedMesh } from "three";
 import { PALETTE } from "@/lib/palette";
 import PitchBall from "./PitchBall";
@@ -8,6 +8,7 @@ import PitchCrowd from "./PitchCrowd";
 import PitchGoals from "./PitchGoals";
 import PitchFlags from "./PitchFlags";
 import PitchLights from "./PitchLights";
+import PitchScore from "./PitchScore";
 import PitchStand from "./PitchStand";
 
 const W = 0.4; // pitch length (x)
@@ -32,6 +33,7 @@ function place(mesh: InstancedMesh, boxes: [number, number, number, number][], y
 export default function Pitch() {
   const stripes = useRef<InstancedMesh>(null);
   const lines = useRef<InstancedMesh>(null);
+  const [goals, setGoals] = useState(0);
   useLayoutEffect(() => {
     const sw = W / (STRIPES * 2);
     if (stripes.current) place(stripes.current, Array.from({ length: STRIPES }, (_, i) => [-W / 2 + sw * (2 * i + 1.5), 0, sw, D] as [number, number, number, number]), 0.0065, 0.003);
@@ -52,7 +54,8 @@ export default function Pitch() {
         <meshStandardMaterial color={PALETTE.offWhite} flatShading />
       </instancedMesh>
       <PitchFlags w={W} d={D} />
-      <PitchBall w={W} />
+      <PitchBall w={W} onKick={() => setGoals((n) => n + 1)} />
+      <PitchScore goals={goals} />
       <PitchGoals w={W} />
       <PitchLights w={W} d={D} />
       <PitchCrowd w={W} d={D} />

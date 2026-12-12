@@ -15,7 +15,7 @@ const HOP_S = 0.3;
 
 // A low-poly ball (icosahedron, detail 1) on the center spot. Click kicks it on a short arc toward a goal, then it
 // rolls back after 1.5 s. Goals alternate each kick. Reduced motion gives a 0.3 s hop only.
-export default function PitchBall({ w }: { w: number }) {
+export default function PitchBall({ w, onKick }: { w: number; onKick?: () => void }) {
   const ref = useRef<Mesh>(null);
   const reduced = useReducedMotion();
   const t = useRef(-1);
@@ -48,6 +48,7 @@ export default function PitchBall({ w }: { w: number }) {
         if (t.current >= 0) return;
         side.current = -side.current;
         t.current = 0;
+        onKick?.();
       }}
       onPointerOver={() => setHover(true)}
       onPointerOut={() => setHover(false)}
