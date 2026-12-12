@@ -12,7 +12,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Mobile top bar: below 480 px shrink pill text to 11 px and padding to 6 by 10 px so the six pills fit in two rows (today three) and stop covering the crystal island
 - [x] Mobile ring ribbon: at 390 px the tram ribbon shows white dashes and z-fights with the hub underside; lift the offWhite edge ring 0.01 above the night ring and set `polygonOffset` on both materials in `TramLoop.tsx`
 - [x] Boulders: the bottom rocks in `Cloud.tsx` read grey (off-white center, blue-grey sides). Shift the three value steps to lit sand-rose, mid violet-rose and dark indigo so they stay inside the palette, no new objects
-- [ ] Tram ribbon visibility: in `TramLoop.tsx` widen the night ribbon by 0.08 and give the inner offWhite edge a mint emissive of 0.4 so the route reads as a glowing rail against the dusk sky at 1280 px
+- [x] Tram ribbon visibility: in `TramLoop.tsx` widen the night ribbon by 0.08 and give the inner offWhite edge a mint emissive of 0.4 so the route reads as a glowing rail against the dusk sky at 1280 px
 - [ ] Timeline: replace the empty "Week 3 · no snapshot" card in `src/app/timeline` with the same card frame, a small dim ice gem and the line "Week 3 · the camera was off", so the grid does not look broken
 - [x] Ring islands vs football: the football island at left is too small to read, so after the move ticket in the football theme, raise its scale about 25 percent and nudge it away from the racing island so the two silhouettes do not touch at 1280 px
 

@@ -28,10 +28,10 @@ export default function TramLoop() {
     <group position={[0, -2.6, -2.5]}>
       <mesh rotation-x={-Math.PI / 2} scale={[1, SQUASH, 1]}>
         <ringGeometry args={[R - 0.28, R + 0.28, 64]} />
-        <meshStandardMaterial color={PALETTE.offWhite} flatShading polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} />
+        <meshStandardMaterial color={PALETTE.offWhite} emissive={PALETTE.mint} emissiveIntensity={0.4} flatShading polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-1} />
       </mesh>
       <mesh rotation-x={-Math.PI / 2} position-y={0.02} scale={[1, SQUASH, 1]}>
-        <ringGeometry args={[R - 0.2, R + 0.2, 64]} />
+        <ringGeometry args={[R - 0.24, R + 0.24, 64]} />
         <meshStandardMaterial color={PALETTE.night} flatShading polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
       </mesh>
       <instancedMesh ref={sleepers} args={[undefined, undefined, SLEEPERS]} frustumCulled={false}>
