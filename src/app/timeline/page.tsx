@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import CareerStrip from "@/components/CareerStrip";
 import FloatingShards from "@/components/FloatingShards";
+import { PALETTE } from "@/lib/palette";
 import { SKY } from "@/lib/sky";
 import snapshots from "../../../public/snapshots/index.json";
 
@@ -28,8 +29,12 @@ export default function Timeline() {
       <ul className="grid w-full max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {WEEKS.map((w) =>
           "missing" in w ? (
-            <li key={w.week} className="flex items-center justify-center rounded-xl border border-dashed border-[var(--accent)]/30 bg-black/20 p-6 font-mono text-xs opacity-60">
-              Week {w.week} · no snapshot
+            <li key={w.week} className="flex min-h-40 flex-col items-center justify-center gap-3 rounded-xl border border-[var(--accent)]/40 bg-black/30 p-6 font-mono text-xs text-[var(--accent)] backdrop-blur">
+              <svg aria-hidden width="28" height="34" viewBox="0 0 28 34" className="opacity-40">
+                <polygon points="14,0 28,12 14,34 0,12" fill={PALETTE.ice} />
+                <polygon points="14,0 28,12 14,14 0,12" fill={PALETTE.offWhite} opacity="0.35" />
+              </svg>
+              Week {w.week} · the camera was off
             </li>
           ) : (
             <li key={w.week} className="overflow-hidden rounded-xl border border-[var(--accent)]/40 bg-black/30 text-left backdrop-blur">
