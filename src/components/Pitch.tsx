@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { Color, Object3D, type InstancedMesh } from "three";
 import { PALETTE } from "@/lib/palette";
+import PitchBall from "./PitchBall";
 import PitchCrowd from "./PitchCrowd";
 import PitchGoals from "./PitchGoals";
 import PitchFlags from "./PitchFlags";
@@ -51,6 +52,7 @@ export default function Pitch() {
         <meshStandardMaterial color={PALETTE.offWhite} flatShading />
       </instancedMesh>
       <PitchFlags w={W} d={D} />
+      <PitchBall w={W} />
       <PitchGoals w={W} />
       <PitchLights w={W} d={D} />
       <PitchCrowd w={W} d={D} />
