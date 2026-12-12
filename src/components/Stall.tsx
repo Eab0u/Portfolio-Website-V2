@@ -17,8 +17,11 @@ export default function Stall(props: { position?: [number, number, number]; rota
   const mats = useRef<(MeshStandardMaterial | null)[]>([]);
   useCursor(hovered);
   useFrame((_, delta) => {
+    const target = 0.35 + (hovered ? 0.3 : 0);
+    const first = mats.current.find(Boolean);
+    if (!first || Math.abs(target - first.emissiveIntensity) < 0.002) return; // settled: no per-frame work
     const k = 1 - Math.exp(-delta * 15);
-    for (const m of mats.current) if (m) m.emissiveIntensity += (0.35 + (hovered ? 0.3 : 0) - m.emissiveIntensity) * k;
+    for (const m of mats.current) if (m) m.emissiveIntensity += (target - m.emissiveIntensity) * k;
   });
   useEffect(() => {
     if (!clicks) return;
