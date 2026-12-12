@@ -259,3 +259,17 @@ Newest entries at the bottom.
 - (model) player: attempt, builder opus, 6 critic passes (rounds 117 to 122), avgs 7.00/7.17/7.33/7.33/7.33/7.33 (every score 7+). Early stop (no gain over the best earlier passes). Best round 122 (1,849 tris, 208 KB) saved to .autopilot/wip/player/ (replaces the older save). Ticket stays [ ]. Failed attempt did not use a planned commit. Open: fist and forearm still two stacked slabs at angle 2, knee block step, toe studs read as a card.
 - Skipped: no Priority ticket was skipped (all six code tickets done, player model attempted). Only one model attempt this run.
 - Notes: checkout was shallow, unshallowed. Needed fuser -k -9 3000/tcp and a sleep before rebuilding, a stale server served a broken build once. Camera focus currently aims edge-on at the Football island (lift is small); could be tuned later.
+
+## 2026-12-11 (run started 21:28 ET, planned 9, made 9)
+- (model) player: attempt, builder opus, 4 critic passes (rounds 127, 130, 132, 135), avgs 7.17/7.17/7.00/7.00 (every score 7+). Early stop (no gain over the best earlier passes). Round 122 stays saved in .autopilot/wip/player/ (unchanged). Ticket stays [ ]. Failed attempt did not use a planned commit.
+- feat: two goals with an instanced net lattice at the pitch ends (code rejected once for a stray next-env.d.ts change and effect deps, fixed, then approved; artist 7.83). Deploy success.
+- feat: clickable pitch ball kicks toward a goal and rolls back (code approved; artist 7.67). Deploy success.
+- feat: goals badge over the pitch counts each kick (code approved; artist 7.33, badge could not be captured in a still). Deploy success.
+- style: tram ribbon wider with a mint glowing edge (code approved; artist 7.50). Deploy success.
+- feat: timeline missing week card framed with a dim gem, "the camera was off" (code approved; artist 7.50). Deploy success.
+- perf: tram windows merged into one mesh (code approved, no artist run, no visual change). Deploy success.
+- perf: settled stall awnings stop per-frame emissive work (code approved, no artist run). Deploy success.
+- feat: scene aria-label names the market, tram loop and football island (code approved). Deploy status checked after push.
+- chore: eslint ignores .autopilot/** (code approved). Deploy status checked after push.
+- Skipped: Priority player model only attempted once; floodlight and noodle bowl model tickets not taken (model slot used by the player attempt). The docs-only AUTOPILOT.md ticket was skipped because this run must not edit AUTOPILOT.md. Added a ticket to drop the unused eslint-disable in LanternString.tsx. No rate-limit stop.
+- Notes: checkout was shallow, unshallowed. Could not capture the goals badge or kick in a still (swiftshader clicks too slow), so the artist critics judged the idle scene. A stray next-env.d.ts edit from the dev server was caught by the code critic once; revert it before every check.
