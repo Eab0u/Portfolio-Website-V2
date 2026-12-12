@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useCursor } from "@react-three/drei";
 import { BoxGeometry, ExtrudeGeometry, MeshStandardMaterial, Shape, type Group } from "three";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import TramPuffs from "./TramPuffs";
 import { PALETTE } from "@/lib/palette";
@@ -38,7 +39,8 @@ export default function TramCar() {
   const stopUntil = useRef(0);
   const puffAt = useRef(-1e9); // when the last click puffed
   useCursor(hover);
-  const win = useMemo(() => new BoxGeometry(0.09, 0.06, 0.25), []);
+  // The four window boxes merged into one geometry, so the glass is one draw call.
+  const win = useMemo(() => mergeGeometries(WINDOWS.map((x) => new BoxGeometry(0.09, 0.06, 0.25).translate(x, 0.02, 0))), []);
   const body = useMemo(() => makeBody(), []);
   const mats = useMemo(
     () => ({
@@ -69,7 +71,7 @@ export default function TramCar() {
         <meshStandardMaterial color={PALETTE.mint} emissive={PALETTE.ice} emissiveIntensity={hover ? 0.35 : 0} flatShading />
       </mesh>
       <mesh material={mats.roof} position={[0, 0.08, 0]}><boxGeometry args={[0.5, 0.04, 0.2]} /></mesh>
-      {WINDOWS.map((x) => <mesh key={x} geometry={win} material={mats.glass} position={[x, 0.02, 0]} />)}
+      <mesh geometry={win} material={mats.glass} />
       <TramPuffs startRef={puffAt} />
       <mesh material={mats.nose} position={[0.36, 0, 0]} rotation={[0, 0, -Math.PI / 2]}><coneGeometry args={[0.1, 0.14, 4]} /></mesh>
     </group>

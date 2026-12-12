@@ -44,7 +44,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 ## Review 2026-12-06 (code review fixes, small, do after Priority)
 - [ ] Refactor only: add `src/lib/tram.ts` exporting `TRAM_R = 5.4`, `TRAM_SQUASH = 0.5` and a `tramPose(angle)` helper returning position and heading; use it in `TramLoop`, `TramCar` and `TramStations` so the oval lives in one place (no visual change)
 - [ ] Lint hygiene: add `.autopilot/**` to `globalIgnores` in `eslint.config.mjs` so the saved wip generators stop printing unused-variable warnings on every check (one line)
-- [ ] Perf: in `TramCar`, merge the four window boxes into one geometry with `mergeGeometries` from `three/examples/jsm/utils/BufferGeometryUtils.js` (no new dependency) and render it as one mesh with the glass material; same look, 3 fewer draw calls
+- [x] Perf: in `TramCar`, merge the four window boxes into one geometry with `mergeGeometries` from `three/examples/jsm/utils/BufferGeometryUtils.js` (no new dependency) and render it as one mesh with the glass material; same look, 3 fewer draw calls
 - [ ] Perf: in `Stall`, stop the awning emissive lerp once it is within 0.002 of the target (early return in `useFrame`), so settled stalls do no per-frame work; hover still fades over 0.2 s
 - [ ] Docs only: in `AUTOPILOT.md` step 4d and 4g, write the commands as `npm run check && git commit ...` (never chained with `;`) and add that no `Claude-Session:` line may follow the `Co-Authored-By` trailer in this repo
 - [ ] A11y: update the `aria-label` in `SceneClient.tsx` to also name the night market, the tram loop and the football island (one sentence, keep it under 250 characters)
