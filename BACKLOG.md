@@ -43,7 +43,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 
 ## Review 2026-12-06 (code review fixes, small, do after Priority)
 - [x] Lint: remove the unused `eslint-disable` directive at `src/components/LanternString.tsx:43` so `npm run check` prints no warnings (one line)
-- [ ] Refactor only: add `src/lib/tram.ts` exporting `TRAM_R = 5.4`, `TRAM_SQUASH = 0.5` and a `tramPose(angle)` helper returning position and heading; use it in `TramLoop`, `TramCar` and `TramStations` so the oval lives in one place (no visual change)
+- [x] Refactor only: add `src/lib/tram.ts` exporting `TRAM_R = 5.4`, `TRAM_SQUASH = 0.5` and a `tramPose(angle)` helper returning position and heading; use it in `TramLoop`, `TramCar` and `TramStations` so the oval lives in one place (no visual change)
 - [x] Lint hygiene: add `.autopilot/**` to `globalIgnores` in `eslint.config.mjs` so the saved wip generators stop printing unused-variable warnings on every check (one line)
 - [x] Perf: in `TramCar`, merge the four window boxes into one geometry with `mergeGeometries` from `three/examples/jsm/utils/BufferGeometryUtils.js` (no new dependency) and render it as one mesh with the glass material; same look, 3 fewer draw calls
 - [x] Perf: in `Stall`, stop the awning emissive lerp once it is within 0.002 of the target (early return in `useFrame`), so settled stalls do no per-frame work; hover still fades over 0.2 s

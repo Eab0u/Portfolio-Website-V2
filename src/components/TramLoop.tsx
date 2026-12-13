@@ -3,11 +3,12 @@
 import { useLayoutEffect, useRef } from "react";
 import { Object3D, type InstancedMesh } from "three";
 import { PALETTE } from "@/lib/palette";
+import { TRAM_R, TRAM_SQUASH } from "@/lib/tram";
 import TramCar from "./TramCar";
 import TramStations from "./TramStations";
 
-const R = 5.4; // x radius of the loop; z is squashed so it reads as a wide oval under the ring islands
-const SQUASH = 0.5;
+const R = TRAM_R; // x radius of the loop; z is squashed so it reads as a wide oval under the ring islands
+const SQUASH = TRAM_SQUASH;
 const SLEEPERS = 12;
 
 // A low flat tram loop: a night ribbon with an offWhite edge and 12 instanced sleepers. The loop is static; the TramCar on it glides (parked under reduced motion).

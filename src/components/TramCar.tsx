@@ -8,9 +8,8 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import TramPuffs from "./TramPuffs";
 import { PALETTE } from "@/lib/palette";
+import { tramPose } from "@/lib/tram";
 
-const R = 5.4; // same oval as TramLoop
-const SQUASH = 0.5;
 const SPEED = 0.07; // radians per second, a slow glide
 const C = 0.035; // body corner chamfer
 
@@ -24,8 +23,9 @@ const STOP_MS = 2000; // a click holds the car this long
 const WINDOWS = [-0.21, -0.07, 0.07, 0.21];
 
 const place = (g: Group, a: number) => {
-  g.position.set(Math.cos(a) * R, 0.1, Math.sin(a) * R * SQUASH);
-  g.rotation.y = Math.atan2(-Math.cos(a) * SQUASH, -Math.sin(a)); // nose along the direction of travel
+  const pose = tramPose(a);
+  g.position.set(pose.x, 0.1, pose.z);
+  g.rotation.y = pose.heading; // nose along the direction of travel
 };
 
 // A generic tram car: a mint body, offWhite roof, four ice windows and a coral nose wedge. It glides around the TramLoop
