@@ -40,25 +40,27 @@ export const UP = V(0, 1, 0);
 export const Z = V(0, 0, 1);
 
 // Pose: running toward +x, left side at +z. Left leg forward, bent and planted on the grass, right leg
-// kicked up behind in the side plane, the ankle above the knee and the sole facing up and back; arms counter-swing (right arm forward, left arm back).
+// kicked up behind, swung about 22 degrees outward with the knee bent about 90 degrees (shin up);
+// the shoulders counter-twist against the hips (right shoulder forward); arms counter-swing (right arm forward, left arm back).
 export const BASE_Y = 0.15;
-export const HIP = V(0.0, 1.02, 0), NECK = V(0.2, 1.6, 0), HEAD = V(0.3, 1.885, 0);
+// The torso leans about 6 degrees further forward than upright running (neck and head pushed toward +x).
+export const HIP = V(0.0, 1.02, 0), NECK = V(0.265, 1.59, 0), HEAD = V(0.37, 1.875, 0);
 export const LEGS = {
-  left: { hip: V(0.05, 1.0, 0.13), knee: V(0.41, 0.71, 0.23), ankle: V(0.21, 0.31, 0.15), toe: V(0.45, 0.31, 0.15), k: 1.2 },
-  right: { hip: V(-0.05, 1.0, -0.15), knee: V(-0.27, 0.72, -0.42), ankle: V(-0.51, 1.08, -0.36), toe: V(-0.585, 1.025, -0.36), k: 1.02 },
+  left: { hip: V(0.05, 1.0, 0.13), knee: V(0.42, 0.7, 0.22), ankle: V(0.23, 0.31, 0.16), toe: V(0.43, 0.31, 0.16), k: 1.2 },
+  right: { hip: V(-0.05, 1.0, -0.15), knee: V(-0.62, 0.98, -0.42), ankle: V(-0.64, 1.3, -0.76), toe: V(-0.715, 1.245, -0.76), k: 1.02 },
 };
 export const ARMS = {
-  right: { sh: V(0.19, 1.51, -0.29), el: V(0.39, 1.3, -0.5), hand: V(0.56, 1.62, -0.6), f: 0.5 },
-  left: { sh: V(0.14, 1.48, 0.29), el: V(-0.24, 1.32, 0.5), hand: V(-0.3, 1.08, 0.62), f: 0.75 },
+  right: { sh: V(0.27, 1.5, -0.28), el: V(0.47, 1.29, -0.5), hand: V(0.64, 1.61, -0.6), f: 0.5 },
+  left: { sh: V(0.16, 1.47, 0.3), el: V(-0.17, 1.25, 0.6), hand: V(-0.18, 0.96, 0.86), f: 0.75 },
 };
 
-// Loft: sweep profile `prof` ([u, v] points) along axis points `pts`, scaled by `sc[i]`.
+// Loft: sweep profile `prof` ([u, v] points, or a function of the ring index) along axis points `pts`, scaled by `sc[i]`.
 // `side` sets the profile's u direction; pick(i, seg) may swap the color set per face.
 export function loft(soup, pts, prof, sc, set, { side = Z, pick, caps = true } = {}) {
   const rings = pts.map((c, i) => {
     const a = V().subVectors(pts[Math.min(i + 1, pts.length - 1)], pts[Math.max(i - 1, 0)]).normalize();
     const u = side.clone().addScaledVector(a, -side.dot(a)).normalize(), w = V().crossVectors(a, u);
-    return prof.map(([pu, pv]) => c.clone().addScaledVector(u, pu * sc[i]).addScaledVector(w, pv * sc[i]));
+    return (typeof prof === "function" ? prof(i) : prof).map(([pu, pv]) => c.clone().addScaledVector(u, pu * sc[i]).addScaledVector(w, pv * sc[i]));
   });
   for (let i = 0; i < pts.length - 1; i++) {
     const m = pts[i].clone().lerp(pts[i + 1], 0.5), ax = V().subVectors(pts[i + 1], pts[i]).normalize();

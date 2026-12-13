@@ -24,8 +24,11 @@ export const SLEEVE = [SHIRT[0], SHIRT[1], SHIRT[1]];
 const SR2 = ramp(mix(P.blue, P.navy, 0.44));
 // Flat in every light, a full value step under the body, so the flanks read as their own plane.
 export const SIDE = [SR2.mid, SR2.mid, SR2.mid];
-// Torso body: one flat mid blue, so the shirt is solid (two steps in all: this and the side panel).
-export const TORSO = [SHIRT[1], SHIRT[1], SHIRT[1]];
+// Under-arm panel: one ramp() step deeper than the side panel, eased halfway back so it stays blue.
+export const UNDERARM = [mix(SR2.mid, SR2.shadow, 0.5), mix(SR2.mid, SR2.shadow, 0.5), mix(SR2.mid, SR2.shadow, 0.5)];
+// Torso body: three close blue steps (half-light, mid, half-shadow), so chest, crease and back facets
+// separate in value while the shirt stays one solid blue.
+export const TORSO = [mix(SHIRT[0], SHIRT[1], 0.45), SHIRT[1], mix(SHIRT[1], SB[2], 0.55)];
 // Grass toy ball: sun and violet patches.
 export const BALL_SUN = set(C(P.sun));
 export const BALL_VIOLET = set(C(P.violet));
@@ -38,22 +41,23 @@ export const BAND = [BAND_R.light, BAND_R.mid, BAND_R.mid];
 const SV = mix(P.white, P.sand, 0.14).lerp(C(P.coral), 0.04), SR = ramp(SV);
 const shortsShade = ramp(mix(SV, P.ice, 0.18).lerp(C(P.violet), 0.07)).mid.clone();
 export const SHORTS = [mix(SR.light, SV, 0.6).multiplyScalar(0.88), SV, shortsShade];
-// Leg openings: a lilac-to-coral step (pale lilac, coral cream, soft coral), so the hem reads as its own plane.
 // Waistband: a thin brighter cream line just under the shirt hem.
 export const WAIST = [SR.light, SR.light, SV];
-// Leg-opening shadow ring: a violet-blue step inside the shorts hem.
-export const OPEN_SHADE = set(mix(P.violet, P.blue, 0.4));
-export const OPENING = [mix(P.white, P.violet, 0.2).lerp(C(P.ice), 0.08).multiplyScalar(0.86), mix(P.white, P.coral, 0.26).multiplyScalar(0.94), mix(P.white, P.coral, 0.4).multiplyScalar(0.94)];
+// Leg openings: a darker cream step from ramp() of the shorts color (no lilac or violet piping).
+export const OPENING = [SR.mid, mix(SR.mid, SR.shadow, 0.3), mix(SR.mid, SR.shadow, 0.5)];
 // Skin: sand in the sun, a sand-to-amber mid, and a deeper amber shade from ramp() (no pink or salmon).
 const AMBER = mix(P.sand, P.coral, 0.3).multiplyScalar(0.96);
-// Shade step: ramp() of a coral-rose sand, eased halfway back, so shadows go rose, never orange-brown.
-const ROSE = mix(P.sand, P.coral, 0.4).lerp(C(P.violet), 0.1);
-export const SKIN = [ramp(mix(P.sand, P.coral, 0.1)).light, AMBER, mix(ramp(ROSE).shadow, ROSE, 0.5)];
+// Shade step: ramp() of a sun-warmed sand, eased a third toward amber, so shaded skin stays orange-tan
+// under the cool fill (a rose shade lit up salmon pink).
+const TAN = mix(ramp(mix(P.sand, P.sun, 0.2)).shadow, AMBER, 0.3);
+export const SKIN = [ramp(mix(P.sand, P.coral, 0.1)).light, AMBER, TAN];
 // Head: the same sand and amber, a touch lighter so the dome reads as one warm form.
 export const HEAD_SKIN = [mix(P.sand, P.coral, 0.12), mix(P.sand, P.coral, 0.22), AMBER];
 // Socks: one solid coral, pre-shifted toward garnet in every step (plain coral lands brick under the fill).
 export const SOCK = [mix(P.coral, P.garnet, 0.06).lerp(C(P.white), 0.12),
   mix(P.coral, P.garnet, 0.26).lerp(C(P.violet), 0.06), mix(P.coral, P.garnet, 0.5).lerp(C(P.violet), 0.06)];
+// Thumb wedge: one sand step lighter at the top so the fist reads as a hand, not a block.
+export const KNUCKLE = [mix(SKIN[0], P.white, 0.15), SKIN[0], SKIN[1]];
 // Knee block: the same sand as the leg, so it reads as a bevel, not a stuck-on cap.
 export const KNEE = SKIN;
 // Hair: saturated violet in light, deep blue-violet only in the darkest step; boots violet with lighter toes.
@@ -62,6 +66,9 @@ export const HAIR = [mix(P.violet, P.white, 0.12), C(P.violet), C(P.violet).mult
 export const HAIR_CAP = [HAIR[0], mix(P.violet, P.white, 0.06), mix(P.violet, P.white, 0.06)];
 // A lighter violet step for about a third of the hair facets (the side-part half and scattered plates).
 export const HAIR_LIGHT = [mix(P.violet, P.white, 0.3), mix(P.violet, P.white, 0.18), mix(P.violet, P.white, 0.06)];
+// Cap band: a mint ring above the brow, the cap's second tone (ramp light and mid only).
+const MINT = ramp(P.mint);
+export const CAP_BAND = [MINT.light, MINT.mid, MINT.mid];
 // Deep violet body, so the coral sock and sun cuff stand clear of the boot in value.
 export const BOOT = set(mix(P.violet, P.navy, 0.48));
 // Sole ring and toe cap: a lighter violet, so the boot reads as upper, sole and cap.
@@ -79,4 +86,4 @@ export const FLOWER = set(C(P.sun));
 // tinted mesh; light and mid skin steps go to the skin mesh's warm half, the amber shade to its cool half.
 export const PALE_SUN = new Set([SHORTS[0]]);
 export const PALE_SHADE = new Set([shortsShade]);
-export const SKIN_SUN = new Set([SKIN[0], SKIN[1], ...HEAD_SKIN]);
+export const SKIN_SUN = new Set([SKIN[0], SKIN[1], ...HEAD_SKIN, KNUCKLE[0]]);

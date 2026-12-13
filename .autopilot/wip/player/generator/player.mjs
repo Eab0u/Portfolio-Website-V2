@@ -1,6 +1,6 @@
 // Generic faceless footballer: one chunky low-poly runner in mid-stride, a solid electric blue shirt (pale-blue yoke, no trim bands) and
 // plain warm cream off-white shorts (no stripes, trim, numbers or crest), sand skin, a violet hair cap, solid coral
-// socks, sun sock cuffs, violet wedge boots with darker violet soles and cleats, on a grass tuft base with sun flowers. No real kits.
+// socks, sun sock cuffs, violet wedge boots with lighter violet soles and pyramid studs, on a grass tuft base with sun flowers. No real kits.
 // Base sits at y = 0, the runner faces +x. Parts live in tools/models/player/.
 // Run from repo root: node tools/models/player.mjs (GLB is uncompressed, no Draco here).
 import { P, C, mix } from "./lib/palette.mjs";
@@ -29,7 +29,7 @@ await writeGlb("public/models/player.glb", "Footballer", [
   { soup: pale.cool, name: "ShortsMid", material: material("ShortsMidFlat", { roughness: 0.8, emissive: mix(P.white, P.coral, 0.22).lerp(C(P.sun), 0.12), emissiveIntensity: 0.58 }) },
   { soup: pale.shade, name: "ShortsShade", material: material("ShortsShadeFlat", { roughness: 0.8, emissive: mix(P.white, P.coral, 0.25).lerp(C(P.violet), 0.12), emissiveIntensity: 0.55 }) },
   { soup: skin.warm, name: "Skin", material: material("SkinFlat", { roughness: 0.8, emissive: mix(P.sand, P.coral, 0.6), emissiveIntensity: 0.5 }) },
-  { soup: skin.cool, name: "SkinShade", material: material("SkinShadeFlat", { roughness: 0.8, emissive: mix(P.coral, P.violet, 0.15), emissiveIntensity: 0.4 }) },
+  { soup: skin.cool, name: "SkinShade", material: material("SkinShadeFlat", { roughness: 0.8, emissive: mix(P.coral, P.sun, 0.4), emissiveIntensity: 0.4 }) },
   { soup: sock, name: "Socks", material: material("SockFlat", { roughness: 0.8, emissive: mix(P.coral, P.garnet, 0.2), emissiveIntensity: 0.45 }) },
   { soup: dark, name: "Boots", material: material("BootFlat", { roughness: 0.6, emissive: C(P.violet), emissiveIntensity: 0.15 }) },
   { soup: hair, name: "Hair", material: material("HairFlat", { roughness: 0.6, emissive: C(P.violet), emissiveIntensity: 0.18 }) },

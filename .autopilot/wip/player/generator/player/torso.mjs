@@ -1,8 +1,8 @@
 // Torso and arms: plain off-white shorts with a same-color waistband, a solid chunky blue shirt (flared plain
-// hem lip, a pale-blue shoulder yoke, lighter chest and upper back panels, no stripes or trim bands), round shoulder
-// caps, short plain sleeves, a blue collar ring, a sand neck, and sand arms with block elbow hinges and faceted fists.
-import { SHIRT, HEM, SIDE, TORSO, SLEEVE, DEEP, SHORTS, WAIST, SKIN, CUFF } from "./palette.mjs";
-import { shirt, pale, skin, glow, loft, tube, extrude, chamfer, ball, V, Z, HIP, NECK, HEAD, ARMS } from "./shared.mjs";
+// hem lip, a few flat planes: light shoulder slope, sun-side front, deep back, no stripes or trim bands), chamfered
+// six-sided shoulder caps, short plain sleeves, a blue collar ring, a sand neck, and sand arms whose forearm tapers into one continuous faceted fist with a thumb wedge.
+import { SHIRT, HEM, SIDE, UNDERARM, TORSO, SLEEVE, DEEP, SHORTS, WAIST, SKIN, CUFF, KNUCKLE } from "./palette.mjs";
+import { shirt, pale, skin, glow, loft, tube, extrude, chamfer, circle, ball, V, Z, HIP, NECK, HEAD, ARMS } from "./shared.mjs";
 
 const at = (a, b, t) => a.clone().lerp(b, t);
 const axis = (t) => at(HIP, NECK, t);
@@ -12,17 +12,25 @@ function shorts() {
   // Ends inside the shirt (no waistband ledge, so nothing pokes through the hem).
   loft(pale, [axis(-0.14), axis(0.05), axis(0.19)], BODY, [1.12, 1.15, 1.0], SHORTS, { caps: "a" });
   // A thin brighter cream waistband line showing just under the shirt hem.
-  loft(pale, [axis(0.1), axis(0.135)], BODY, [1.13, 1.13], WAIST, { caps: false });
+  loft(pale, [axis(0.085), axis(0.12)], BODY, [1.07, 1.06], WAIST, { caps: false });
 }
 
+// Shirt planes: each face takes one flat blue chosen by where it faces (no per-triangle lighting steps), and
+// every ring is the same chamfered profile scaled along a straight axis, so each face is one planar quad.
+const flat = (c) => [c, c, c];
+const L = flat(SHIRT[0]), H = flat(TORSO[0]), M = flat(SHIRT[1]), D = flat(SIDE[0]);
+// Profile faces: 0 sun-side front corner, 1 front, 2 far front corner, 3 far side, 4-6 back, 7 sun-side flank.
+const FACE = [L, M, M, D, D, D, D, H];
+// Segments: 0 waist to chest, 1 chest to shoulder (a lighter front = the chest crease), 2 the chamfered
+// shoulder slope up to the neck (light on top, mid at the back).
+// Under each arm (segment 1, side faces 3 and 7) a deeper blue panel breaks up the back and flank slab.
+const pick = (k, seg) => (seg === 2 ? (k >= 3 && k <= 6 ? M : L) : seg === 1 && (k === 3 || k === 7) ? UNDERARM : seg === 1 && k === 1 ? H : FACE[k]);
+
 function body() {
-  const T = [0.16, 0.5, 0.92, 1.0], S = [1.06, 1.04, 1.22, 0.58];
-  // Tapered at the waist, wide at the shoulders. The shoulder slope takes the pale yoke, the front of the
-  // chest and upper back a lighter ice-blue panel, the lower flanks a deeper side panel (profile faces: 1 front, 3 and 7 sides).
-  const pick = (k) => (k === 3 || k === 7 ? SIDE : TORSO);
-  loft(shirt, T.map(axis), BODY, S, SHIRT, { pick, caps: false });
-  // One flat, even hem band a touch proud of the shirt: straight sides, a flat bottom cap.
-  loft(shirt, [axis(0.13), axis(0.2)], BODY, [1.12, 1.12], HEM, { caps: "a" });
+  // The body tapers about 18 percent from shoulder to waist, so the back reads as a trapezoid.
+  loft(shirt, [0.16, 0.72, 0.9, 1.0].map(axis), BODY, [0.98, 1.2, 1.26, 0.58], SHIRT, { pick, caps: false });
+  // Hem: a chamfered bevel facing down (one deep plane), then a straight lip with the body's planes.
+  loft(shirt, [axis(0.11), axis(0.135), axis(0.2)], BODY, [0.97, 1.08, 1.04], HEM, { caps: "a", pick: (k, seg) => (seg === 0 ? D : FACE[k]) });
   // Deeper electric-blue collar ring (no trim band) and neck.
   const up = V().subVectors(NECK, HIP).normalize();
   tube(shirt, NECK.clone().addScaledVector(up, -0.03), NECK.clone().addScaledVector(up, 0.035), 0.142, 0.12, DEEP, { n: 8, k: 0 });
@@ -32,20 +40,20 @@ function body() {
 }
 
 function arm({ sh, el, hand, f = 1 }) {
-  ball(shirt, sh, 0.126, SLEEVE, 0.95);
-  tube(shirt, sh, at(sh, el, 0.42), 0.11, 0.103, SLEEVE, { n: 7 });
+  // Sleeve: one six-sided loft with a chamfered shoulder cap (inner end, shoulder, sleeve end), two flat blues.
+  const sd = V().subVectors(el, sh).normalize();
+  loft(shirt, [sh.clone().addScaledVector(sd, -0.07), sh.clone().addScaledVector(sd, 0.01), at(sh, el, 0.42)], circle(1, 6), [0.08, 0.13, 0.108], SLEEVE, { pick: (k) => (k < 3 ? L : M) });
   // A thin sun-yellow chamfered cuff closing the sleeve.
   extrude(glow, at(sh, el, 0.4), at(sh, el, 0.48), chamfer(0.23, 0.23, 0.06), CUFF, { side: Z, scaleB: 0.94 });
   // Upper arm and forearm: two tapered, near-octagonal prisms overlapping at the elbow (no hinge slab).
   tube(skin, at(sh, el, 0.45), at(sh, el, 1.05), 0.1, 0.092, SKIN, { n: 9, side: Z });
-  // Forearm: one tapered nine-sided prism from elbow to wrist, then a short flare into a single
-  // rounded six-sided fist block, all one continuous sand form (no wrist slab, no thumb spike).
-  const fs = Math.min(1, f + 0.35), fr = (t) => (0.12 + (0.077 - 0.12) * (t / 0.88)) * fs;
-  const d = V().subVectors(hand, el).normalize(), r = 0.093 * fs, w0 = at(el, hand, 0.8), c = hand.clone().addScaledVector(d, 0.01);
-  tube(skin, at(el, hand, -0.04), w0, fr(0), fr(0.8), SKIN, { n: 9, side: Z, caps: "a" });
-  const f0 = c.clone().addScaledVector(d, -r * 0.6);
-  tube(skin, w0, f0, fr(0.8), r, SKIN, { n: 6, side: Z, caps: false });
-  tube(skin, f0, c.clone().addScaledVector(d, r * 0.8), r, r * 0.8, SKIN, { n: 6, side: Z, caps: "b" });
+  // Forearm and fist: one continuous eight-sided loft (elbow, mid, wrist, fist base, knuckles, fist end), the
+  // fist a touch wider than the forearm top, plus a small thumb wedge on top.
+  const fs = Math.min(1, f + 0.35), d = V().subVectors(hand, el).normalize(), c = hand.clone().addScaledVector(d, 0.01);
+  const pts = [at(el, hand, -0.04), at(el, hand, 0.4), at(el, hand, 0.78), c.clone().addScaledVector(d, -0.07), c, c.clone().addScaledVector(d, 0.07)];
+  loft(skin, pts, circle(1, 8, 0), [0.115, 0.1, 0.076, 0.124, 0.138, 0.1].map((r) => r * fs), SKIN);
+  const up = V().crossVectors(d, Z).normalize(), tb = c.clone().addScaledVector(up, -0.1 * fs).addScaledVector(d, -0.04);
+  tube(skin, tb, tb.clone().addScaledVector(d, 0.08).addScaledVector(up, -0.015), 0.04 * fs, 0.026 * fs, KNUCKLE, { n: 5 });
 }
 
 export function buildTorso() {

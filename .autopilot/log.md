@@ -273,3 +273,11 @@ Newest entries at the bottom.
 - chore: eslint ignores .autopilot/** (code approved). Deploy status checked after push.
 - Skipped: Priority player model only attempted once; floodlight and noodle bowl model tickets not taken (model slot used by the player attempt). The docs-only AUTOPILOT.md ticket was skipped because this run must not edit AUTOPILOT.md. Added a ticket to drop the unused eslint-disable in LanternString.tsx. No rate-limit stop.
 - Notes: checkout was shallow, unshallowed. Could not capture the goals badge or kick in a still (swiftshader clicks too slow), so the artist critics judged the idle scene. A stray next-env.d.ts edit from the dev server was caught by the code critic once; revert it before every check.
+
+## 2026-12-12 (run started 21:28 ET, planned 7, made 3, partial)
+- (model) player: attempt, builder opus, 5 critic passes (rounds 143, 146, 148, 149, 153), avgs 7.17/7.17/7.33/7.33/7.33 (every score 7+). Not approved. Best round 153 (1,857 tris, 209 KB) saved to .autopilot/wip/player/. Ticket stays [ ]. Open: trailing thigh, hem and boot cluster at angle 2, diamond facets on the trailing shorts leg, shirt back slab at angle 1, large near fist at angle 3.
+- chore: removed the unused eslint-disable in LanternString (code approved). Deploy success.
+- refactor: tram oval constants and pose in src/lib/tram.ts, verified identical over 100k angles (code approved, no visual change). Deploy success.
+- docs: save player best round (this commit, counts as the third planned commit).
+- Skipped: race-car loop ticket tried and reverted (the racing island top is edge-on at the hero camera so a 3 px car is invisible; note added to the ticket). Timeline week math and missing-week card tickets were already shipped, marked done. Remaining open tickets are stale, need a model, need a camera change, or would invent personal facts (About tools list), or need edits to forbidden files (VISION.md, AUTOPILOT.md), so I stopped rather than ship filler commits.
+- Notes: a stale next start served a 500 chunk once, fixed with fuser -k -9 3000/tcp. Wip files in the working tree made the first code critic reject; stash them while reviewing code tickets. No rate-limit stop.
