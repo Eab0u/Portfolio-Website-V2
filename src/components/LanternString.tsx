@@ -40,7 +40,6 @@ export default function LanternString() {
     }
     mesh.instanceMatrix.needsUpdate = true;
   };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     place(0);
     if (reduced && glow.current) glow.current.emissiveIntensity = REST;
