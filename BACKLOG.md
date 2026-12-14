@@ -6,6 +6,16 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 
 **Current theme: Cinematography, a director's cut camera (week of 2026-12-14). Per-island camera framing, title cards, letterbox and depth of field on focus, an auto tour, one cine camera prop. Football (player model stuck) and Racing (needs the camera framing) stay open.**
 
+## Review 2026-12-13 visual (small, do after Priority)
+- [ ] Start beat: in `Preloader.tsx` after the caption cycle finishes and the scene is ready, show a mono pill "enter the world" (mint, same style as the map pill); click, Enter or Space dismisses the preloader; under reduced motion show it at once; never autoplay sound
+- [ ] Hide the hero title block while focused: in `TitleReveal.tsx` use `useFocused` to fade the name and tagline to 0 over 0.3 s when an island is focused and back on hub, so it stops colliding with tram stations and boulders (leaves room for the lower third title card)
+- [ ] Title scrim: add a 160 px bottom gradient (night at 0.55 to transparent, `pointer-events-none`) behind the title block in `TitleReveal.tsx` so the tagline reads over the bright peach boulders
+- [ ] Mobile map pill: below 480 px move the map pill above the Timeline and Credits row at the left edge (bottom 56 px) so it stops covering "Built by Claude, one commit at a time."
+- [ ] Mobile labels: in `IslandLabels.tsx` clamp each label to 8 px inside the viewport at 390 px so "Night market" no longer clips to "Nigh"
+- [ ] Ribbon dashes at 390 px: in `TramLoop.tsx` raise `polygonOffsetFactor` and `polygonOffsetUnits` on the night ribbon to -2 and lift the edge ring 0.02 so the light dashes at the left and right edges go away
+- [ ] Sun pop: clicking the sun in `Sun.tsx` squashes it to 0.92 and springs to 1.08 and back over 0.4 s with a GSAP timeline; static under reduced motion
+- [ ] Timeline caption: add a one line `caption` for week 7 to `public/snapshots/index.json` (the 2026-12-07 week: tram ribbon, football island, night market glow) so the first card is not empty
+
 ## Review 2026-12-06 visual (small, do after Priority)
 - [x] Credits: add `["tire-stack.glb", 490]` to `MODELS` in `src/app/credits/page.tsx` (check the real size with `ls -l public/models`) so credits lists every shipped model
 - [x] Preloader caption: under the gem in `Preloader.tsx` add one mono line (text only, no counter, no button) that cycles "waking the islands", "lighting the lanterns", "laying the tram rails" every 0.8 s, mint at 70 percent opacity; static first line under reduced motion
