@@ -4,7 +4,7 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done, `[!]` blocked (reason after i
 Each ticket is ONE small problem (about 30 to 50 changed lines). Take the top unchecked ticket that fits the current theme. If none fit, take the top unchecked ticket. Reviewers add new tickets at the top.
 Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before planning new tickets.
 
-**Current theme: Football district, a generic pitch island, code first (week of 2026-12-07). Move the football island to a spot the camera sees from above, then pitch, goals, ball kick and score. Food and Transit are parked; Racing and the player model stay open under Priority.**
+**Current theme: Cinematography, a director's cut camera (week of 2026-12-14). Per-island camera framing, title cards, letterbox and depth of field on focus, an auto tour, one cine camera prop. Football (player model stuck) and Racing (needs the camera framing) stay open.**
 
 ## Review 2026-12-06 visual (small, do after Priority)
 - [x] Credits: add `["tire-stack.glb", 490]` to `MODELS` in `src/app/credits/page.tsx` (check the real size with `ls -l public/models`) so credits lists every shipped model
@@ -40,6 +40,25 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Make the `/dev/model-preview` lights neutral so palette colors show true: warm white sun (`#fff4e0`), neutral fill (`#e8ecff`) at lower intensity, ambient up a little. The old orange sun and blue fill shifted mint toward teal and caused model rejections.
 - [x] Replace the percent counter in the preloader with a small looping loading animation (a spinning faceted crystal made of CSS or a tiny R3F mesh, palette colors only). Keep the auto fade out.
 
+
+## Review 2026-12-13 (code review fixes, small, do after Priority)
+- [ ] Wrap `<RacingIsland />` in `<Guarded>` in `Scene.tsx` so a slow or failed `racing-island.glb` no longer blocks the hub, and fix the mis-indented outer `ModelErrorBoundary` block (formatting only, no other change)
+- [ ] Pitch ball hit area: in `PitchBall.tsx` add an invisible sphere mesh of radius 0.03 (transparent, opacity 0, `depthWrite` false) that owns the pointer handlers and the cursor, so the ball is easy to click on touch; the visible ball stays the same
+- [ ] Lights: in `PitchLights.tsx` replace the two floodlight point lights with one `PALETTE.sun` point light above the pitch center (intensity 1.0, distance 2.5), keep both lamp meshes; leaves four point lights in the scene
+- [ ] Stale focus: in `focus.ts` remember the focused stop id and, on window resize, re-read that stop's point and set `focus` x, y, z to it (no per-frame work, no new Vector3 per frame); also drop the `ref.current!` assertion in `IslandLabels.tsx`
+- [ ] `PitchCrowd.tsx`: give the color and placement layout effect a dependency list (`[reduced, w, d]`) so it stops running on every render
+- [ ] A11y: in `PitchScore.tsx` keep the `aria-live="polite"` wrapper always mounted (visually hidden when empty) and render the badge inside it once goals is 1 or more, so the first goal is announced
+- [ ] Credits: in `src/app/credits/page.tsx` replace the hand-typed `MODELS` sizes with `fs.statSync` over `public/models` at build time (server component, no new dependency), keeping the same KB format
+
+## Week of 2026-12-14 theme: Cinematography, a director's cut camera (original code and art, no film or studio marks)
+- [ ] Per-stop camera framing: add `view: { y, z }` to each entry of `STOPS` in `src/lib/islands.ts` and use it instead of the fixed `FOCUS_OFFSET` in `CameraRig.tsx`; give Racing y 1.6 and z 3.2 so the oval top faces the camera (this unblocks the race car loop ticket); check 1280 and 390 px shots
+- [ ] Title card: new `IslandTitle.tsx`, a mono lower third showing `NAMES[id]` that fades in over 0.4 s on arrival at an island and out after 2 s; expose the focused id from `focus.ts`; static and short under reduced motion
+- [ ] Letterbox on focus: in `Letterbox.tsx` slide the bars back to 6dvh while the camera is focused on an island (use `useFocused`) and out again on the hub; skipped under reduced motion
+- [ ] Depth of field: add `DepthOfField` from `@react-three/postprocessing` (already installed) to the composer in `Scene.tsx`, with `bokehScale` of `2 * focus.m` so the background softens only while an island is focused; skipped on low quality
+- [ ] Director's cut: new `DirectorsCut.tsx` pill styled like the map pill that runs the tour with `go()` every 4 s through `TOUR`; any key, pointer down or touch stops it; hidden under reduced motion
+- [ ] Help panel: add one line each for the arrow keys, swipe, map and the director's cut pill to the controls help (text only)
+- [ ] (model) Generic cine camera on a tripod (`cine-camera.glb`): faceted `PALETTE.violet` and `night` body box, lens barrel with an `ice` glass disc and a `sun` glint, two round reel discs on top, three splayed legs, under 3k triangles, no brand marks, no text; follows `ART_DIRECTION.md`
+- [ ] (Needs: cine-camera.glb) Place the cine camera at the front edge of the hub island facing the crystal, sharing the island bob, with a slow 15 degree pan back and forth (still under reduced motion)
 
 ## Review 2026-12-06 (code review fixes, small, do after Priority)
 - [x] Lint: remove the unused `eslint-disable` directive at `src/components/LanternString.tsx:43` so `npm run check` prints no warnings (one line)
@@ -106,7 +125,6 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Gate `/dev/model-preview`: in `src/app/dev/model-preview/page.tsx` call `notFound()` when `process.env.NODE_ENV === "production"` and `process.env.ENABLE_MODEL_PREVIEW` is unset, so the tool route is not live on Vercel (keep it working in `npm run dev`)
 - [x] Palette hygiene: replace `#ffffff` in `Particles` with `PALETTE.offWhite`, the hex shadows in `CursorDot` with `var(--accent)` based values, and `bg-[#0d0d1c]` on the credits card with a `--night` token in `globals.css` (colors only, no layout change)
 - [x] Split the 330 character class string in `CursorDot.tsx` line 41 into a `const` array joined with spaces (no behavior change, refactor only)
-- [ ] Racing without a model loop is now the best way to unblock Priority: do the 2026-11-15 "Racing without a model loop" ticket first this week and mark the Priority `racing-island.glb` ticket `[x] (superseded by procedural track)` when it passes
 - [x] Fix `tools/snapshot.mjs` week math (open since 2026-11-15, week 3 is missing and week 4 was taken early): name the week that just ended for a Monday run, so the 11-23 snapshot is week 5
 
 ## Week of 2026-11-23 theme: Public transit, a tram line between the islands (generic, no real network, route colors or signage)
@@ -120,7 +138,6 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] (model) Generic tram car, ONE car in its own GLB (`tram.glb`): a rounded faceted body in `PALETTE.mint` and `offWhite`, two glowing window bands, a pantograph arm, small bogies, under 4k triangles, no numbers, stripes or logos. Only attempt if the procedural car looks flat after review; counts toward the three model cap
 
 ## Review 2026-11-16 (visual review, do after Priority)
-- [ ] Preloader ritual: under the gem show a mono percent counter that counts to 100 over the minimum 2.4 s, then a "Start" pill; clicking it fades the overlay. Reduced motion skips the count and shows Start at once
 - [x] Mobile top bar: at 390 px Hello and projects touch. Add `top-14` to the Hello pill below the `sm` breakpoint and take a 390 px shot to confirm (one class change)
 - [x] Hub click feedback: on pointer down over the hub island, scale it to 1.04 and back over 0.3 s and burst 8 ice shards outward that fade in 0.8 s (reuse the shard mesh, no new deps); skipped under reduced motion
 - [x] Sun polish: shrink the sun about 25 percent, move it up and left so it clears the hub top on 390 px, and give it a soft `PALETTE.coral` rim light plus slow rotation so it matches the faceted shading
@@ -140,7 +157,6 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 
 ## Review 2026-11-15 (code review fixes, small, do after Priority)
 - [x] Refactor only (done 2026-11-21 over four commits): move `HeroCrystal`, `Island`, `HubHover` and `CameraRig` out of `src/components/Scene.tsx` (195 of 200 lines) into `src/components/scene/` files, and fix the mis-indented `ModelErrorBoundary` children. No behavior change; keep each diff under the limit by moving two components per commit if needed
-- [ ] Racing without a model loop: build the oval track in code on `RacingIsland`. A flat `ringGeometry` (`PALETTE.night` asphalt, `PALETTE.offWhite` edge) on a thin disc deck raised just above the island top, plus 24 instanced offWhite dashes along the center line, all sharing the island bob; no GLB, no artist-critic model loop. If this passes, mark the Priority `racing-island.glb` ticket `[x] (superseded by procedural track)`
 - [x] Use the shipped `pine.glb` (240 KB, currently never loaded): place two clones on the hub island rim behind the crystal (scale so they stay under the crystal tip, share the hub bob) and add `useGLTF.preload` for `/models/pine.glb` and `/models/referee-chair.glb`
 - [x] (already done: Hello pill has top-14 below sm) Mobile top bar: at 390 px the Projects pill (`right-52`) reaches the Hello pill (`left-4`). Take a 390 px shot, and if they touch, move the Hello pill to `top-14` below the `sm` breakpoint (one class change, nothing else)
 - [x] a11y: add `aria-expanded={open}` to the Help, Projects and Settings buttons so the open state is announced (they only have `aria-haspopup="dialog"` now)
@@ -234,7 +250,6 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Hero crystal: stop `Float` bobbing when `useReducedMotion` is true
 - [x] Add `role="img"` and an `aria-label` describing the 3D scene on the canvas wrapper in `SceneClient`
 - [x] Add the footer credit "Built by Claude, one commit at a time." to `src/app/page.tsx`
-- [ ] Update `VISION.md` intro ritual line: loader fades out by itself, no Start, no sound prompt
 - [x] Guard the weekly snapshot commit in `.github/workflows/weekly-snapshot.yml` with `git diff --cached --quiet ||`
 
 ## Next week theme tickets: World base, the floating archipelago
@@ -324,11 +339,6 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Add a nav link to `/timeline` in the world UI
 
 ## Football district (blue and garnet mood, original art only)
-- [ ] Add a procedural pitch island with stripe pattern and goals
-- [ ] Add a low-poly ball that can be clicked to kick (simple arc animation)
-- [ ] Add a goal detector and a score counter
-- [ ] Add instanced stadium stands around the pitch
-- [ ] Add glowing floodlights with soft bloom
 - [ ] Add confetti burst on goal
 - [ ] Add a penalty shootout toy (aim and shoot with the pointer)
 - [ ] Add a generic faceless low-poly player figure that idles near the ball
