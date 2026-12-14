@@ -6,6 +6,7 @@ import { useGLTF } from "@react-three/drei";
 import type { Group, Object3D } from "three";
 import { PALETTE } from "@/lib/palette";
 import { openPanel } from "@/lib/panelBus";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useSpot } from "./useSpot";
 import Tag from "./Tag";
 
@@ -22,8 +23,9 @@ export function Crates({ x, z }: { x: number; z: number }) {
     baseY.current = pad.current?.position.y ?? 0;
   }, [model]);
   useSpot({ id: "projects", x, z: z + 0.9, r: 0.8, auto: true, label: "Projects", onUse: () => openPanel("projects") });
+  const reduced = useReducedMotion();
   useFrame((s) => {
-    if (pad.current) pad.current.position.y = baseY.current + 0.02 + Math.sin(s.clock.elapsedTime * 2) * 0.015;
+    if (!reduced && pad.current) pad.current.position.y = baseY.current + 0.02 + Math.sin(s.clock.elapsedTime * 2) * 0.015;
   });
   return (
     <group position={[x, 0, z]} scale={1.1}>

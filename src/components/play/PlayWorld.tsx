@@ -8,6 +8,7 @@ import { playReady, usePlay } from "@/lib/play";
 import { updateXf, xf } from "@/lib/arenaXf";
 import Arena from "./Arena";
 import HubArena from "./hub/HubArena";
+import RacingArena from "./racing/RacingArena";
 import PlayCamera from "./PlayCamera";
 import Player from "./Player";
 import SkyDome from "./SkyDome";
@@ -39,7 +40,7 @@ export default function PlayWorld() {
       {light}
       <PlayCamera />
       <group ref={root}>
-        <Arena id={id}>{id === "hub" && <HubArena />}</Arena>
+        <Arena id={id}>{id === "hub" && <HubArena />}{id === "racing" && <RacingArena />}</Arena>
         <Player />
       </group>
     </>
