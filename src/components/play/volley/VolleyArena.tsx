@@ -21,6 +21,7 @@ export default function VolleyArena() {
   const shadow = useRef<Mesh>(null);
   const npc = useRef<Group>(null);
   const label = useRef<HTMLSpanElement>(null);
+  const last = useRef("");
   useEffect(() => {
     resetGame();
   }, []);
@@ -35,7 +36,11 @@ export default function VolleyArena() {
       npc.current.position.set(bot.x, 0, bot.z);
       npc.current.rotation.y += (Math.atan2(ball.x - bot.x, ball.z - bot.z) - npc.current.rotation.y) * Math.min(1, dt * 8);
     }
-    if (label.current) label.current.textContent = `You ${game.you} : ${game.bot} Bot (first to ${WIN})${game.msg ? " · " + game.msg : ""}`;
+    const txt = `You ${game.you} : ${game.bot} Bot (first to ${WIN})${game.msg ? " · " + game.msg : ""}`;
+    if (label.current && txt !== last.current) {
+      last.current = txt;
+      label.current.textContent = txt;
+    }
   });
   return (
     <group>
@@ -58,7 +63,7 @@ export default function VolleyArena() {
         <meshBasicMaterial color="#000" transparent opacity={0.3} />
       </mesh>
       <Html position={[0, 3.2, 0]} center zIndexRange={[10, 0]} style={{ pointerEvents: "none" }}>
-        <span ref={label} className="whitespace-nowrap rounded-full border border-[var(--accent)]/60 bg-black/50 px-3 py-1 font-mono text-xs text-[var(--accent)]" />
+        <span ref={label} role="status" className="whitespace-nowrap rounded-full border border-[var(--accent)]/60 bg-black/50 px-3 py-1 font-mono text-xs text-[var(--accent)]" />
       </Html>
     </group>
   );

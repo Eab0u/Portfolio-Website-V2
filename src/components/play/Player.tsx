@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef } from "react";
+import { Suspense, useRef } from "react";
+import ModelErrorBoundary from "../ModelErrorBoundary";
 import { useFrame } from "@react-three/fiber";
 import type { Group } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -73,7 +74,11 @@ export default function Player({ footballer = false }: { footballer?: boolean })
   return (
     <group ref={root}>
       <group ref={body}>
-        <Traveler reduced={reduced} footballer={footballer} />
+        <ModelErrorBoundary>
+          <Suspense fallback={null}>
+            <Traveler reduced={reduced} footballer={footballer} />
+          </Suspense>
+        </ModelErrorBoundary>
       </group>
       <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[0.38, 12]} />

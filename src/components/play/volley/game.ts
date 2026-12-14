@@ -79,7 +79,7 @@ export function stepGame(dt: number) {
     ball.vz *= 0.7;
   }
   if (game.state !== "rally") return;
-  if (pz * ball.z < 0 && ball.y < NET_H) {
+  if (pz * ball.z < 0 && ball.y < NET_H && Math.abs(pz) > 0.35) {
     ball.z = Math.sign(pz) * 0.05;
     ball.vz *= -0.25;
     score(other(game.last)); // into the net

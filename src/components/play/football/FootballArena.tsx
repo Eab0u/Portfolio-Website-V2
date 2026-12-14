@@ -49,6 +49,7 @@ function Keeper() {
 export default function FootballArena() {
   const b = useRef<Mesh>(null);
   const label = useRef<HTMLSpanElement>(null);
+  const last = useRef("");
   useEffect(() => {
     resetFootball();
   }, []);
@@ -59,7 +60,11 @@ export default function FootballArena() {
       b.current.rotation.x += ball.vz * dt * 3;
       b.current.rotation.z -= ball.vx * dt * 3;
     }
-    if (label.current) label.current.textContent = `Goals ${game.goals} · Saves ${game.saves}${game.msg ? " · " + game.msg : ""}`;
+    const txt = `Goals ${game.goals} · Saves ${game.saves}${game.msg ? " · " + game.msg : ""}`;
+    if (label.current && txt !== last.current) {
+      last.current = txt;
+      label.current.textContent = txt;
+    }
   });
   return (
     <group>
@@ -78,7 +83,7 @@ export default function FootballArena() {
         <meshStandardMaterial color="#fffaf0" emissive="#9be7ff" emissiveIntensity={0.25} flatShading />
       </mesh>
       <Html position={[0, 2.6, -GZ]} center zIndexRange={[10, 0]} style={{ pointerEvents: "none" }}>
-        <span ref={label} className="whitespace-nowrap rounded-full border border-[var(--accent)]/60 bg-black/50 px-3 py-1 font-mono text-xs text-[var(--accent)]" />
+        <span ref={label} role="status" className="whitespace-nowrap rounded-full border border-[var(--accent)]/60 bg-black/50 px-3 py-1 font-mono text-xs text-[var(--accent)]" />
       </Html>
     </group>
   );

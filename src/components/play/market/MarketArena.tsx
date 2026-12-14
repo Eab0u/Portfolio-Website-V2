@@ -80,7 +80,7 @@ export default function MarketArena() {
         ))}
       </ModelErrorBoundary>
       <Html position={[0, 2.5, 0]} center zIndexRange={[10, 0]} style={{ pointerEvents: "none" }}>
-        <span className="whitespace-nowrap rounded-full border border-[var(--accent)]/60 bg-black/50 px-3 py-1 font-mono text-xs text-[var(--accent)]">
+        <span role="status" className="whitespace-nowrap rounded-full border border-[var(--accent)]/60 bg-black/50 px-3 py-1 font-mono text-xs text-[var(--accent)]">
           Order: {nameOf(order)} · Carrying: {nameOf(carry)} · Served {served}
           {msg ? ` · ${msg}` : ""}
         </span>

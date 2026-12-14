@@ -41,7 +41,7 @@ export default function Timer() {
   });
   return (
     <Html position={[0, 1.5, 0]} center zIndexRange={[10, 0]} style={{ pointerEvents: "none" }} fullscreen={false}>
-      <span ref={el} className="whitespace-nowrap rounded-full border border-[var(--accent)]/60 bg-black/50 px-3 py-1 font-mono text-xs text-[var(--accent)]">Lap 1</span>
+      <span ref={el} aria-hidden className="whitespace-nowrap rounded-full border border-[var(--accent)]/60 bg-black/50 px-3 py-1 font-mono text-xs text-[var(--accent)]">Lap 1</span>
     </Html>
   );
 }

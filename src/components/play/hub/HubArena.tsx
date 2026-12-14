@@ -1,6 +1,8 @@
 "use client";
 
 import { PALETTE } from "@/lib/palette";
+import { Suspense } from "react";
+import ModelErrorBoundary from "../../ModelErrorBoundary";
 import HubCar from "./HubCar";
 import HubScatter from "./HubScatter";
 import { Crates, Lever } from "./HubProps";
@@ -24,11 +26,15 @@ export default function HubArena() {
           </mesh>
         ))}
       </group>
-      <Signboard x={-3.7} z={-2.3} ry={0.6} />
-      <Crates x={3.9} z={-2.5} />
-      <Mailbox x={-4.5} z={1.4} ry={1.2} />
-      <Lamp x={4.5} z={1.6} />
-      <Lever x={0.4} z={-4.5} ry={0} />
+      <ModelErrorBoundary>
+        <Suspense fallback={null}>
+          <Signboard x={-3.7} z={-2.3} ry={0.6} />
+          <Crates x={3.9} z={-2.5} />
+          <Mailbox x={-4.5} z={1.4} ry={1.2} />
+          <Lamp x={4.5} z={1.6} />
+          <Lever x={0.4} z={-4.5} ry={0} />
+        </Suspense>
+      </ModelErrorBoundary>
       <HubScatter />
       <HubCar />
     </group>
