@@ -14,7 +14,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Mobile labels: in `IslandLabels.tsx` clamp each label to 8 px inside the viewport at 390 px so "Night market" no longer clips to "Nigh"
 - [ ] Ribbon dashes at 390 px: in `TramLoop.tsx` raise `polygonOffsetFactor` and `polygonOffsetUnits` on the night ribbon to -2 and lift the edge ring 0.02 so the light dashes at the left and right edges go away
 - [ ] Sun pop: clicking the sun in `Sun.tsx` squashes it to 0.92 and springs to 1.08 and back over 0.4 s with a GSAP timeline; static under reduced motion
-- [ ] Timeline caption: add a one line `caption` for week 7 to `public/snapshots/index.json` (the 2026-12-07 week: tram ribbon, football island, night market glow) so the first card is not empty
+- [x] Timeline caption: add a one line `caption` for week 7 to `public/snapshots/index.json` (the 2026-12-07 week: tram ribbon, football island, night market glow) so the first card is not empty
 
 ## Review 2026-12-06 visual (small, do after Priority)
 - [x] Credits: add `["tire-stack.glb", 490]` to `MODELS` in `src/app/credits/page.tsx` (check the real size with `ls -l public/models`) so credits lists every shipped model
