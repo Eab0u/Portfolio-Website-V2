@@ -17,3 +17,9 @@ Working branch: vibe-wip, merged to main per finished wave after npm run check, 
 - PUSHED to main (8b78236): seamless dive + hover outline, perf tiers (recover, no tier drop while playing), traveler.glb avatar with walk cycle, arena-island GLBs (grass/sand/slate/coral; critic capped at 7.17, never approved), hub signboard/mailbox/lamp GLBs (approved 7.5/7.5/7.67), keyboard IslandNav, fixed light count.
 - Builder in progress (agent aa0a7c8ebbeefbc60, wt-props): hub-crates (pass 1 6.50, revising), hub-console (lever node) not started.
 - TODO: swap crates/console GLBs into HubProps; loader island should use island.glb+crystals.glb; hub car -> race-car.glb; then Waves 4 to 8.
+
+## Mon Dec 14 (later) status
+- main is 3 commits ahead of origin/main and NOT pushed: an automatic safety check blocked a combined check+commit+push (likely because push deploys code that had not passed the code critic). Code critic was then run on crates/loader/racing and its findings fixed. Push only when Rahul asks.
+- Local commits: modeled crates + loader uses island.glb and crystals.glb; drivable racing island (race-car.glb, oval, tire fence instanced, lap timer); console with lever (all 5 hub props now models).
+- Builders finished: arena (7.17 capped), traveler (7.67), props (signboard 7.5, mailbox 7.5, lamp 7.67, crates 7.33, console 7.33).
+- TODO: football island (player.glb, ball, goals, keeper), volleyball (palm, net, referee chair, rally), market game, zoom-out overview, tram re-route, Christmas islet (pine.glb), 3D timeline/credits, hub car -> race-car.glb, backlog reconcile and hold removal.
