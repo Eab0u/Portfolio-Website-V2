@@ -23,3 +23,8 @@ Working branch: vibe-wip, merged to main per finished wave after npm run check, 
 - Local commits: modeled crates + loader uses island.glb and crystals.glb; drivable racing island (race-car.glb, oval, tire fence instanced, lap timer); console with lever (all 5 hub props now models).
 - Builders finished: arena (7.17 capped), traveler (7.67), props (signboard 7.5, mailbox 7.5, lamp 7.67, crates 7.33, console 7.33).
 - TODO: football island (player.glb, ball, goals, keeper), volleyball (palm, net, referee chair, rally), market game, zoom-out overview, tram re-route, Christmas islet (pine.glb), 3D timeline/credits, hub car -> race-car.glb, backlog reconcile and hold removal.
+
+## Mon Dec 14 (evening) status
+- Local main is ~8 commits ahead of origin/main, NOT pushed (a safety check blocked a push earlier; push only when Rahul asks naming main). Code critic reviewed and its fixes applied through commit fbd4008; npm run check passes.
+- Done locally: all 5 hub props modeled; loader uses real island+crystals; racing island (race car, oval, lap timer); volleyball rally vs bot (first to 5, Space to hit/serve, one palm, chair and net facing); football shootout (footballer avatar, keeper, Space to shoot); night market serving game (3 stalls, customer orders).
+- Remaining: zoom-out overview wave, tram re-route outside hub, Christmas islet with pine.glb, 3D timeline and credits, hub car -> race-car.glb, court/pitch markings polish, backlog reconcile and removal of "(Needs: vibe round 1)" holds (only when resolved).
