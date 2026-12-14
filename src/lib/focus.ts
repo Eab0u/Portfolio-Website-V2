@@ -32,13 +32,25 @@ export function registerStop(id: string, get: () => Vector3) {
 }
 let stop = TOUR.indexOf("hub"); // where the camera is on the tour, for arrow-key stepping
 
+// Aim a little below the label so the island sits mid screen.
+const AIM_DROP = 0.6;
+
+// Re-read the focused stop's world point (after the satellites rescale on resize) so the camera is not left on a stale one.
+export function refocus() {
+  const get = focused ? points[TOUR[stop]] : undefined;
+  if (!get) return;
+  const p = get();
+  focus.x = p.x;
+  focus.y = p.y - AIM_DROP;
+  focus.z = p.z;
+}
+
 // Fly the camera to a world point (instant when reduced motion is on).
 export function flyTo(p: { x: number; y: number; z: number }, reduced: boolean, id: string) {
   gsap.killTweensOf(focus);
   setFocused(true);
   stop = TOUR.indexOf(id as (typeof TOUR)[number]);
-  // Aim a little below the label so the island sits mid screen.
-  gsap.to(focus, { x: p.x, y: p.y - 0.6, z: p.z, m: 1, duration: reduced ? 0 : 1.2, ease: "power3.inOut" });
+  gsap.to(focus, { x: p.x, y: p.y - AIM_DROP, z: p.z, m: 1, duration: reduced ? 0 : 1.2, ease: "power3.inOut" });
 }
 
 // Return to the hub view.

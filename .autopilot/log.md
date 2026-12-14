@@ -281,3 +281,14 @@ Newest entries at the bottom.
 - docs: save player best round (this commit, counts as the third planned commit).
 - Skipped: race-car loop ticket tried and reverted (the racing island top is edge-on at the hero camera so a 3 px car is invisible; note added to the ticket). Timeline week math and missing-week card tickets were already shipped, marked done. Remaining open tickets are stale, need a model, need a camera change, or would invent personal facts (About tools list), or need edits to forbidden files (VISION.md, AUTOPILOT.md), so I stopped rather than ship filler commits.
 - Notes: a stale next start served a 500 chunk once, fixed with fuser -k -9 3000/tcp. Wip files in the working tree made the first code critic reject; stash them while reviewing code tickets. No rate-limit stop.
+
+## 2026-12-13 (run started 21:28 ET, planned 7, made 7)
+- (model) player: approved. Builder opus, round 157 (2,193 tris, 245 KB), artist critic pass 1 APPROVE avg 7.67 (8/8/8/7/8/7), code critic approved. Wip folder removed. Counts as commit 1.
+- fix: RacingIsland wrapped in Guarded, Scene indent fixed (code approved). Deploy status checked after push.
+- perf: PitchCrowd layout effect gets a dependency list (code approved).
+- fix: PitchScore live region always mounted (code approved).
+- feat: larger invisible hit sphere on the pitch ball (code approved).
+- docs: week 7 timeline caption (code approved).
+- fix: refocus camera after satellites rescale on resize (code rejected once because a raw resize listener read the point too early, reworked to an effect keyed on the scale, then approved).
+- Skipped: no Priority ticket skipped. Lights, mobile and title tickets (visual, need screenshots) left for later runs. No rate-limit stop.
+- Notes: checkout was shallow, unshallowed. Dev server on 3100 stopped before checks.

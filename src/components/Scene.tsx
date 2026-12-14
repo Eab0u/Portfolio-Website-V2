@@ -1,6 +1,7 @@
 "use client";
 
-import { Suspense, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { refocus } from "@/lib/focus";
 import { Canvas, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import { Bloom, ChromaticAberration, EffectComposer, Vignette } from "@react-three/postprocessing";
@@ -40,6 +41,7 @@ const MIN_SATELLITE_SCALE = 0.32;
 function Satellites({ children }: { children: ReactNode }) {
   const { width, height } = useThree((s) => s.size);
   const k = Math.min(1, Math.max(MIN_SATELLITE_SCALE, (width / height / NARROW_ASPECT) ** 2.5));
+  useEffect(() => refocus(), [k]);
   return <group scale={k}>{children}</group>;
 }
 

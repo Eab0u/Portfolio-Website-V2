@@ -10,7 +10,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 function Label({ id, name, position }: { id: string; name: string; position: [number, number, number] }) {
   const ref = useRef<Group>(null);
   const reduced = useReducedMotion();
-  useEffect(() => registerStop(id, () => ref.current!.getWorldPosition(new Vector3())), [id]);
+  useEffect(() => registerStop(id, () => ref.current?.getWorldPosition(new Vector3()) ?? new Vector3()), [id]);
   return (
     <group ref={ref} position={position}>
       <Html center zIndexRange={[10, 0]}>
