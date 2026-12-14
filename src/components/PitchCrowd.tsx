@@ -31,7 +31,8 @@ export default function PitchCrowd({ w, d }: { w: number; d: number }) {
   useLayoutEffect(() => {
     for (let i = 0; i < COUNT; i++) mesh.current?.setColorAt(i, KINDS[Math.floor(rnd(i, 5) * KINDS.length)]);
     place(0);
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- place only reads reduced, w and d
+  }, [reduced, w, d]);
   useFrame((state) => !reduced && place(state.clock.elapsedTime));
   return (
     <instancedMesh ref={mesh} args={[undefined, undefined, COUNT]}>

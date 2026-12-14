@@ -56,7 +56,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Pitch ball hit area: in `PitchBall.tsx` add an invisible sphere mesh of radius 0.03 (transparent, opacity 0, `depthWrite` false) that owns the pointer handlers and the cursor, so the ball is easy to click on touch; the visible ball stays the same
 - [ ] Lights: in `PitchLights.tsx` replace the two floodlight point lights with one `PALETTE.sun` point light above the pitch center (intensity 1.0, distance 2.5), keep both lamp meshes; leaves four point lights in the scene
 - [ ] Stale focus: in `focus.ts` remember the focused stop id and, on window resize, re-read that stop's point and set `focus` x, y, z to it (no per-frame work, no new Vector3 per frame); also drop the `ref.current!` assertion in `IslandLabels.tsx`
-- [ ] `PitchCrowd.tsx`: give the color and placement layout effect a dependency list (`[reduced, w, d]`) so it stops running on every render
+- [x] `PitchCrowd.tsx`: give the color and placement layout effect a dependency list (`[reduced, w, d]`) so it stops running on every render
 - [ ] A11y: in `PitchScore.tsx` keep the `aria-live="polite"` wrapper always mounted (visually hidden when empty) and render the badge inside it once goals is 1 or more, so the first goal is announced
 - [ ] Credits: in `src/app/credits/page.tsx` replace the hand-typed `MODELS` sizes with `fs.statSync` over `public/models` at build time (server component, no new dependency), keeping the same KB format
 
