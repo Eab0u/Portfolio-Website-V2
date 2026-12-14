@@ -7,7 +7,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { ARENA_R, PLAYER_SPEED, cam, player, playReady } from "@/lib/play";
 import { isSprinting, readMove } from "@/lib/controls";
 import { car, stepCar } from "@/lib/drive";
-import { PALETTE } from "@/lib/palette";
+import Traveler from "./Traveler";
 
 const EDGE = ARENA_R - 0.35; // keep the avatar's feet on the grass
 
@@ -15,7 +15,7 @@ const EDGE = ARENA_R - 0.35; // keep the avatar's feet on the grass
 const turnTo = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 
 // The walking avatar: a faceted traveler in a coat. Moves relative to the camera, turns to face its way, bobs as it walks.
-export default function Player({ color = PALETTE.mint }: { color?: string }) {
+export default function Player() {
   const root = useRef<Group>(null);
   const body = useRef<Group>(null);
   const reduced = useReducedMotion();
@@ -73,34 +73,7 @@ export default function Player({ color = PALETTE.mint }: { color?: string }) {
   return (
     <group ref={root}>
       <group ref={body}>
-        <mesh position={[0, 0.5, 0]}>
-          <cylinderGeometry args={[0.2, 0.34, 0.8, 6]} />
-          <meshStandardMaterial color={color} flatShading />
-        </mesh>
-        <mesh position={[0, 0.98, 0]}>
-          <icosahedronGeometry args={[0.24, 0]} />
-          <meshStandardMaterial color={PALETTE.sand} flatShading />
-        </mesh>
-        <mesh position={[0, 1.2, 0.02]} rotation={[0.2, 0, 0]}>
-          <coneGeometry args={[0.27, 0.26, 6]} />
-          <meshStandardMaterial color={PALETTE.sun} flatShading />
-        </mesh>
-        <mesh position={[0, 0.14, 0]}>
-          <cylinderGeometry args={[0.345, 0.355, 0.12, 6]} />
-          <meshStandardMaterial color={PALETTE.garnet} flatShading />
-        </mesh>
-        <mesh position={[0, 0.82, 0.18]}>
-          <boxGeometry args={[0.46, 0.1, 0.1]} />
-          <meshStandardMaterial color={PALETTE.coral} flatShading />
-        </mesh>
-        <mesh position={[0.1, 1.0, 0.2]}>
-          <boxGeometry args={[0.06, 0.06, 0.06]} />
-          <meshBasicMaterial color={PALETTE.night} />
-        </mesh>
-        <mesh position={[-0.1, 1.0, 0.2]}>
-          <boxGeometry args={[0.06, 0.06, 0.06]} />
-          <meshBasicMaterial color={PALETTE.night} />
-        </mesh>
+        <Traveler reduced={reduced} />
       </group>
       <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[0.38, 12]} />

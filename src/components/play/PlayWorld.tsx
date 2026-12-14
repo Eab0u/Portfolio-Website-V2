@@ -38,7 +38,7 @@ export default function PlayWorld() {
       <PlayCamera />
       <group ref={root}>
         <Arena id={id}>{id === "hub" && <HubArena />}</Arena>
-        <Player color="#3d8bff" />
+        <Player />
       </group>
     </>
   );
