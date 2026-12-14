@@ -11,6 +11,7 @@ import HubArena from "./hub/HubArena";
 import RacingArena from "./racing/RacingArena";
 import VolleyArena from "./volley/VolleyArena";
 import FootballArena from "./football/FootballArena";
+import MarketArena from "./market/MarketArena";
 import PlayCamera from "./PlayCamera";
 import Player from "./Player";
 import SkyDome from "./SkyDome";
@@ -42,7 +43,7 @@ export default function PlayWorld() {
       {light}
       <PlayCamera />
       <group ref={root}>
-        <Arena id={id}>{id === "hub" && <HubArena />}{id === "racing" && <RacingArena />}{id === "volleyball" && <VolleyArena />}{id === "football" && <FootballArena />}</Arena>
+        <Arena id={id}>{id === "hub" && <HubArena />}{id === "racing" && <RacingArena />}{id === "volleyball" && <VolleyArena />}{id === "football" && <FootballArena />}{id === "market" && <MarketArena />}</Arena>
         <Player footballer={id === "football"} />
       </group>
     </>
