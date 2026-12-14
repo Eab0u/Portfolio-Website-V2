@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
-import type { Group } from "three";
+import { useGLTF } from "@react-three/drei";
+import type { Group, Object3D } from "three";
 import { PALETTE } from "@/lib/palette";
 import { openPanel } from "@/lib/panelBus";
 import { useSpot } from "./useSpot";
@@ -10,32 +11,24 @@ import Tag from "./Tag";
 
 const M = ({ c, e = 0 }: { c: string; e?: number }) => <meshStandardMaterial color={c} emissive={c} emissiveIntensity={e} flatShading />;
 
-// Projects: three crates with a glowing pad in front. Step on the pad to open the window.
+// Projects: a stack of crates and a barrel with a glowing pad in front. Step on the pad to open the window.
 export function Crates({ x, z }: { x: number; z: number }) {
-  const pad = useRef<Group>(null);
-  useSpot({ id: "projects", x: x - 0.9, z: z + 1.1, r: 0.8, auto: true, label: "Projects", onUse: () => openPanel("projects") });
+  const { scene } = useGLTF("/models/hub-crates.glb");
+  const model = useMemo(() => scene.clone(true), [scene]);
+  const pad = useRef<Object3D | null>(null);
+  const baseY = useRef(0);
+  useEffect(() => {
+    pad.current = model.getObjectByName("pad") ?? null;
+    baseY.current = pad.current?.position.y ?? 0;
+  }, [model]);
+  useSpot({ id: "projects", x, z: z + 0.9, r: 0.8, auto: true, label: "Projects", onUse: () => openPanel("projects") });
   useFrame((s) => {
-    if (pad.current) pad.current.position.y = 0.04 + Math.sin(s.clock.elapsedTime * 2) * 0.015;
+    if (pad.current) pad.current.position.y = baseY.current + 0.02 + Math.sin(s.clock.elapsedTime * 2) * 0.015;
   });
   return (
-    <group position={[x, 0, z]}>
-      {[[0, 0.3, 0, PALETTE.sun], [0.7, 0.3, 0.1, PALETTE.mint], [0.3, 0.9, 0.05, PALETTE.coral]].map(([px, py, pz, c], i) => (
-        <mesh key={i} position={[px as number, py as number, pz as number]} rotation={[0, i * 0.35, 0]}>
-          <boxGeometry args={[0.6, 0.6, 0.6]} />
-          <M c={c as string} e={0.2} />
-        </mesh>
-      ))}
-      <group ref={pad} position={[-0.9, 0.04, 1.1]}>
-        <mesh>
-          <cylinderGeometry args={[0.7, 0.7, 0.08, 6]} />
-          <M c={PALETTE.sun} e={0.8} />
-        </mesh>
-        <mesh position={[0, 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-          <ringGeometry args={[0.3, 0.6, 6]} />
-          <meshBasicMaterial color={PALETTE.mint} />
-        </mesh>
-      </group>
-      <Tag y={1.8}>Projects</Tag>
+    <group position={[x, 0, z]} scale={1.1}>
+      <primitive object={model} />
+      <Tag y={2.4}>Projects</Tag>
     </group>
   );
 }

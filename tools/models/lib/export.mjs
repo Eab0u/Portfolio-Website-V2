@@ -31,6 +31,8 @@ export async function writeGlb(path, groupName, parts, nodes = {}) {
     const mesh = toMesh(p.soup, p.name, p.material);
     // `at`: [x, y, z] gives a lone mesh its own origin (geometry moved so that point is the mesh position).
     if (p.at) { mesh.geometry.translate(-p.at[0], -p.at[1], -p.at[2]); mesh.position.set(...p.at); }
+    // `parent`: the name of an earlier mesh that carries this one as a child (it moves with it).
+    if (p.parent) { const host = group.getObjectByName(p.parent); mesh.geometry.translate(-host.position.x, -host.position.y, -host.position.z); host.add(mesh); continue; }
     if (!p.node) { group.add(mesh); continue; }
     const [x, y, z] = p.node.pivot;
     mesh.geometry.translate(-x, -y, -z);

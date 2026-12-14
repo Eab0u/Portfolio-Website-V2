@@ -1,29 +1,16 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { Suspense, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Color, Object3D, type Group, type InstancedMesh, type Mesh, type MeshStandardMaterial } from "three";
+import { useGLTF } from "@react-three/drei";
+import { Color, Object3D, type Group, type InstancedMesh } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { facetDisc } from "@/lib/facetDisc";
 import { PALETTE } from "@/lib/palette";
 import { reveal } from "@/lib/sceneReady";
 
 const N = 56;
 const ASSEMBLE = 2.1; // seconds until the island is whole
 const COLORS = [PALETTE.mint, PALETTE.ice, PALETTE.violet, PALETTE.coral, PALETTE.sun];
-
-// Strata bands under the grass (y, height, top radius, bottom radius, color) and the crystal cluster (x, z, height, width, color).
-const STRATA: [number, number, number, number, string][] = [
-  [-0.1, 0.2, 1.5, 1.42, PALETTE.sand],
-  [-0.32, 0.26, 1.42, 1.3, PALETTE.coral],
-  [-0.56, 0.22, 1.3, 1.22, PALETTE.ice],
-];
-const CRYSTALS: [number, number, number, number, string][] = [
-  [0, 0, 1.5, 0.3, PALETTE.violet],
-  [0.5, 0.15, 0.9, 0.22, PALETTE.mint],
-  [-0.45, -0.2, 0.8, 0.2, PALETTE.ice],
-  [0.1, -0.5, 0.6, 0.16, PALETTE.mint],
-];
 
 function rand(i: number, salt: number) {
   const x = Math.sin(i * 91.7 + salt * 57.3) * 24634.6345;
@@ -32,8 +19,14 @@ function rand(i: number, salt: number) {
 const ease = (k: number) => 1 - (1 - k) ** 3;
 const dummy = new Object3D();
 
+function Model({ file, scale }: { file: string; scale: number }) {
+  const { scene } = useGLTF(file);
+  const model = useMemo(() => scene.clone(true), [scene]);
+  return <primitive object={model} scale={scale} />;
+}
+
 // The loading screen, in 3D: faceted shards fly in from every side and lock together into a floating island with a
-// spinning crystal. When the preloader leaves, it shrinks away and the real hub pops in. Procedural, so it needs no downloads.
+// spinning crystal. When the preloader leaves, it shrinks away and the real hub pops in. The shards are procedural; the island and crystals are the real models.
 export default function LoaderIsland() {
   const root = useRef<Group>(null);
   const body = useRef<Group>(null);
@@ -41,7 +34,6 @@ export default function LoaderIsland() {
   const shards = useRef<InstancedMesh>(null);
   const t0 = useRef(-1);
   const reduced = useReducedMotion();
-  const top = useMemo(() => facetDisc(1.5, 4, 16, ["#52f0a0", "#3ddc84", "#2fbf72"], "#18c7d8", 0.35, 5), []);
   const parts = useMemo(
     () =>
       Array.from({ length: N }, (_, i) => {
@@ -57,7 +49,6 @@ export default function LoaderIsland() {
       }),
     [],
   );
-  useEffect(() => () => top.dispose(), [top]);
   useLayoutEffect(() => {
     parts.forEach((_, i) => shards.current?.setColorAt(i, new Color(COLORS[i % COLORS.length])));
     if (shards.current?.instanceColor) shards.current.instanceColor.needsUpdate = true;
@@ -94,11 +85,6 @@ export default function LoaderIsland() {
       const k = ease(Math.min(1, Math.max(0, (el - ASSEMBLE) / 0.6)));
       gem.current.scale.setScalar(k);
       gem.current.rotation.y = el * 0.9;
-      const flare = 0.9 + 2.2 * Math.max(0, 1 - Math.abs(el - ASSEMBLE - 0.35) / 0.5); // the crystals flare once at lock-in
-      gem.current.traverse((o) => {
-        const mat = (o as Mesh).material as MeshStandardMaterial | undefined;
-        if (mat) mat.emissiveIntensity = flare;
-      });
     }
   });
   return (
@@ -108,33 +94,14 @@ export default function LoaderIsland() {
         <meshStandardMaterial flatShading emissiveIntensity={0.4} />
       </instancedMesh>
       <group ref={body} visible={false}>
-        <mesh geometry={top}>
-          <meshStandardMaterial vertexColors flatShading />
-        </mesh>
-        {STRATA.map(([y, h, rTop, rBot, color], i) => (
-          <mesh key={i} position={[0, y, 0]}>
-            <cylinderGeometry args={[rTop, rBot, h, 9]} />
-            <meshStandardMaterial color={color} flatShading />
-          </mesh>
-        ))}
-        <mesh position={[0, -1.25, 0]} rotation={[Math.PI, 0.3, 0]}>
-          <coneGeometry args={[1.18, 1.5, 8]} />
-          <meshStandardMaterial color={PALETTE.violet} flatShading />
-        </mesh>
-        {[0, 1, 2].map((i) => (
-          <mesh key={i} position={[Math.cos(i * 2.1) * 0.5, -2.1, Math.sin(i * 2.1) * 0.5]} rotation={[Math.PI, 0, 0]}>
-            <coneGeometry args={[0.2, 0.7, 5]} />
-            <meshStandardMaterial color={PALETTE.coral} flatShading />
-          </mesh>
-        ))}
+        <Suspense fallback={null}>
+          <Model file="/models/island.glb" scale={0.68} />
+        </Suspense>
       </group>
       <group ref={gem} position={[0, 0.05, 0]} scale={0.001}>
-        {CRYSTALS.map(([x, z, h, w, color], i) => (
-          <mesh key={i} position={[x, h / 2, z]} scale={[w, h, w]}>
-            <octahedronGeometry args={[1, 0]} />
-            <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.9} flatShading />
-          </mesh>
-        ))}
+        <Suspense fallback={null}>
+          <Model file="/models/crystals.glb" scale={0.5} />
+        </Suspense>
       </group>
     </group>
   );
