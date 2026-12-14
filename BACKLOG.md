@@ -7,12 +7,12 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 **Current theme: Cinematography, a director's cut camera (week of 2026-12-14). Per-island camera framing, title cards, letterbox and depth of field on focus, an auto tour, one cine camera prop. Football (player model stuck) and Racing (needs the camera framing) stay open.**
 
 ## Review 2026-12-13 visual (small, do after Priority)
-- [ ] Start beat: in `Preloader.tsx` after the caption cycle finishes and the scene is ready, show a mono pill "enter the world" (mint, same style as the map pill); click, Enter or Space dismisses the preloader; under reduced motion show it at once; never autoplay sound
-- [ ] Hide the hero title block while focused: in `TitleReveal.tsx` use `useFocused` to fade the name and tagline to 0 over 0.3 s when an island is focused and back on hub, so it stops colliding with tram stations and boulders (leaves room for the lower third title card)
+- [ ] (Needs: vibe round 1) Start beat: in `Preloader.tsx` after the caption cycle finishes and the scene is ready, show a mono pill "enter the world" (mint, same style as the map pill); click, Enter or Space dismisses the preloader; under reduced motion show it at once; never autoplay sound
+- [ ] (Needs: vibe round 1) Hide the hero title block while focused: in `TitleReveal.tsx` use `useFocused` to fade the name and tagline to 0 over 0.3 s when an island is focused and back on hub, so it stops colliding with tram stations and boulders (leaves room for the lower third title card)
 - [ ] Title scrim: add a 160 px bottom gradient (night at 0.55 to transparent, `pointer-events-none`) behind the title block in `TitleReveal.tsx` so the tagline reads over the bright peach boulders
-- [ ] Mobile map pill: below 480 px move the map pill above the Timeline and Credits row at the left edge (bottom 56 px) so it stops covering "Built by Claude, one commit at a time."
-- [ ] Mobile labels: in `IslandLabels.tsx` clamp each label to 8 px inside the viewport at 390 px so "Night market" no longer clips to "Nigh"
-- [ ] Ribbon dashes at 390 px: in `TramLoop.tsx` raise `polygonOffsetFactor` and `polygonOffsetUnits` on the night ribbon to -2 and lift the edge ring 0.02 so the light dashes at the left and right edges go away
+- [ ] (Needs: vibe round 1) Mobile map pill: below 480 px move the map pill above the Timeline and Credits row at the left edge (bottom 56 px) so it stops covering "Built by Claude, one commit at a time."
+- [ ] (Needs: vibe round 1) Mobile labels: in `IslandLabels.tsx` clamp each label to 8 px inside the viewport at 390 px so "Night market" no longer clips to "Nigh"
+- [ ] (Needs: vibe round 1) Ribbon dashes at 390 px: in `TramLoop.tsx` raise `polygonOffsetFactor` and `polygonOffsetUnits` on the night ribbon to -2 and lift the edge ring 0.02 so the light dashes at the left and right edges go away
 - [ ] Sun pop: clicking the sun in `Sun.tsx` squashes it to 0.92 and springs to 1.08 and back over 0.4 s with a GSAP timeline; static under reduced motion
 - [x] Timeline caption: add a one line `caption` for week 7 to `public/snapshots/index.json` (the 2026-12-07 week: tram ribbon, football island, night market glow) so the first card is not empty
 
@@ -61,12 +61,12 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Credits: in `src/app/credits/page.tsx` replace the hand-typed `MODELS` sizes with `fs.statSync` over `public/models` at build time (server component, no new dependency), keeping the same KB format
 
 ## Week of 2026-12-14 theme: Cinematography, a director's cut camera (original code and art, no film or studio marks)
-- [ ] Per-stop camera framing: add `view: { y, z }` to each entry of `STOPS` in `src/lib/islands.ts` and use it instead of the fixed `FOCUS_OFFSET` in `CameraRig.tsx`; give Racing y 1.6 and z 3.2 so the oval top faces the camera (this unblocks the race car loop ticket); check 1280 and 390 px shots
-- [ ] Title card: new `IslandTitle.tsx`, a mono lower third showing `NAMES[id]` that fades in over 0.4 s on arrival at an island and out after 2 s; expose the focused id from `focus.ts`; static and short under reduced motion
-- [ ] Letterbox on focus: in `Letterbox.tsx` slide the bars back to 6dvh while the camera is focused on an island (use `useFocused`) and out again on the hub; skipped under reduced motion
-- [ ] Depth of field: add `DepthOfField` from `@react-three/postprocessing` (already installed) to the composer in `Scene.tsx`, with `bokehScale` of `2 * focus.m` so the background softens only while an island is focused; skipped on low quality
-- [ ] Director's cut: new `DirectorsCut.tsx` pill styled like the map pill that runs the tour with `go()` every 4 s through `TOUR`; any key, pointer down or touch stops it; hidden under reduced motion
-- [ ] Help panel: add one line each for the arrow keys, swipe, map and the director's cut pill to the controls help (text only)
+- [ ] (Needs: vibe round 1) Per-stop camera framing: add `view: { y, z }` to each entry of `STOPS` in `src/lib/islands.ts` and use it instead of the fixed `FOCUS_OFFSET` in `CameraRig.tsx`; give Racing y 1.6 and z 3.2 so the oval top faces the camera (this unblocks the race car loop ticket); check 1280 and 390 px shots
+- [ ] (Needs: vibe round 1) Title card: new `IslandTitle.tsx`, a mono lower third showing `NAMES[id]` that fades in over 0.4 s on arrival at an island and out after 2 s; expose the focused id from `focus.ts`; static and short under reduced motion
+- [ ] (Needs: vibe round 1) Letterbox on focus: in `Letterbox.tsx` slide the bars back to 6dvh while the camera is focused on an island (use `useFocused`) and out again on the hub; skipped under reduced motion
+- [ ] (Needs: vibe round 1) Depth of field: add `DepthOfField` from `@react-three/postprocessing` (already installed) to the composer in `Scene.tsx`, with `bokehScale` of `2 * focus.m` so the background softens only while an island is focused; skipped on low quality
+- [ ] (Needs: vibe round 1) Director's cut: new `DirectorsCut.tsx` pill styled like the map pill that runs the tour with `go()` every 4 s through `TOUR`; any key, pointer down or touch stops it; hidden under reduced motion
+- [ ] (Needs: vibe round 1) Help panel: add one line each for the arrow keys, swipe, map and the director's cut pill to the controls help (text only)
 - [ ] (model) Generic cine camera on a tripod (`cine-camera.glb`): faceted `PALETTE.violet` and `night` body box, lens barrel with an `ice` glass disc and a `sun` glint, two round reel discs on top, three splayed legs, under 3k triangles, no brand marks, no text; follows `ART_DIRECTION.md`
 - [ ] (Needs: cine-camera.glb) Place the cine camera at the front edge of the hub island facing the crystal, sharing the island bob, with a slow 15 degree pan back and forth (still under reduced motion)
 
@@ -143,7 +143,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] (Needs: Tram track) Three stations: a small platform box with a roof slab and a glowing `PALETTE.sun` lamp on three ring islands, each placed on the track; platforms share the island bob (done 2026-12-05 as three stations on the tram loop itself, not on the moving ring islands; the route map pill still needs the stations to light up as the car passes)
 - [x] (Needs: Tram car) Tram hover: hovering the car shows `useCursor` pointer and a soft ice rim; clicking it makes it stop for 2 s (done 2026-12-05; the steam puffs are the next ticket)
 - [x] (Needs: Tram hover) Tram puffs: clicking the tram car also puffs 6 small offWhite shards upward from it that fade in 0.8 s (one instanced mesh, one `useFrame`, none under reduced motion)
-- [ ] (Needs: Three stations) Route map pill: a small mono pill in the header area drawing a 3 dot route line (CSS only, station dots light up as the car passes), `aria-hidden`, hidden below `sm`
+- [ ] (Needs: vibe round 1) (Needs: Three stations) Route map pill: a small mono pill in the header area drawing a 3 dot route line (CSS only, station dots light up as the car passes), `aria-hidden`, hidden below `sm`
 - [x] (Needs: Tram car) Help panel: add one line for the tram ("watch the tram loop the islands, click it to stop it")
 - [ ] (model) Generic tram car, ONE car in its own GLB (`tram.glb`): a rounded faceted body in `PALETTE.mint` and `offWhite`, two glowing window bands, a pantograph arm, small bogies, under 4k triangles, no numbers, stripes or logos. Only attempt if the procedural car looks flat after review; counts toward the three model cap
 
@@ -189,7 +189,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Add `useGLTF.preload` at module scope for `/models/crystals.glb`, `/models/palm.glb` and `/models/volleyball-net.glb` (next to the existing island preload)
 - [x] Volleyball: replace the manual `document.body.style.cursor` with drei `useCursor`, and under reduced motion let a click do a short 0.3 s hop with no spin instead of ignoring it
 - [x] Clouds: merge each `Cloud` into one mesh with vertex colors and one shared material (36 draw calls down to 6, keep the look and the `dim` tint)
-- [ ] Update the `VISION.md` intro ritual line (loader fades out by itself, no Start, no sound prompt). This ticket explicitly allows editing `VISION.md`, that one line only
+- [ ] (Needs: vibe round 1) Update the `VISION.md` intro ritual line (loader fades out by itself, no Start, no sound prompt). This ticket explicitly allows editing `VISION.md`, that one line only
 
 ## Refill 2026-11-12 (from VISION.md, small and unblocked)
 - [x] Cinematography: letterbox bars frame the intro and slide away as the preloader leaves
@@ -208,7 +208,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Add a `RacingIsland` component: island.glb tinted `PALETTE.ice`, scale 0.2, front left of the hub (about [-3.9, -1.5, 0.4]), own bob phase, still when reduced motion; render it inside the `Satellites` group in `Scene`
 - [ ] (2026-12-12 tried, not viable yet: at the hero camera the racing island top is edge-on, so a car at about 3 px is hidden behind the rim; needs a camera or island placement change first) Put `race-car.glb` on the track and loop it around the oval at a steady pace, tilting into the bends; park it still when reduced motion (Needs: race-car model, track)
 - [!] Place two tire stacks (clone the GLB) on the outer track edge, sharing the island bob (Needs: tire-stack model, RacingIsland) (2026-12-05: code critic rejected twice; the tire-stack GLB carries a 2 by 2.4 unit grass slab, so it only fits the narrow apron at scale 0.12, which is about 2 px at the hero camera, invisible. Retry with a placement the camera can see, or a smaller prop-only GLB)
-- [ ] Lap timer: click the car to start a lap, show a pill badge with `Html` (same style as the serve badge) with the current lap time and the best lap in React state (Needs: car loop)
+- [ ] (Needs: vibe round 1) Lap timer: click the car to start a lap, show a pill badge with `Html` (same style as the serve badge) with the current lap time and the best lap in React state (Needs: car loop)
 
 ## Review 2026-11-02 (visual review, do after Priority)
 - [x] Sky glow: add a warm low horizon band to the sky gradient (`PALETTE.coral` to `PALETTE.violet` at about 25 percent opacity near the bottom) so the islands sit in light, not a void
@@ -317,13 +317,13 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Add a day and night color shift tied to local time
 
 ## Navigation between districts
-- [ ] Add physics: install `@react-three/rapier` (dependency approved for this ticket) and drop 5 faceted blocks onto the hub ground as a small physics toy
+- [ ] (Needs: vibe round 1) Add physics: install `@react-three/rapier` (dependency approved for this ticket) and drop 5 faceted blocks onto the hub ground as a small physics toy
 - [ ] Add a low-poly hover vehicle component (procedural)
 - [ ] Move the vehicle with WASD and arrow keys on an island (simple kinematic movement)
 - [ ] Add boost on Shift with a particle trail
 - [ ] Add on-screen touch joystick for the vehicle
 - [ ] Add portal rings that fly the vehicle to another island
-- [ ] Add a "stuck? respawn" button
+- [ ] (Needs: vibe round 1) Add a "stuck? respawn" button
 
 ## Portfolio content windows
 - [x] Add an About `WindowPanel` showing the bio, skills, and interests from `content/profile.ts` (Needs: WindowPanel)
@@ -334,7 +334,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Add a Contact `WindowPanel` with email and social links (Needs: WindowPanel)
 - [ ] Add a Tools list (React, Three.js, TypeScript, AI agents) to About
 - [ ] Add an "Adept Systems" highlight card to About
-- [ ] Add a Credits `WindowPanel` with an attributions section (Needs: WindowPanel)
+- [ ] (Needs: vibe round 1) Add a Credits `WindowPanel` with an attributions section (Needs: WindowPanel)
 - [x] Add a footer line: "Built by Claude, one commit at a time" (done: footer credit shipped)
 - [x] Add a `404` page with a broken low-poly crystal
 
@@ -346,7 +346,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Show commits, lines added, and lines removed on each card
 - [ ] Add a 3D gallery layout for snapshot cards (flat planes in a row)
 - [ ] Move the camera between snapshot planes on scroll
-- [ ] Add a nav link to `/timeline` in the world UI
+- [ ] (Needs: vibe round 1) Add a nav link to `/timeline` in the world UI
 
 ## Football district (blue and garnet mood, original art only)
 - [ ] Add confetti burst on goal
@@ -391,7 +391,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Add 7 hidden easter eggs, one per district, and a "secrets found" counter in settings
 - [x] Add a cursor follower dot on desktop only
 - [ ] Add hover glow on interactive 3D objects
-- [ ] Add a one-time intro animation where the hub island assembles from shards (Needs: Island model; replaces the preloader gem handoff)
+- [ ] (Needs: vibe round 1) Add a one-time intro animation where the hub island assembles from shards (Needs: Island model; replaces the preloader gem handoff)
 - [x] Add a text scramble effect on the hero title
 - [x] Add a subtle chromatic aberration pass
 - [x] Add idle camera sway that stops on interaction
