@@ -41,20 +41,23 @@ export default function PitchBall({ w, onKick }: { w: number; onKick?: () => voi
     m.rotation.z = -side.current * t.current * 9;
   });
   return (
-    <mesh
-      ref={ref}
-      position={[0, REST_Y, 0]}
-      onPointerDown={() => {
-        if (t.current >= 0) return;
-        side.current = -side.current;
-        t.current = 0;
-        onKick?.();
-      }}
-      onPointerOver={() => setHover(true)}
-      onPointerOut={() => setHover(false)}
-    >
+    <mesh ref={ref} position={[0, REST_Y, 0]}>
       <icosahedronGeometry args={[R, 1]} />
       <meshStandardMaterial color={PALETTE.offWhite} flatShading />
+      {/* Invisible, larger hit area so the ball is easy to tap on touch screens. */}
+      <mesh
+        onPointerDown={() => {
+          if (t.current >= 0) return;
+          side.current = -side.current;
+          t.current = 0;
+          onKick?.();
+        }}
+        onPointerOver={() => setHover(true)}
+        onPointerOut={() => setHover(false)}
+      >
+        <sphereGeometry args={[0.03, 8, 6]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
     </mesh>
   );
 }
