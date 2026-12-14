@@ -6,8 +6,6 @@ import { openPanel } from "@/lib/panelBus";
 import { useSpot } from "./useSpot";
 import Tag from "./Tag";
 
-for (const n of ["signboard", "mailbox", "lamp"]) useGLTF.preload(`/models/hub-${n}.glb`);
-
 function Model({ file }: { file: string }) {
   const { scene } = useGLTF(file);
   const model = useMemo(() => scene.clone(true), [scene]);
@@ -42,7 +40,6 @@ export function Lamp({ x, z }: { x: number; z: number }) {
   return (
     <group position={[x, 0, z]} scale={1.1}>
       <Model file="/models/hub-lamp.glb" />
-      <pointLight position={[0, 2.0, 0]} color="#ffd23f" intensity={4} distance={5} />
       <Tag y={3.0}>Help</Tag>
     </group>
   );

@@ -11,7 +11,10 @@ const FILE: Record<PlayId, string> = {
   volleyball: "/models/arena-island-sand.glb",
   market: "/models/arena-island-coral.glb",
 };
-for (const f of new Set(Object.values(FILE))) useGLTF.preload(f);
+// Warm the models once the page has settled, and not on data saver connections.
+if (typeof window !== "undefined" && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
+  window.addEventListener("load", () => setTimeout(() => { useGLTF.preload(FILE.hub); useGLTF.preload("/models/traveler.glb"); }, 5000), { once: true });
+}
 
 // A level, floating island to walk on (walkable top at y 0 out to radius 6.5), built by the model pipeline.
 export default function Arena({ id, children }: { id: PlayId; children?: React.ReactNode }) {

@@ -30,11 +30,13 @@ export default function PlayWorld() {
     if (playReady()) updateSpots();
   });
   useLayoutEffect(() => clearSpots, [id]);
-  if (!id) return null;
+  // The sun stays mounted (at 0 intensity when idle) so the light count never changes and nothing recompiles mid-dive.
+  const light = <directionalLight ref={sun} position={[-5, 4, 3]} intensity={0} color="#ffcf8a" />;
+  if (!id) return light;
   return (
     <>
       <SkyDome />
-      <directionalLight ref={sun} position={[-5, 4, 3]} intensity={0} color="#ffcf8a" />
+      {light}
       <PlayCamera />
       <group ref={root}>
         <Arena id={id}>{id === "hub" && <HubArena />}</Arena>

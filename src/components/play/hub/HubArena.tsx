@@ -23,7 +23,6 @@ export default function HubArena() {
             <meshStandardMaterial color={c} emissive={c} emissiveIntensity={0.9} flatShading />
           </mesh>
         ))}
-        <pointLight position={[0, 1.2, 0]} color={PALETTE.mint} intensity={5} distance={6} />
       </group>
       <Signboard x={-3.7} z={-2.3} ry={0.6} />
       <Crates x={3.9} z={-2.5} />

@@ -8,8 +8,6 @@ import { player, PLAYER_SPEED } from "@/lib/play";
 
 const SCALE = 1.25; // the model is 1.0 tall; the world is built for a slightly bigger traveler
 
-useGLTF.preload("/models/traveler.glb");
-
 // The traveler model with a simple walk cycle: arms and legs swing, the pack and scarf sway.
 export default function Traveler({ reduced }: { reduced: boolean }) {
   const { scene } = useGLTF("/models/traveler.glb");

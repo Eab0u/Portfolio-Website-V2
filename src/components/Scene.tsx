@@ -1,8 +1,8 @@
 "use client";
 
-import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { refocus } from "@/lib/focus";
-import { usePlay } from "@/lib/play";
+import { isPlaying, usePlay } from "@/lib/play";
 import PlayWorld from "./play/PlayWorld";
 import LoaderIsland from "./scene/LoaderIsland";
 import RevealGroup from "./scene/RevealGroup";
@@ -10,7 +10,6 @@ import IslandHit from "./scene/IslandHit";
 import { Canvas, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import { Bloom, EffectComposer, Outline, Selection, Vignette } from "@react-three/postprocessing";
-import { useAnyHover } from "@/lib/hover";
 import { usePageVisible } from "@/hooks/usePageVisible";
 import { useSettings } from "@/context/SettingsContext";
 import { PALETTE } from "@/lib/palette";
@@ -59,10 +58,13 @@ function Guarded({ children }: { children: ReactNode }) {
 export default function Scene() {
   const visible = usePageVisible();
   const { quality } = useSettings();
-  const hovering = useAnyHover();
   // Quality tiers, stepped down only when the frame rate really struggles (under 30 fps on average): 0 full effects at up to
   // 1.5x resolution, 1 smaller resolution cap and no outline, 2 plain rendering at 1x. Touch devices start at tier 1.
-  const [tier, setTier] = useState(() => (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches ? 1 : 0));
+  const [coarse] = useState(() => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);
+  const [tier, setTier] = useState(coarse ? 1 : 0);
+  const floor = coarse ? 1 : 0;
+  const t0 = useRef(0);
+  useEffect(() => { t0.current = Date.now(); }, []);
   return (
     <Canvas
       frameloop={visible ? "always" : "never"}
@@ -76,7 +78,13 @@ export default function Scene() {
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 4, 2]} intensity={2} />
       <directionalLight position={[-4, -1, -3]} intensity={1.2} color={PALETTE.ice} />
-      <PerformanceMonitor bounds={() => [30, 58]} flipflops={3} onDecline={() => setTier((t) => Math.min(2, t + 1))} onFallback={() => setTier(2)} />
+      <PerformanceMonitor
+        bounds={() => [30, 58]}
+        flipflops={3}
+        onDecline={() => { if (!isPlaying() && Date.now() - t0.current > 6000) setTier((t) => Math.min(2, t + 1)); }}
+        onIncline={() => setTier((t) => Math.max(floor, t - 1))}
+        onFallback={() => { if (!isPlaying()) setTier(2); }}
+      />
       <CameraRig />
       <PointerLight />
       <Stars />
@@ -137,7 +145,7 @@ export default function Scene() {
         <EffectComposer multisampling={0}>
           <Bloom intensity={0.35} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur />
           <Vignette eskil={false} offset={0.25} darkness={0.55} />
-          {hovering && tier === 0 ? <Outline blur edgeStrength={5} width={900} visibleEdgeColor={0xffffff} hiddenEdgeColor={0xffffff} /> : <></>}
+          {tier === 0 ? <Outline blur edgeStrength={5} width={700} visibleEdgeColor={0xffffff} hiddenEdgeColor={0xffffff} /> : <></>}
         </EffectComposer>
       )}
       </Selection>

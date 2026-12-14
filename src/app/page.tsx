@@ -6,6 +6,7 @@ import HelpButton from "@/components/HelpButton";
 import ContactButton from "@/components/ContactButton";
 import IslandSwipe from "@/components/IslandSwipe";
 import IslandKeys from "@/components/IslandKeys";
+import IslandNav from "@/components/IslandNav";
 import PlayLayer from "@/components/play/PlayLayer";
 import AboutButton from "@/components/AboutButton";
 import ProjectsButton from "@/components/ProjectsButton";
@@ -33,6 +34,7 @@ export default function Home() {
         <AboutButton />
         <ProjectsButton />
         <SettingsButton />
+        <IslandNav />
       </div>
       <PlayLayer />
       <IslandKeys />

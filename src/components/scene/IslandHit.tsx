@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useCursor } from "@react-three/drei";
 import { Select } from "@react-three/postprocessing";
-import { useRef } from "react";
 import type { Group } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { currentPlay, isPlaying, playZ, type PlayId } from "@/lib/play";
