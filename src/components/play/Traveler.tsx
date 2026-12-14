@@ -9,9 +9,13 @@ import { player, PLAYER_SPEED } from "@/lib/play";
 const SCALE = 1.25; // the model is 1.0 tall; the world is built for a slightly bigger traveler
 
 // The traveler model with a simple walk cycle: arms and legs swing, the pack and scarf sway.
-export default function Traveler({ reduced }: { reduced: boolean }) {
-  const { scene } = useGLTF("/models/traveler.glb");
-  const model = useMemo(() => scene.clone(true), [scene]);
+export default function Traveler({ reduced, footballer = false }: { reduced: boolean; footballer?: boolean }) {
+  const { scene } = useGLTF(footballer ? "/models/player.glb" : "/models/traveler.glb");
+  const model = useMemo(() => {
+    const m = scene.clone(true);
+    ["Grass", "Ball"].forEach((n) => { const o = m.getObjectByName(n); if (o) o.visible = false; }); // the display base and ball of the footballer model
+    return m;
+  }, [scene]);
   const parts = useRef<Record<string, Object3D | undefined>>({});
   useEffect(() => {
     for (const n of ["armL", "armR", "legL", "legR", "pack", "scarf", "head"]) parts.current[n] = model.getObjectByName(n);
@@ -29,5 +33,5 @@ export default function Traveler({ reduced }: { reduced: boolean }) {
     if (p.scarf) p.scarf.rotation.x = Math.sin(t - 1) * 0.15 * walk;
     if (p.head) p.head.rotation.z = Math.sin(t * 0.5) * 0.04 * walk;
   });
-  return <primitive object={model} scale={SCALE} />;
+  return <primitive object={model} scale={footballer ? 0.6 : SCALE} />;
 }

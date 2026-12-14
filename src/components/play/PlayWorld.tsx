@@ -9,6 +9,8 @@ import { updateXf, xf } from "@/lib/arenaXf";
 import Arena from "./Arena";
 import HubArena from "./hub/HubArena";
 import RacingArena from "./racing/RacingArena";
+import VolleyArena from "./volley/VolleyArena";
+import FootballArena from "./football/FootballArena";
 import PlayCamera from "./PlayCamera";
 import Player from "./Player";
 import SkyDome from "./SkyDome";
@@ -40,8 +42,8 @@ export default function PlayWorld() {
       {light}
       <PlayCamera />
       <group ref={root}>
-        <Arena id={id}>{id === "hub" && <HubArena />}{id === "racing" && <RacingArena />}</Arena>
-        <Player />
+        <Arena id={id}>{id === "hub" && <HubArena />}{id === "racing" && <RacingArena />}{id === "volleyball" && <VolleyArena />}{id === "football" && <FootballArena />}</Arena>
+        <Player footballer={id === "football"} />
       </group>
     </>
   );

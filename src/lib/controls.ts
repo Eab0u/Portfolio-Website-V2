@@ -2,6 +2,7 @@
 const down = new Set<string>();
 export const stick = { x: 0, y: 0 }; // touch stick, each axis -1..1 (y is down-positive like the screen)
 let actionQueued = false;
+let actionAt = -1e9; // when the action key was last pressed, for games that read it without consuming it
 
 const MOVE_KEYS = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight", "Space", "KeyE", "KeyQ"]);
 
@@ -11,7 +12,10 @@ export function onKeyDown(e: KeyboardEvent) {
   if (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || document.querySelector('[role="dialog"]')) return;
   if (e.code === "Space" && /^(BUTTON|A)$/.test(t.tagName)) return; // let a focused button activate
   e.preventDefault();
-  if (!e.repeat && e.code === "Space") actionQueued = true;
+  if (!e.repeat && e.code === "Space") {
+    actionQueued = true;
+    actionAt = performance.now();
+  }
   down.add(e.code);
 }
 export const onKeyUp = (e: KeyboardEvent) => void down.delete(e.code);
@@ -19,7 +23,12 @@ export const clearKeys = () => {
   down.clear();
   stick.x = stick.y = 0;
 };
-export const pressAction = () => (actionQueued = true);
+export const pressAction = () => {
+  actionQueued = true;
+  actionAt = performance.now();
+};
+// True if the action key was pressed within the last `ms` milliseconds (does not consume the press).
+export const actionRecently = (ms = 220) => performance.now() - actionAt < ms;
 
 // True once per press of the action key (Space) or the on-screen action button.
 export function consumeAction() {

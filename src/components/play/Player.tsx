@@ -15,7 +15,7 @@ const EDGE = ARENA_R - 0.35; // keep the avatar's feet on the grass
 const turnTo = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 
 // The walking avatar: a faceted traveler in a coat. Moves relative to the camera, turns to face its way, bobs as it walks.
-export default function Player() {
+export default function Player({ footballer = false }: { footballer?: boolean }) {
   const root = useRef<Group>(null);
   const body = useRef<Group>(null);
   const reduced = useReducedMotion();
@@ -73,7 +73,7 @@ export default function Player() {
   return (
     <group ref={root}>
       <group ref={body}>
-        <Traveler reduced={reduced} />
+        <Traveler reduced={reduced} footballer={footballer} />
       </group>
       <mesh position={[0, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[0.38, 12]} />
