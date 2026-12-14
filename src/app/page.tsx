@@ -8,6 +8,7 @@ import ContactButton from "@/components/ContactButton";
 import IslandMap from "@/components/IslandMap";
 import IslandSwipe from "@/components/IslandSwipe";
 import IslandKeys from "@/components/IslandKeys";
+import PlayLayer from "@/components/play/PlayLayer";
 import BackToHub from "@/components/BackToHub";
 import AboutButton from "@/components/AboutButton";
 import ProjectsButton from "@/components/ProjectsButton";
@@ -29,15 +30,19 @@ export default function Home() {
       <Preloader />
       <Letterbox />
       <CursorDot />
-      <HelloPill />
-      <HelpButton />
-      <ContactButton />
-      <AboutButton />
-      <ProjectsButton />
-      <SettingsButton />
+      <div className="chrome">
+        <HelloPill />
+        <HelpButton />
+        <ContactButton />
+        <AboutButton />
+        <ProjectsButton />
+        <SettingsButton />
+      </div>
       <BackToHub />
+      <PlayLayer />
       <IslandKeys />
       <IslandSwipe />
+      <div className="chrome">
       <IslandMap />
       <header className="pointer-events-none absolute inset-x-0 bottom-12 text-center">
         <LookHint />
@@ -49,6 +54,8 @@ export default function Home() {
       <footer className="pointer-events-none absolute inset-x-0 bottom-6 text-center text-xs opacity-70">
         Built by Claude, one commit at a time.
       </footer>
+      </div>
+      <div className="chrome">
       <nav aria-label="More pages" className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex justify-center gap-4 text-xs text-[var(--accent)]">
         <Link href="/timeline" className="pointer-events-auto underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]">
           Timeline
@@ -57,6 +64,7 @@ export default function Home() {
           Credits
         </Link>
       </nav>
+      </div>
       <noscript>
         <div className="absolute inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-[var(--bg)] p-6 text-center">
           <p className="max-w-md text-sm">{profile.name}: this world is a 3D scene and needs JavaScript. Until then, here are the links.</p>

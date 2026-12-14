@@ -7,6 +7,7 @@ import { Vector3 } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { reveal } from "@/lib/sceneReady";
 import { focus } from "@/lib/focus";
+import { isPlaying } from "@/lib/play";
 import { useFit } from "./useFit";
 
 const IDLE_AFTER = 4; // seconds of no input before the sway fades in
@@ -32,6 +33,7 @@ export default function CameraRig() {
     return () => INPUT_EVENTS.forEach((e) => window.removeEventListener(e, reset));
   }, []);
   useFrame((state, delta) => {
+    if (isPlaying()) return; // the chase camera owns the view on an island
     const i = intro.current;
     if (!i.started && reveal.start >= 0) {
       i.started = true;

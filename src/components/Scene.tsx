@@ -2,6 +2,8 @@
 
 import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { refocus } from "@/lib/focus";
+import { usePlay } from "@/lib/play";
+import PlayWorld from "./play/PlayWorld";
 import { Canvas, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import { Bloom, ChromaticAberration, EffectComposer, Vignette } from "@react-three/postprocessing";
@@ -41,7 +43,8 @@ const MIN_SATELLITE_SCALE = 0.32;
 function Satellites({ children }: { children: ReactNode }) {
   const { width, height } = useThree((s) => s.size);
   const k = Math.min(1, Math.max(MIN_SATELLITE_SCALE, (width / height / NARROW_ASPECT) ** 2.5));
-  useEffect(() => refocus(), [k]);
+  const playing = usePlay() !== null;
+  useEffect(() => refocus(), [k, playing]); // also re-aims the camera when the overview comes back from play mode
   return <group scale={k}>{children}</group>;
 }
 
@@ -60,6 +63,7 @@ export default function Scene() {
   // PerformanceMonitor reports 0 (struggling) to 1 (smooth). The render scale follows it from 1x to 2x in
   // quarter steps and settles at 1x once it has flip-flopped more than 3 times.
   const [perf, setPerf] = useState(1);
+  const playing = usePlay() !== null; // the floating overview is swapped out while walking on an island
   return (
     <Canvas
       frameloop={visible ? "always" : "never"}
@@ -78,6 +82,9 @@ export default function Scene() {
       <Stars />
       <MountainRow />
       <Particles />
+      <PlayWorld />
+      {/* The overview is parked far below (not unmounted) while walking: no teardown hitches, and its click targets stay out of the way. */}
+      <group position={[0, playing ? -500 : 0, 0]} visible={!playing}>
       <group position={[0, 0.6, 0]}>
         <ModelErrorBoundary>
           <Suspense fallback={null}>
@@ -114,6 +121,7 @@ export default function Scene() {
             </Guarded>
           </Suspense>
         </ModelErrorBoundary>
+      </group>
       </group>
       {quality !== "low" && (
         <EffectComposer multisampling={0}>

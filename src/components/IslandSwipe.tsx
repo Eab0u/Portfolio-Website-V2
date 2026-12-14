@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { step } from "@/lib/focus";
+import { isPlaying } from "@/lib/play";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const MIN_DX = 60; // px of horizontal travel that counts as a swipe
@@ -17,7 +18,7 @@ export default function IslandSwipe() {
     };
     const onEnd = (e: TouchEvent) => {
       const t = e.changedTouches[0];
-      if (start && !document.querySelector('[role="dialog"]')) {
+      if (start && !isPlaying() && !document.querySelector('[role="dialog"]')) {
         const dx = t.clientX - start.x;
         if (Math.abs(dx) > MIN_DX && Math.abs(dx) > 2 * Math.abs(t.clientY - start.y)) step(dx < 0 ? 1 : -1, reduced);
       }
