@@ -78,37 +78,39 @@ export default function Scene() {
       <Particles />
       <group position={[0, 0.6, 0]}>
         <ModelErrorBoundary>
-        <Suspense fallback={null}>
-          <HubHover>
-            <HeroCrystal />
-            <Island>
+          <Suspense fallback={null}>
+            <HubHover>
+              <HeroCrystal />
+              <Island>
+                <Guarded>
+                  <HubPines />
+                </Guarded>
+              </Island>
+            </HubHover>
+            <Satellites>
+              <IslandRing />
+              <IslandLabels />
               <Guarded>
-                <HubPines />
+                <VolleyballIsland />
               </Guarded>
-            </Island>
-          </HubHover>
-          <Satellites>
-            <IslandRing />
-            <IslandLabels />
+              <Guarded>
+                <RacingIsland />
+              </Guarded>
+              <Guarded>
+                <FootballIsland />
+              </Guarded>
+              <Guarded>
+                <MarketIsland />
+              </Guarded>
+            </Satellites>
+            <Sun />
             <Guarded>
-              <VolleyballIsland />
-            </Guarded>
-            <RacingIsland />
-            <Guarded>
-              <FootballIsland />
+              <TramLoop />
             </Guarded>
             <Guarded>
-              <MarketIsland />
+              <CloudLayer />
             </Guarded>
-          </Satellites>
-          <Sun />
-          <Guarded>
-            <TramLoop />
-          </Guarded>
-          <Guarded>
-            <CloudLayer />
-          </Guarded>
-        </Suspense>
+          </Suspense>
         </ModelErrorBoundary>
       </group>
       {quality !== "low" && (
