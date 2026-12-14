@@ -3,7 +3,8 @@
 import { PALETTE } from "@/lib/palette";
 import HubCar from "./HubCar";
 import HubScatter from "./HubScatter";
-import { Crates, Lamp, Lever, Mailbox, Signboard } from "./HubProps";
+import { Crates, Lever } from "./HubProps";
+import { Lamp, Mailbox, Signboard } from "./HubModels";
 
 const CRYSTALS: [number, number, number, number, string][] = [
   [0, 0, 1.7, 0.32, PALETTE.violet],

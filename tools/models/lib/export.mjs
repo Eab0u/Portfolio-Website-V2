@@ -14,26 +14,29 @@ globalThis.FileReader = class {
 
 export const material = (name, extra = {}) => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, metalness: 0, name, ...extra });
 
-// compact: no normals (glTF loaders then flat-shade, which looks the same for a triangle soup) and
-// colors as normalized bytes, so a big flat-shaded model costs 48 bytes per triangle instead of 108.
-function toMesh(s, name, mat, compact) {
+function toMesh(s, name, mat) {
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(s.pos, 3));
-  if (compact) {
-    const bytes = Uint8Array.from(s.col, (v) => Math.round(Math.min(1, Math.max(0, v)) * 255));
-    g.setAttribute("color", new THREE.BufferAttribute(bytes, 3, true));
-  } else {
-    g.setAttribute("color", new THREE.Float32BufferAttribute(s.col, 3));
-    g.computeVertexNormals();
-  }
+  g.setAttribute("color", new THREE.Float32BufferAttribute(s.col, 3));
+  g.computeVertexNormals();
   const m = new THREE.Mesh(g, mat); m.name = name; return m;
 }
 
-// parts: [{ soup, name, material }]. Writes one binary GLB with a named group and returns the triangle count.
-// opts.compact: see toMesh (off by default, so existing models export byte for byte as before).
-export async function writeGlb(path, groupName, parts, opts = {}) {
+// parts: [{ soup, name, material, node? }]. Writes one binary GLB with a named group and returns the triangle count.
+// Parts that share a `node` ({ name, pivot: [x, y, z] }) go into one child group of that name placed at the
+// pivot, with their vertices moved so the pivot is the node origin (code can then rotate the node in place).
+export async function writeGlb(path, groupName, parts, nodes = {}) {
   const group = new THREE.Group(); group.name = groupName;
-  for (const p of parts) group.add(toMesh(p.soup, p.name, p.material, opts.compact));
+  for (const p of parts) {
+    const mesh = toMesh(p.soup, p.name, p.material);
+    // `at`: [x, y, z] gives a lone mesh its own origin (geometry moved so that point is the mesh position).
+    if (p.at) { mesh.geometry.translate(-p.at[0], -p.at[1], -p.at[2]); mesh.position.set(...p.at); }
+    if (!p.node) { group.add(mesh); continue; }
+    const [x, y, z] = p.node.pivot;
+    mesh.geometry.translate(-x, -y, -z);
+    if (!nodes[p.node.name]) { nodes[p.node.name] = new THREE.Group(); nodes[p.node.name].name = p.node.name; nodes[p.node.name].position.set(x, y, z); group.add(nodes[p.node.name]); }
+    nodes[p.node.name].add(mesh);
+  }
   const glb = await new GLTFExporter().parseAsync(group, { binary: true });
   mkdirSync(path.slice(0, path.lastIndexOf("/")), { recursive: true });
   writeFileSync(path, Buffer.from(glb));
