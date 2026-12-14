@@ -34,23 +34,24 @@ export const sock = new Soup();
 export const dark = new Soup();
 export const hair = new Soup();
 export const glow = new Soup();
+export const ballSoup = new Soup();
 export const trim = new Soup();
 export const grass = new Soup();
 export const UP = V(0, 1, 0);
 export const Z = V(0, 0, 1);
 
 // Pose: running toward +x, left side at +z. Left leg forward, bent and planted on the grass, right leg
-// kicked up behind, swung about 22 degrees outward with the knee bent about 90 degrees (shin up);
+// kicked up behind: the thigh angles down and back, the knee bends about 90 degrees and the shin swings up behind;
 // the shoulders counter-twist against the hips (right shoulder forward); arms counter-swing (right arm forward, left arm back).
 export const BASE_Y = 0.15;
 // The torso leans about 6 degrees further forward than upright running (neck and head pushed toward +x).
 export const HIP = V(0.0, 1.02, 0), NECK = V(0.265, 1.59, 0), HEAD = V(0.37, 1.875, 0);
 export const LEGS = {
   left: { hip: V(0.05, 1.0, 0.13), knee: V(0.42, 0.7, 0.22), ankle: V(0.23, 0.31, 0.16), toe: V(0.43, 0.31, 0.16), k: 1.2 },
-  right: { hip: V(-0.05, 1.0, -0.15), knee: V(-0.62, 0.98, -0.42), ankle: V(-0.64, 1.3, -0.76), toe: V(-0.715, 1.245, -0.76), k: 1.02 },
+  right: { hip: V(-0.05, 1.0, -0.15), knee: V(-0.5, 0.78, -0.22), ankle: V(-0.86, 1.06, -0.32), toe: V(-0.94, 1.0, -0.32), k: 1.02 },
 };
 export const ARMS = {
-  right: { sh: V(0.27, 1.5, -0.28), el: V(0.47, 1.29, -0.5), hand: V(0.64, 1.61, -0.6), f: 0.5 },
+  right: { sh: V(0.27, 1.5, -0.28), el: V(0.47, 1.29, -0.5), hand: V(0.64, 1.61, -0.6), f: 0.35 },
   left: { sh: V(0.16, 1.47, 0.3), el: V(-0.17, 1.25, 0.6), hand: V(-0.18, 0.96, 0.86), f: 0.75 },
 };
 

@@ -30,7 +30,8 @@ export const UNDERARM = [mix(SR2.mid, SR2.shadow, 0.5), mix(SR2.mid, SR2.shadow,
 // separate in value while the shirt stays one solid blue.
 export const TORSO = [mix(SHIRT[0], SHIRT[1], 0.45), SHIRT[1], mix(SHIRT[1], SB[2], 0.55)];
 // Grass toy ball: sun and violet patches.
-export const BALL_SUN = set(C(P.sun));
+// Ball: ramp() light and mid of sun yellow, with a warm amber shade (a ramp() shadow of sun lands olive).
+export const BALL_SUN = [ramp(P.sun).light, C(P.sun), mix(P.sun, P.coral, 0.4)];
 export const BALL_VIOLET = set(C(P.violet));
 // Collar ring: plain palette blue, a touch deeper than the ice-nudged shirt.
 // Hem and collar band: plain sun yellow (light and mid only), a solid trim band, no stripes.
@@ -71,7 +72,7 @@ const MINT = ramp(P.mint);
 export const CAP_BAND = [MINT.light, MINT.mid, MINT.mid];
 // Deep violet body, so the coral sock and sun cuff stand clear of the boot in value.
 export const BOOT = set(mix(P.violet, P.navy, 0.48));
-// Sole ring and toe cap: a lighter violet, so the boot reads as upper, sole and cap.
+// Raised boot sole: a lighter violet, so the kicked-up sole is not a bright cream plank seen from behind.
 export const SOLE = set(mix(P.violet, P.white, 0.2));
 // Sock cuff: a small sun-yellow turned-down band (the one glowing touch on the figure).
 export const CUFF = set(mix(P.sun, P.white, 0.1));

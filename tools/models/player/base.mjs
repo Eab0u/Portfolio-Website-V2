@@ -1,7 +1,7 @@
 // Grass tuft base: a chunky ten-sided turf disc with soft irregular patches on top, a
 // light bevel lip, a deep green skirt, blade tufts in three greens around the rim and two sun flowers.
-import { GRASS_HI, GRASS, GRASS_SOFT, GRASS_DEEP, FLOWER, SOCK } from "./palette.mjs";
-import { grass, glow, sock, band, fan, rr, V, UP, BASE_Y } from "./shared.mjs";
+import { GRASS_HI, GRASS, GRASS_SOFT, GRASS_DEEP, FLOWER, SOCK, BALL_SUN, BALL_VIOLET } from "./palette.mjs";
+import { grass, glow, sock, hair, ballSoup, band, fan, geosphere, rr, V, UP, BASE_Y } from "./shared.mjs";
 
 const N = 10, R = 0.62, CX = -0.07;
 const ring = (r, y, jit, k = 0) => Array.from({ length: N }, (_, i) => {
@@ -54,7 +54,18 @@ export function buildTufts() {
     [0.44, -0.14, 0.12, GRASS], [-0.12, 0.44, 0.13, GRASS_DEEP], [-0.52, -0.02, 0.12, GRASS_HI]];
   T.forEach(([x, z, s, set]) => tuft(x, z, s, set));
   flower(-0.22, 0.3, 0.05);
-  flower(0.3, -0.3, 0.045);
+  flower(0.02, -0.34, 0.045);
   // A small sun flower by the planted heel.
   flower(-0.02, 0.44, 0.04);
+}
+
+// The focal toy: a faceted sun-yellow ball by the lead boot with twelve small violet pentagon patches
+// (a twice-subdivided icosahedron; the five faces around each original corner form one patch). Generic, no marks.
+export function buildBall() {
+  const R = 0.115, c = V(0.36, BASE_Y + R - 0.014, -0.22), t = (1 + Math.sqrt(5)) / 2;
+  const corners = [[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t], [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]].map((p) => V(...p).normalize());
+  geosphere(c, R, 2, 1, (a, b, e, dir) => {
+    const patch = [a, b, e].some((p) => { const d = p.clone().sub(c).divideScalar(R); return corners.some((k) => k.dot(d) > 0.999); });
+    (patch ? hair : ballSoup).lit(a, b, e, patch ? BALL_VIOLET : BALL_SUN, dir);
+  });
 }

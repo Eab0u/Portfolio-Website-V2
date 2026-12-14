@@ -24,11 +24,13 @@ const FACE = [L, M, M, D, D, D, D, H];
 // Segments: 0 waist to chest, 1 chest to shoulder (a lighter front = the chest crease), 2 the chamfered
 // shoulder slope up to the neck (light on top, mid at the back).
 // Under each arm (segment 1, side faces 3 and 7) a deeper blue panel breaks up the back and flank slab.
-const pick = (k, seg) => (seg === 2 ? (k >= 3 && k <= 6 ? M : L) : seg === 1 && (k === 3 || k === 7) ? UNDERARM : seg === 1 && k === 1 ? H : FACE[k]);
+// Segment 0 is the lower back below a waist crease; its back faces take the mid blue, so the back reads as two planes.
+const pick = (k, seg) => (seg === 0 ? (k >= 4 && k <= 6 ? M : FACE[k]) : pick3(k, seg - 1));
+const pick3 = (k, seg) => (seg === 2 ? (k >= 3 && k <= 6 ? M : L) : seg === 1 && (k === 3 || k === 7) ? UNDERARM : seg === 1 && k === 1 ? H : FACE[k]);
 
 function body() {
   // The body tapers about 18 percent from shoulder to waist, so the back reads as a trapezoid.
-  loft(shirt, [0.16, 0.72, 0.9, 1.0].map(axis), BODY, [0.98, 1.2, 1.26, 0.58], SHIRT, { pick, caps: false });
+  loft(shirt, [0.16, 0.46, 0.72, 0.9, 1.0].map(axis), BODY, [0.98, 1.08, 1.2, 1.26, 0.58], SHIRT, { pick, caps: false });
   // Hem: a chamfered bevel facing down (one deep plane), then a straight lip with the body's planes.
   loft(shirt, [axis(0.11), axis(0.135), axis(0.2)], BODY, [0.97, 1.08, 1.04], HEM, { caps: "a", pick: (k, seg) => (seg === 0 ? D : FACE[k]) });
   // Deeper electric-blue collar ring (no trim band) and neck.
@@ -51,7 +53,8 @@ function arm({ sh, el, hand, f = 1 }) {
   // fist a touch wider than the forearm top, plus a small thumb wedge on top.
   const fs = Math.min(1, f + 0.35), d = V().subVectors(hand, el).normalize(), c = hand.clone().addScaledVector(d, 0.01);
   const pts = [at(el, hand, -0.04), at(el, hand, 0.4), at(el, hand, 0.78), c.clone().addScaledVector(d, -0.07), c, c.clone().addScaledVector(d, 0.07)];
-  loft(skin, pts, circle(1, 8, 0), [0.115, 0.1, 0.076, 0.124, 0.138, 0.1].map((r) => r * fs), SKIN);
+  // The knuckle segment takes a lighter sand, so the fist reads as palm plus knuckle ridge, not one block.
+  loft(skin, pts, circle(1, 8, 0), [0.115, 0.1, 0.078, 0.112, 0.122, 0.086].map((r) => r * fs), SKIN, { pick: (k, seg) => (seg === 4 ? KNUCKLE : SKIN) });
   const up = V().crossVectors(d, Z).normalize(), tb = c.clone().addScaledVector(up, -0.1 * fs).addScaledVector(d, -0.04);
   tube(skin, tb, tb.clone().addScaledVector(d, 0.08).addScaledVector(up, -0.015), 0.04 * fs, 0.026 * fs, KNUCKLE, { n: 5 });
 }
