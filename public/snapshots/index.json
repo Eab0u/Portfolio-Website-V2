@@ -70,5 +70,17 @@
     "summary": "",
     "caption": "A tram ribbon around the hub, a football island and a glowing night market.",
     "deploymentUrl": null
+  },
+  {
+    "week": 8,
+    "date": "2026-12-14",
+    "image": "/snapshots/week-08.png",
+    "sha": "71b20c1",
+    "commits": 52,
+    "added": 6085,
+    "removed": 1276,
+    "summary": "",
+    "caption": "",
+    "deploymentUrl": null
   }
 ]
