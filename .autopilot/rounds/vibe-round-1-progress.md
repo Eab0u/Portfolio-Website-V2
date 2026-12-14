@@ -12,3 +12,8 @@ Working branch: vibe-wip, merged to main per finished wave after npm run check, 
 - Loader should use real models (island.glb + crystals.glb) not procedural cones. Use the Opus model builder for nicer models wherever geometry is procedural.
 - Opus builders launched (worktrees /home/claude/wt-arena, wt-traveler, wt-props, ports 3101 to 3103; brief in /tmp/vibe-models-brief.md): arena-island (+ sand, slate, coral variants), traveler (named nodes head, torso, armL, armR, legL, legR, pack, scarf), hub props (signboard, mailbox with flag node, lamp, crates with pad node, console with lever node). When approved: copy tools/models/<name>* and public/models/<name>*.glb from the worktree into the main repo and swap them into Arena, Player, HubProps.
 - Wave 3 (hub plaza with procedural props) is UNCOMMITTED in the working tree on branch vibe-wip: it gets reworked by the seamless-map refactor and the new models before merging.
+
+## Mon Dec 14 (resume 1) status
+- PUSHED to main (8b78236): seamless dive + hover outline, perf tiers (recover, no tier drop while playing), traveler.glb avatar with walk cycle, arena-island GLBs (grass/sand/slate/coral; critic capped at 7.17, never approved), hub signboard/mailbox/lamp GLBs (approved 7.5/7.5/7.67), keyboard IslandNav, fixed light count.
+- Builder in progress (agent aa0a7c8ebbeefbc60, wt-props): hub-crates (pass 1 6.50, revising), hub-console (lever node) not started.
+- TODO: swap crates/console GLBs into HubProps; loader island should use island.glb+crystals.glb; hub car -> race-car.glb; then Waves 4 to 8.
