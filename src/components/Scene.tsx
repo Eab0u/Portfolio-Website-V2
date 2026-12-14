@@ -4,6 +4,8 @@ import { Suspense, useEffect, useState, type ReactNode } from "react";
 import { refocus } from "@/lib/focus";
 import { usePlay } from "@/lib/play";
 import PlayWorld from "./play/PlayWorld";
+import LoaderIsland from "./scene/LoaderIsland";
+import RevealGroup from "./scene/RevealGroup";
 import { Canvas, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import { Bloom, ChromaticAberration, EffectComposer, Vignette } from "@react-three/postprocessing";
@@ -24,7 +26,6 @@ import ModelErrorBoundary from "./ModelErrorBoundary";
 import IslandLabels from "./IslandLabels";
 import IslandRing from "./IslandRing";
 import MarketIsland from "./MarketIsland";
-import MountainRow from "./MountainRow";
 import PointerLight from "./PointerLight";
 import Particles from "./Particles";
 import RacingIsland from "./RacingIsland";
@@ -80,11 +81,11 @@ export default function Scene() {
       <CameraRig />
       <PointerLight />
       <Stars />
-      <MountainRow />
       <Particles />
       <PlayWorld />
       {/* The overview is parked far below (not unmounted) while walking: no teardown hitches, and its click targets stay out of the way. */}
-      <group position={[0, playing ? -500 : 0, 0]} visible={!playing}>
+      <LoaderIsland />
+      <RevealGroup parked={playing}>
       <group position={[0, 0.6, 0]}>
         <ModelErrorBoundary>
           <Suspense fallback={null}>
@@ -122,7 +123,7 @@ export default function Scene() {
           </Suspense>
         </ModelErrorBoundary>
       </group>
-      </group>
+      </RevealGroup>
       {quality !== "low" && (
         <EffectComposer multisampling={0}>
           <Bloom intensity={0.35} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur />

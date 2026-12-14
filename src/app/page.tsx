@@ -2,10 +2,8 @@ import Link from "next/link";
 import CursorDot from "@/components/CursorDot";
 import Letterbox from "@/components/Letterbox";
 import Preloader from "@/components/Preloader";
-import HelloPill from "@/components/HelloPill";
 import HelpButton from "@/components/HelpButton";
 import ContactButton from "@/components/ContactButton";
-import IslandMap from "@/components/IslandMap";
 import IslandSwipe from "@/components/IslandSwipe";
 import IslandKeys from "@/components/IslandKeys";
 import PlayLayer from "@/components/play/PlayLayer";
@@ -31,7 +29,6 @@ export default function Home() {
       <Letterbox />
       <CursorDot />
       <div className="chrome">
-        <HelloPill />
         <HelpButton />
         <ContactButton />
         <AboutButton />
@@ -43,7 +40,6 @@ export default function Home() {
       <IslandKeys />
       <IslandSwipe />
       <div className="chrome">
-      <IslandMap />
       <header className="pointer-events-none absolute inset-x-0 bottom-12 text-center">
         <LookHint />
         <TitleReveal>

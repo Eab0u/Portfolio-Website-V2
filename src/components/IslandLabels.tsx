@@ -17,7 +17,7 @@ function Label({ id, name, position }: { id: string; name: string; position: [nu
         <button
           type="button"
           onClick={() => ref.current && flyTo(ref.current.getWorldPosition(new Vector3()), reduced, id)}
-          className="whitespace-nowrap rounded-full border border-[var(--accent)]/60 bg-black/40 px-2 py-0.5 font-mono text-[11px] text-[var(--accent)] backdrop-blur transition hover:bg-[var(--accent)]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+          className="label-chip whitespace-nowrap rounded-full border border-[var(--accent)]/60 bg-black/40 px-2 py-0.5 font-mono text-[11px] text-[var(--accent)] backdrop-blur transition hover:bg-[var(--accent)]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
         >
           {name}
         </button>
