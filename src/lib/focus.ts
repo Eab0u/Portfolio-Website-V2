@@ -9,6 +9,14 @@ export const focus = { m: 0, x: 0, y: 0, z: 0 };
 
 export const focusedIdNow = () => focusedId;
 
+// Island anchors: the world point at the top center of each island and its size scale in the overview (the dive grows the arena out of it).
+const anchors: Record<string, () => { p: Vector3; k: number }> = {};
+export function registerAnchor(id: string, get: () => { p: Vector3; k: number }) {
+  anchors[id] = get;
+  return () => void delete anchors[id];
+}
+export const anchorOf = (id: string) => anchors[id]?.() ?? null;
+
 // Whether the camera is on an island, for the UI (the back button shows only then).
 let focused = false;
 let focusedId: string | null = null;

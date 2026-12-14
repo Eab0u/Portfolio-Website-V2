@@ -4,8 +4,9 @@ import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { Group } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { ARENA_R, PLAYER_SPEED, cam, player } from "@/lib/play";
+import { ARENA_R, PLAYER_SPEED, cam, player, playReady } from "@/lib/play";
 import { isSprinting, readMove } from "@/lib/controls";
+import { car, stepCar } from "@/lib/drive";
 import { PALETTE } from "@/lib/palette";
 
 const EDGE = ARENA_R - 0.35; // keep the avatar's feet on the grass
@@ -24,7 +25,19 @@ export default function Player({ color = PALETTE.mint }: { color?: string }) {
     const dt = Math.min(delta, 0.05);
     const move = moveRef.current;
     const dir = dirRef.current;
-    const has = readMove(move);
+    const has = playReady() ? readMove(move) : (move.x = move.y = 0, false); // no steering during the dive
+    if (car.driving) {
+      // Riding the hub car: it drives, the avatar is hidden, and the camera swings in behind it.
+      stepCar(dt, move, isSprinting());
+      player.x = car.x;
+      player.z = car.z;
+      player.heading = car.heading;
+      player.speed = Math.abs(car.speed);
+      if (car.speed > 0.6) cam.yaw += turnTo(cam.yaw, car.heading + Math.PI) * (1 - Math.exp(-dt * 1.6));
+      if (root.current) root.current.visible = false;
+      return;
+    }
+    if (root.current) root.current.visible = true;
     const mag = Math.min(1, Math.hypot(move.x, move.y));
     const c = Math.cos(cam.yaw);
     const s = Math.sin(cam.yaw);

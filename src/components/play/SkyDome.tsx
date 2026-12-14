@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
-import { BackSide, Color, Float32BufferAttribute, SphereGeometry } from "three";
+import { useEffect, useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import { BackSide, Color, Float32BufferAttribute, SphereGeometry, type MeshBasicMaterial } from "three";
+import { updateXf } from "@/lib/arenaXf";
 
-// Dusk backdrop for island play: a coral horizon glow rising through violet into the night navy overhead.
+// Dusk backdrop for island play: a coral horizon glow rising through violet into the night navy overhead. Fades in with the dive.
 const STOPS = [
   [-0.15, "#ff9a5c"],
   [0.0, "#ff6b57"],
@@ -23,6 +25,7 @@ function at(y: number) {
 }
 
 export default function SkyDome() {
+  const mat = useRef<MeshBasicMaterial>(null);
   const geo = useMemo(() => {
     const g = new SphereGeometry(60, 24, 14);
     const p = g.attributes.position;
@@ -35,9 +38,12 @@ export default function SkyDome() {
     return g;
   }, []);
   useEffect(() => () => geo.dispose(), [geo]);
+  useFrame(() => {
+    if (mat.current) mat.current.opacity = Math.min(1, updateXf() * 1.4);
+  });
   return (
     <mesh geometry={geo} frustumCulled={false} renderOrder={-10}>
-      <meshBasicMaterial vertexColors side={BackSide} fog={false} depthWrite={false} />
+      <meshBasicMaterial ref={mat} vertexColors side={BackSide} fog={false} depthWrite={false} transparent opacity={0} />
     </mesh>
   );
 }

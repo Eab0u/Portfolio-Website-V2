@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import { step } from "@/lib/focus";
+import { focusedIdNow, step } from "@/lib/focus";
+import { dive } from "@/lib/arenaXf";
+import type { PlayId } from "@/lib/play";
 import { isPlaying } from "@/lib/play";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -12,7 +14,8 @@ export default function IslandKeys() {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
       if (isPlaying() || e.repeat || e.altKey || e.ctrlKey || e.metaKey || t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || document.querySelector('[role="dialog"]')) return;
-      if (e.key === "ArrowRight" || e.code === "KeyE") step(1, reduced);
+      if (e.key === "Enter" && !/^(BUTTON|A)$/.test(t.tagName)) dive((focusedIdNow() ?? "hub") as PlayId, reduced);
+      else if (e.key === "ArrowRight" || e.code === "KeyE") step(1, reduced);
       else if (e.key === "ArrowLeft" || e.code === "KeyQ") step(-1, reduced);
     };
     window.addEventListener("keydown", onKey);

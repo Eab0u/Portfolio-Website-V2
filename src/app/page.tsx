@@ -7,7 +7,6 @@ import ContactButton from "@/components/ContactButton";
 import IslandSwipe from "@/components/IslandSwipe";
 import IslandKeys from "@/components/IslandKeys";
 import PlayLayer from "@/components/play/PlayLayer";
-import BackToHub from "@/components/BackToHub";
 import AboutButton from "@/components/AboutButton";
 import ProjectsButton from "@/components/ProjectsButton";
 import SettingsButton from "@/components/SettingsButton";
@@ -35,7 +34,6 @@ export default function Home() {
         <ProjectsButton />
         <SettingsButton />
       </div>
-      <BackToHub />
       <PlayLayer />
       <IslandKeys />
       <IslandSwipe />

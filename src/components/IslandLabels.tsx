@@ -4,34 +4,40 @@ import { useEffect, useRef } from "react";
 import { Html } from "@react-three/drei";
 import { Vector3, type Group } from "three";
 import { STOPS } from "@/lib/islands";
-import { flyTo, registerStop } from "@/lib/focus";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { registerAnchor, registerStop } from "@/lib/focus";
 
-function Label({ id, name, position }: { id: string; name: string; position: [number, number, number] }) {
+function Label({ id, name, position, lift }: { id: string; name: string; position: [number, number, number]; lift: number }) {
   const ref = useRef<Group>(null);
-  const reduced = useReducedMotion();
-  useEffect(() => registerStop(id, () => ref.current?.getWorldPosition(new Vector3()) ?? new Vector3()), [id]);
+  useEffect(() => {
+    const a = registerStop(id, () => ref.current?.getWorldPosition(new Vector3()) ?? new Vector3());
+    // The island top sits `lift` below the label, in the satellites' scaled space.
+    const b = registerAnchor(id, () => {
+      const g = ref.current;
+      const p = g?.getWorldPosition(new Vector3()) ?? new Vector3();
+      const k = g?.getWorldScale(new Vector3()).x ?? 1;
+      p.y -= lift * k;
+      return { p, k };
+    });
+    return () => {
+      a();
+      b();
+    };
+  }, [id, lift]);
   return (
     <group ref={ref} position={position}>
-      <Html center zIndexRange={[10, 0]}>
-        <button
-          type="button"
-          onClick={() => ref.current && flyTo(ref.current.getWorldPosition(new Vector3()), reduced, id)}
-          className="label-chip whitespace-nowrap rounded-full border border-[var(--accent)]/60 bg-black/40 px-2 py-0.5 font-mono text-[11px] text-[var(--accent)] backdrop-blur transition hover:bg-[var(--accent)]/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
-        >
-          {name}
-        </button>
+      <Html center zIndexRange={[10, 0]} style={{ pointerEvents: "none" }}>
+        <span className="label-chip whitespace-nowrap font-mono text-[11px] text-[var(--accent)] [text-shadow:0_0_6px_#000]">{name}</span>
       </Html>
     </group>
   );
 }
 
-// Name tags floating over the district islands. Clicking one flies the camera to that island.
+// Island names floating over the district islands (just text: hover an island to outline it, click to dive in).
 export default function IslandLabels() {
   return (
     <>
       {STOPS.map(({ id, name, pos, lift }) => (
-        <Label key={id} id={id} name={name} position={[pos[0], pos[1] + lift, pos[2]]} />
+        <Label key={id} id={id} name={name} position={[pos[0], pos[1] + lift, pos[2]]} lift={lift} />
       ))}
     </>
   );

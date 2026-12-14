@@ -1,0 +1,39 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { useFrame } from "@react-three/fiber";
+import { useCursor } from "@react-three/drei";
+import { Select } from "@react-three/postprocessing";
+import { useRef } from "react";
+import type { Group } from "three";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { currentPlay, playZ, type PlayId } from "@/lib/play";
+import { dive } from "@/lib/arenaXf";
+
+// Makes one island a single hover and click target: hover draws a white outline around it, click dives into it.
+// The island itself hides the moment the dive starts, because its detailed arena grows out of the same spot.
+export default function IslandHit({ id, children }: { id: PlayId; children: ReactNode }) {
+  const [hovered, setHovered] = useState(false);
+  const reduced = useReducedMotion();
+  const ref = useRef<Group>(null);
+  useCursor(hovered);
+  useFrame(() => {
+    if (ref.current) ref.current.visible = !(currentPlay() === id && playZ.z > 0.02);
+  });
+  return (
+    <group
+      ref={ref}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        setHovered(true);
+      }}
+      onPointerOut={() => setHovered(false)}
+      onClick={(e) => {
+        e.stopPropagation();
+        if (e.delta < 8) dive(id, reduced); // a drag is not a click
+      }}
+    >
+      <Select enabled={hovered}>{children}</Select>
+    </group>
+  );
+}

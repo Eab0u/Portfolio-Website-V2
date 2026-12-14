@@ -6,9 +6,10 @@ import { usePlay } from "@/lib/play";
 import PlayWorld from "./play/PlayWorld";
 import LoaderIsland from "./scene/LoaderIsland";
 import RevealGroup from "./scene/RevealGroup";
+import IslandHit from "./scene/IslandHit";
 import { Canvas, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
-import { Bloom, ChromaticAberration, EffectComposer, Vignette } from "@react-three/postprocessing";
+import { Bloom, ChromaticAberration, EffectComposer, Outline, Selection, Vignette } from "@react-three/postprocessing";
 import { Vector2 } from "three";
 import { usePageVisible } from "@/hooks/usePageVisible";
 import { useSettings } from "@/context/SettingsContext";
@@ -64,7 +65,6 @@ export default function Scene() {
   // PerformanceMonitor reports 0 (struggling) to 1 (smooth). The render scale follows it from 1x to 2x in
   // quarter steps and settles at 1x once it has flip-flopped more than 3 times.
   const [perf, setPerf] = useState(1);
-  const playing = usePlay() !== null; // the floating overview is swapped out while walking on an island
   return (
     <Canvas
       frameloop={visible ? "always" : "never"}
@@ -73,6 +73,7 @@ export default function Scene() {
       onCreated={markSceneReady}
       style={{ background: SKY }}
     >
+      <Selection>
       <fog attach="fog" args={[PALETTE.navy, 7, 16]} />
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 4, 2]} intensity={2} />
@@ -85,32 +86,42 @@ export default function Scene() {
       <PlayWorld />
       {/* The overview is parked far below (not unmounted) while walking: no teardown hitches, and its click targets stay out of the way. */}
       <LoaderIsland />
-      <RevealGroup parked={playing}>
+      <RevealGroup>
       <group position={[0, 0.6, 0]}>
         <ModelErrorBoundary>
           <Suspense fallback={null}>
-            <HubHover>
-              <HeroCrystal />
-              <Island>
-                <Guarded>
-                  <HubPines />
-                </Guarded>
-              </Island>
-            </HubHover>
+            <IslandHit id="hub">
+              <HubHover>
+                <HeroCrystal />
+                <Island>
+                  <Guarded>
+                    <HubPines />
+                  </Guarded>
+                </Island>
+              </HubHover>
+            </IslandHit>
             <Satellites>
               <IslandRing />
               <IslandLabels />
               <Guarded>
-                <VolleyballIsland />
+                <IslandHit id="volleyball">
+                  <VolleyballIsland />
+                </IslandHit>
               </Guarded>
               <Guarded>
-                <RacingIsland />
+                <IslandHit id="racing">
+                  <RacingIsland />
+                </IslandHit>
               </Guarded>
               <Guarded>
-                <FootballIsland />
+                <IslandHit id="football">
+                  <FootballIsland />
+                </IslandHit>
               </Guarded>
               <Guarded>
-                <MarketIsland />
+                <IslandHit id="market">
+                  <MarketIsland />
+                </IslandHit>
               </Guarded>
             </Satellites>
             <Sun />
@@ -129,8 +140,10 @@ export default function Scene() {
           <Bloom intensity={0.35} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur />
           <ChromaticAberration offset={FRINGE} radialModulation modulationOffset={0.4} />
           <Vignette eskil={false} offset={0.25} darkness={0.55} />
+          <Outline blur edgeStrength={5} width={900} visibleEdgeColor={0xffffff} hiddenEdgeColor={0xffffff} />
         </EffectComposer>
       )}
+      </Selection>
     </Canvas>
   );
 }

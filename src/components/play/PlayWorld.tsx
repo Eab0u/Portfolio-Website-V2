@@ -1,26 +1,46 @@
 "use client";
 
+import { useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import type { DirectionalLight, Group } from "three";
+import { clearSpots, updateSpots } from "@/lib/interact";
+import { playReady, usePlay } from "@/lib/play";
+import { updateXf, xf } from "@/lib/arenaXf";
 import { useLayoutEffect } from "react";
-import { resetPlayer, usePlay } from "@/lib/play";
 import Arena from "./Arena";
+import HubArena from "./hub/HubArena";
 import PlayCamera from "./PlayCamera";
 import Player from "./Player";
 import SkyDome from "./SkyDome";
 
-// Everything that exists while the visitor walks on an island. Mounts only in play mode.
+// Everything that exists while the visitor is on an island. It grows out of the island in the overview (the xf transform)
+// and fills the world when the dive ends.
 export default function PlayWorld() {
   const id = usePlay();
-  useLayoutEffect(() => {
-    if (id) resetPlayer();
-  }, [id]);
+  const root = useRef<Group>(null);
+  const sun = useRef<DirectionalLight>(null);
+  useFrame(() => {
+    if (!id) return;
+    const e = updateXf();
+    const g = root.current;
+    if (g) {
+      g.position.set(xf.x, xf.y, xf.z);
+      g.scale.setScalar(xf.s);
+    }
+    if (sun.current) sun.current.intensity = 2.2 * e;
+    if (playReady()) updateSpots();
+  });
+  useLayoutEffect(() => clearSpots, [id]);
   if (!id) return null;
   return (
     <>
       <SkyDome />
-      <directionalLight position={[-5, 4, 3]} intensity={2.2} color="#ffcf8a" />
+      <directionalLight ref={sun} position={[-5, 4, 3]} intensity={0} color="#ffcf8a" />
       <PlayCamera />
-      <Arena id={id} />
-      <Player color="#3d8bff" />
+      <group ref={root}>
+        <Arena id={id}>{id === "hub" && <HubArena />}</Arena>
+        <Player color="#3d8bff" />
+      </group>
     </>
   );
 }

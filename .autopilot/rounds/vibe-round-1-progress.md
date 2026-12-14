@@ -5,3 +5,10 @@ Working branch: vibe-wip, merged to main per finished wave after npm run check, 
 
 - Wave 1 DONE and merged: play mode (enter via "Step onto island", WASD or stick, Q/E or drag to turn, Esc leaves), dusk sky, faceted arena. Critics approved (code after 9 fixes, artist 7.5). Open follow-up: pause parked overview animations while walking (perf). Next: Wave 2 loader and UI gating.
 - Wave 2 DONE: 3D loader (LoaderIsland, RevealGroup), chrome hidden until ready, Hello pill, map pill and mountains removed. Note: map removal leaves labels, arrows, swipe, Step onto island; Wave 4 adds the zoom-out overview and a hidden keyboard island list.
+
+## New direction (Sun Dec 13, 11:18 PM ET, from Rahul)
+- No buttons for entering islands. Hover an island: white outline. Click: camera dives into the island, no black veil, it is all one map (arena grows out of the island while the overview shrinks; Esc or wheel-out zooms back).
+- Physics allowed (hand-rolled is fine). Quality drops fast on phone and laptop: investigate perf (PerformanceMonitor dpr drops, bloom, chromatic aberration, hidden overworld still animating).
+- Loader should use real models (island.glb + crystals.glb) not procedural cones. Use the Opus model builder for nicer models wherever geometry is procedural.
+- Opus builders launched (worktrees /home/claude/wt-arena, wt-traveler, wt-props, ports 3101 to 3103; brief in /tmp/vibe-models-brief.md): arena-island (+ sand, slate, coral variants), traveler (named nodes head, torso, armL, armR, legL, legR, pack, scarf), hub props (signboard, mailbox with flag node, lamp, crates with pad node, console with lever node). When approved: copy tools/models/<name>* and public/models/<name>*.glb from the worktree into the main repo and swap them into Arena, Player, HubProps.
+- Wave 3 (hub plaza with procedural props) is UNCOMMITTED in the working tree on branch vibe-wip: it gets reworked by the seamless-map refactor and the new models before merging.

@@ -42,8 +42,13 @@ body {
 .chrome {
   display: contents;
 }
-html[data-play] .chrome {
+html[data-play] .chrome > :not([role="dialog"]) {
   display: none;
+}
+/* The window buttons live in the hub now. They stay in the page for keyboard and screen reader users: invisible until focused. */
+html[data-ready] .chrome > button:not(:focus-visible) {
+  clip-path: inset(50%);
+  pointer-events: none;
 }
 
 /* Chrome (pills, title, links, island chips) loads in after the intro: hidden (and not focusable) until the loader hands over to the world, then fades in. */
@@ -69,4 +74,7 @@ html[data-ready] .label-chip {
   html[data-ready] .label-chip {
     animation: none;
   }
+}
+html[data-play] .label-chip {
+  display: none;
 }

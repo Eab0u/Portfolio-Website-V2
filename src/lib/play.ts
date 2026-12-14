@@ -1,7 +1,9 @@
 import { useSyncExternalStore } from "react";
+import gsap from "gsap";
 
-// Play mode: the visitor steps onto an island and walks around it. `null` means the floating overview.
-export type PlayId = "racing" | "football" | "volleyball" | "market";
+// Play mode: the visitor dives into an island and walks around it. It is one continuous map: `playZ.z` runs 0 (the floating
+// overview) to 1 (fully on the island) while the island's detailed arena grows out of the model and the overview shrinks away.
+export type PlayId = "hub" | "racing" | "football" | "volleyball" | "market";
 
 let current: PlayId | null = null;
 const listeners = new Set<() => void>();
@@ -9,9 +11,8 @@ function set(v: PlayId | null) {
   current = v;
   listeners.forEach((l) => l());
 }
-export const enterPlay = (id: PlayId) => set(id);
-export const exitPlay = () => set(null);
 export const isPlaying = () => current !== null;
+export const currentPlay = () => current;
 export function usePlay() {
   return useSyncExternalStore(
     (l) => {
@@ -22,6 +23,11 @@ export function usePlay() {
     () => null,
   );
 }
+
+export const playZ = { z: 0 };
+export const phase = { leaving: false };
+// True once the dive has finished and the avatar can be steered.
+export const playReady = () => current !== null && !phase.leaving && playZ.z > 0.97;
 
 // Shared, mutable state read every frame by the avatar, camera and game logic (kept out of React on purpose).
 export const player = { x: 0, z: 0, heading: 0, speed: 0 };
@@ -39,30 +45,28 @@ export function resetPlayer() {
   cam.yaw = 0;
 }
 
-// A black veil hides the cut between the overview and an island (and back).
-let veilOn = false;
-const veilListeners = new Set<() => void>();
-const setVeil = (v: boolean) => {
-  veilOn = v;
-  veilListeners.forEach((l) => l());
-};
-export function useVeil() {
-  return useSyncExternalStore(
-    (l) => {
-      veilListeners.add(l);
-      return () => void veilListeners.delete(l);
-    },
-    () => veilOn,
-    () => false,
-  );
+// Dive into an island (instant with reduced motion).
+export function enterPlay(id: PlayId, reduced: boolean) {
+  if (current || phase.leaving) return;
+  resetPlayer();
+  playZ.z = 0;
+  set(id);
+  gsap.killTweensOf(playZ);
+  gsap.to(playZ, { z: 1, duration: reduced ? 0 : 1.7, ease: "power2.inOut" });
 }
-// Fade to black, run the change, fade back in. With reduced motion the change is instant.
-export function withVeil(change: () => void, reduced: boolean) {
-  if (reduced) return change();
-  if (veilOn) return; // ignore clicks while a cut is already running
-  setVeil(true);
-  setTimeout(() => {
-    change();
-    setTimeout(() => setVeil(false), 120);
-  }, 260);
+
+// Climb back out to the map.
+export function exitPlay(reduced: boolean) {
+  if (!current || phase.leaving) return;
+  phase.leaving = true;
+  gsap.killTweensOf(playZ);
+  gsap.to(playZ, {
+    z: 0,
+    duration: reduced ? 0 : 1.4,
+    ease: "power2.inOut",
+    onComplete: () => {
+      phase.leaving = false;
+      set(null);
+    },
+  });
 }
