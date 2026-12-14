@@ -1,12 +1,11 @@
 "use client";
 
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { DirectionalLight, Group } from "three";
 import { clearSpots, updateSpots } from "@/lib/interact";
 import { playReady, usePlay } from "@/lib/play";
 import { updateXf, xf } from "@/lib/arenaXf";
-import { useLayoutEffect } from "react";
 import Arena from "./Arena";
 import HubArena from "./hub/HubArena";
 import PlayCamera from "./PlayCamera";

@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import { exitPlay, playReady, usePlay } from "@/lib/play";
 import { useNearSpot } from "@/lib/interact";
 import { NAMES } from "@/lib/islands";
-import { clearKeys, onKeyDown, onKeyUp, pressAction, stick } from "@/lib/controls";
+import { clearKeys, consumeAction, onKeyDown, onKeyUp, pressAction, stick } from "@/lib/controls";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 const STICK_R = 44; // px of thumb travel
@@ -51,12 +51,13 @@ export default function PlayLayer() {
   const spot = useNearSpot();
   useLayoutEffect(() => {
     if (!id) return;
+    consumeAction(); // drop any press left over from the map
     document.documentElement.dataset.play = "1"; // hides the overview chrome (CSS .chrome) while on an island
     const onEsc = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !document.querySelector('[role="dialog"]')) exitPlay(reduced);
     };
     const onWheel = (e: WheelEvent) => {
-      if (e.deltaY > 30 && playReady() && !document.querySelector('[role="dialog"]')) exitPlay(reduced); // scroll out to zoom back to the map
+      if (e.deltaY > 30 && !e.ctrlKey && playReady() && !document.querySelector('[role="dialog"]')) exitPlay(reduced); // scroll out to zoom back to the map
     };
     window.addEventListener("keydown", onKeyDown);
     window.addEventListener("keyup", onKeyUp);

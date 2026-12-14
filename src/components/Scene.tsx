@@ -9,8 +9,8 @@ import RevealGroup from "./scene/RevealGroup";
 import IslandHit from "./scene/IslandHit";
 import { Canvas, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
-import { Bloom, ChromaticAberration, EffectComposer, Outline, Selection, Vignette } from "@react-three/postprocessing";
-import { Vector2 } from "three";
+import { Bloom, EffectComposer, Outline, Selection, Vignette } from "@react-three/postprocessing";
+import { useAnyHover } from "@/lib/hover";
 import { usePageVisible } from "@/hooks/usePageVisible";
 import { useSettings } from "@/context/SettingsContext";
 import { PALETTE } from "@/lib/palette";
@@ -34,9 +34,6 @@ import Stars from "./Stars";
 import Sun from "./Sun";
 import TramLoop from "./TramLoop";
 import VolleyballIsland from "./VolleyballIsland";
-
-// A very small red/blue split that grows toward the screen edge; kept as one shared vector so it is not rebuilt per render.
-const FRINGE = new Vector2(0.0006, 0.0006);
 
 // Portrait screens (aspect under 0.7) pull the satellite islands toward the hub so none is cropped. The scale falls
 // with the aspect to the power 2.5 (the view narrows and the islands also sit nearer the camera), never below 0.32.
@@ -62,14 +59,15 @@ function Guarded({ children }: { children: ReactNode }) {
 export default function Scene() {
   const visible = usePageVisible();
   const { quality } = useSettings();
-  // PerformanceMonitor reports 0 (struggling) to 1 (smooth). The render scale follows it from 1x to 2x in
-  // quarter steps and settles at 1x once it has flip-flopped more than 3 times.
-  const [perf, setPerf] = useState(1);
+  const hovering = useAnyHover();
+  // Quality tiers, stepped down only when the frame rate really struggles (under 30 fps on average): 0 full effects at up to
+  // 1.5x resolution, 1 smaller resolution cap and no outline, 2 plain rendering at 1x. Touch devices start at tier 1.
+  const [tier, setTier] = useState(() => (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches ? 1 : 0));
   return (
     <Canvas
       frameloop={visible ? "always" : "never"}
       camera={{ position: [0, 0, 7.5], fov: 50 }}
-      dpr={quality === "low" ? 1 : [1, 1 + Math.round(perf * 4) / 4]}
+      dpr={quality === "low" || tier >= 2 ? 1 : tier === 1 ? [1, 1.25] : [1, 1.5]}
       onCreated={markSceneReady}
       style={{ background: SKY }}
     >
@@ -78,7 +76,7 @@ export default function Scene() {
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 4, 2]} intensity={2} />
       <directionalLight position={[-4, -1, -3]} intensity={1.2} color={PALETTE.ice} />
-      <PerformanceMonitor factor={1} flipflops={3} onChange={({ factor }) => setPerf(factor)} onFallback={() => setPerf(0)} />
+      <PerformanceMonitor bounds={() => [30, 58]} flipflops={3} onDecline={() => setTier((t) => Math.min(2, t + 1))} onFallback={() => setTier(2)} />
       <CameraRig />
       <PointerLight />
       <Stars />
@@ -135,12 +133,11 @@ export default function Scene() {
         </ModelErrorBoundary>
       </group>
       </RevealGroup>
-      {quality !== "low" && (
+      {quality !== "low" && tier < 2 && (
         <EffectComposer multisampling={0}>
           <Bloom intensity={0.35} luminanceThreshold={0.85} luminanceSmoothing={0.2} mipmapBlur />
-          <ChromaticAberration offset={FRINGE} radialModulation modulationOffset={0.4} />
           <Vignette eskil={false} offset={0.25} darkness={0.55} />
-          <Outline blur edgeStrength={5} width={900} visibleEdgeColor={0xffffff} hiddenEdgeColor={0xffffff} />
+          {hovering && tier === 0 ? <Outline blur edgeStrength={5} width={900} visibleEdgeColor={0xffffff} hiddenEdgeColor={0xffffff} /> : <></>}
         </EffectComposer>
       )}
       </Selection>
