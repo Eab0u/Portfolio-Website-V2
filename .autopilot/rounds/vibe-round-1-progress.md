@@ -53,3 +53,8 @@ Working branch: vibe-wip, merged to main per finished wave after npm run check, 
 - Code critic round on recent commits: CHANGES. Fixed: timeline ring pivot, error boundary, 7 card cap, reduced motion (no Float, demand frameloop), race-car preload, penalty arc, IslandRing boundary.
 - Rahul asked: fix load buffering on island entry, give auxiliary islands content. Done: src/lib/arenaAssets.ts warms each island models on hover, at dive start, and staggered after load. Satellite islands got props (stall, pines, beach, crystals).
 - Not re-reviewed by critic after fixes.
+
+## Tue Dec 15 (10am)
+- Black screen cause: arena suspended at the Canvas root Suspense and blanked the whole scene. Fixed with Suspense around the arena in PlayWorld plus dive() waiting for model fetches (arenaAssets.islandReady, 3.5s cap).
+- Overview bodies for football, volleyball, market now ArenaBody (same GLB as the arena, BASE_SCALE 0.07 shared with the dive). Racing and hub overview still use their own models (racing has baked track).
+- Not yet code-critic reviewed. Could not measure transition smoothness in this sandbox (no GPU).
