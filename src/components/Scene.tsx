@@ -82,7 +82,7 @@ export default function Scene() {
         bounds={() => [30, 58]}
         flipflops={3}
         onDecline={() => { if (!isPlaying() && Date.now() - t0.current > 6000) setTier((t) => Math.min(2, t + 1)); }}
-        onIncline={() => setTier((t) => Math.max(floor, t - 1))}
+        onIncline={() => { if (!isPlaying()) setTier((t) => Math.max(floor, t - 1)); }}
         onFallback={() => { if (!isPlaying()) setTier(2); }}
       />
       <CameraRig />
