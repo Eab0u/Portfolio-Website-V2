@@ -48,3 +48,8 @@ Working branch: vibe-wip, merged to main per finished wave after npm run check, 
 - Timeline page: rotating 3D ring of weekly snapshots (src/components/timeline), reduced motion stops the spin.
 - Credits page still plain; hub integration of About/Contact still open.
 - Next: credits 3D touch, final code critic on everything since fbd4008, then ask Rahul about pushing main.
+
+## Tue Dec 15 (9:40am)
+- Code critic round on recent commits: CHANGES. Fixed: timeline ring pivot, error boundary, 7 card cap, reduced motion (no Float, demand frameloop), race-car preload, penalty arc, IslandRing boundary.
+- Rahul asked: fix load buffering on island entry, give auxiliary islands content. Done: src/lib/arenaAssets.ts warms each island models on hover, at dive start, and staggered after load. Satellite islands got props (stall, pines, beach, crystals).
+- Not re-reviewed by critic after fixes.
