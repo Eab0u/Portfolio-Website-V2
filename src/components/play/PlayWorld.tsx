@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { Suspense, useLayoutEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import type { DirectionalLight, Group } from "three";
 import { clearSpots, updateSpots } from "@/lib/interact";
@@ -43,8 +43,10 @@ export default function PlayWorld() {
       {light}
       <PlayCamera />
       <group ref={root}>
+        <Suspense fallback={null}>
         <Arena id={id}>{id === "hub" && <HubArena />}{id === "racing" && <RacingArena />}{id === "volleyball" && <VolleyArena />}{id === "football" && <FootballArena />}{id === "market" && <MarketArena />}</Arena>
         <Player footballer={id === "football"} />
+        </Suspense>
       </group>
     </>
   );

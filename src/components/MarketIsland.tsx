@@ -2,12 +2,11 @@
 
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
 import type { Group } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useSettings } from "@/context/SettingsContext";
+import ArenaBody from "./scene/ArenaBody";
 import { PALETTE } from "@/lib/palette";
-import { useTintedIsland } from "@/hooks/useTintedIsland";
 import Stall from "./Stall";
 import LanternString from "./LanternString";
 import Steam from "./Steam";
@@ -24,8 +23,6 @@ export default function MarketIsland() {
   const ref = useRef<Group>(null);
   const reduced = useReducedMotion();
   const { quality } = useSettings();
-  const { scene } = useGLTF("/models/island.glb");
-  const copy = useTintedIsland(scene, PALETTE.coral);
   useFrame((state, delta) => {
     if (!ref.current) return;
     ref.current.position.y = BASE[1] + (reduced ? 0 : Math.sin(state.clock.elapsedTime * 0.48 + 5.2) * 0.1);
@@ -38,7 +35,7 @@ export default function MarketIsland() {
   });
   return (
     <group ref={ref} position={BASE}>
-      <primitive object={copy} scale={0.3} rotation={[0, 2.1, 0.04]} />
+      <ArenaBody file="/models/arena-island-coral.glb" />
       {STALLS.map(({ position, rotY }) => (
         <Stall key={rotY} position={[...position]} rotation={[0, rotY, 0]} scale={STALL_SCALE} />
       ))}

@@ -1,5 +1,5 @@
 import { anchorOf } from "./focus";
-import { warmIsland } from "./arenaAssets";
+import { islandReady, warmIsland } from "./arenaAssets";
 import { enterPlay, isPlaying, playZ, type PlayId } from "./play";
 
 // Where the arena sits in the world during the dive. At z=0 it is tiny and sits exactly on the island in the overview
@@ -19,15 +19,22 @@ export function updateXf() {
   return e;
 }
 
-const BASE_SCALE = 0.2; // an arena (radius 6.5) at this scale matches a satellite island in the overview
+export const BASE_SCALE = 0.07; // the arena at this scale is exactly the satellite island you see in the overview (ArenaBody uses the same number)
 const HUB = { x: 0, y: 0.1, z: 0, s0: 0.23 };
 
 // Dive into an island: aim the arena at the island's spot in the overview, then start the transition.
+let diving = false;
 export function dive(id: PlayId, reduced: boolean) {
-  if (isPlaying()) return; // already diving or leaving: leave the target alone
+  if (isPlaying() || diving) return; // already diving or leaving: leave the target alone
+  diving = true;
   warmIsland(id, true);
-  const a = id === "hub" ? null : anchorOf(id);
-  if (a) Object.assign(target, { x: a.p.x, y: a.p.y, z: a.p.z, s0: BASE_SCALE * a.k });
-  else Object.assign(target, HUB);
-  enterPlay(id, reduced);
+  // Wait for the island's models (usually already warm) so the arena never pops in late or blanks the scene.
+  void islandReady(id).then(() => {
+    diving = false;
+    if (isPlaying()) return;
+    const a = id === "hub" ? null : anchorOf(id);
+    if (a) Object.assign(target, { x: a.p.x, y: a.p.y, z: a.p.z, s0: BASE_SCALE * a.k });
+    else Object.assign(target, HUB);
+    enterPlay(id, reduced);
+  });
 }

@@ -31,3 +31,10 @@ export function warmAllLater() {
   if (document.readyState === "complete") go(); // this chunk can load after the window load event has already fired
   else window.addEventListener("load", go, { once: true });
 }
+
+// Resolve once every file of an island has been fetched (or after `ms`, so a slow network never blocks the dive for long).
+export function islandReady(id: PlayId, ms = 3500): Promise<void> {
+  const files = [...COMMON, ...ASSETS[id]];
+  const all = Promise.all(files.map((f) => fetch(f).then((r) => r.arrayBuffer()).catch(() => undefined)));
+  return Promise.race([all.then(() => undefined), new Promise<void>((r) => setTimeout(r, ms))]);
+}
