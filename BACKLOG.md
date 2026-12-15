@@ -9,7 +9,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 ## Review 2026-12-13 visual (small, do after Priority)
 - [ ] (Needs: vibe round 1) Start beat: in `Preloader.tsx` after the caption cycle finishes and the scene is ready, show a mono pill "enter the world" (mint, same style as the map pill); click, Enter or Space dismisses the preloader; under reduced motion show it at once; never autoplay sound
 - [ ] (Needs: vibe round 1) Hide the hero title block while focused: in `TitleReveal.tsx` use `useFocused` to fade the name and tagline to 0 over 0.3 s when an island is focused and back on hub, so it stops colliding with tram stations and boulders (leaves room for the lower third title card)
-- [ ] Title scrim: add a 160 px bottom gradient (night at 0.55 to transparent, `pointer-events-none`) behind the title block in `TitleReveal.tsx` so the tagline reads over the bright peach boulders
+- [x] Title scrim: add a 160 px bottom gradient (night at 0.55 to transparent, `pointer-events-none`) behind the title block in `TitleReveal.tsx` so the tagline reads over the bright peach boulders
 - [ ] (Needs: vibe round 1) Mobile map pill: below 480 px move the map pill above the Timeline and Credits row at the left edge (bottom 56 px) so it stops covering "Built by Claude, one commit at a time."
 - [ ] (Needs: vibe round 1) Mobile labels: in `IslandLabels.tsx` clamp each label to 8 px inside the viewport at 390 px so "Night market" no longer clips to "Nigh"
 - [ ] (Needs: vibe round 1) Ribbon dashes at 390 px: in `TramLoop.tsx` raise `polygonOffsetFactor` and `polygonOffsetUnits` on the night ribbon to -2 and lift the edge ring 0.02 so the light dashes at the left and right edges go away
