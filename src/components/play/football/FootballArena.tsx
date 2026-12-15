@@ -5,6 +5,7 @@ import { useFrame } from "@react-three/fiber";
 import { Html, useGLTF } from "@react-three/drei";
 import type { Group, Mesh } from "three";
 import ModelErrorBoundary from "../../ModelErrorBoundary";
+import PitchLines from "./PitchLines";
 import { playReady } from "@/lib/play";
 import { GH, GW, GZ, ball, game, keeper, resetFootball, stepFootball } from "./game";
 
@@ -68,6 +69,7 @@ export default function FootballArena() {
   });
   return (
     <group>
+      <PitchLines />
       <ModelErrorBoundary>
         <Suspense fallback={null}>
           <Goal />
