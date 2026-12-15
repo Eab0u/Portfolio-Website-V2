@@ -13,7 +13,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] (Needs: vibe round 1) Mobile map pill: below 480 px move the map pill above the Timeline and Credits row at the left edge (bottom 56 px) so it stops covering "Built by Claude, one commit at a time."
 - [ ] (Needs: vibe round 1) Mobile labels: in `IslandLabels.tsx` clamp each label to 8 px inside the viewport at 390 px so "Night market" no longer clips to "Nigh"
 - [ ] (Needs: vibe round 1) Ribbon dashes at 390 px: in `TramLoop.tsx` raise `polygonOffsetFactor` and `polygonOffsetUnits` on the night ribbon to -2 and lift the edge ring 0.02 so the light dashes at the left and right edges go away
-- [ ] Sun pop: clicking the sun in `Sun.tsx` squashes it to 0.92 and springs to 1.08 and back over 0.4 s with a GSAP timeline; static under reduced motion
+- [x] Sun pop: clicking the sun in `Sun.tsx` squashes it to 0.92 and springs to 1.08 and back over 0.4 s with a GSAP timeline; static under reduced motion
 - [x] Timeline caption: add a one line `caption` for week 7 to `public/snapshots/index.json` (the 2026-12-07 week: tram ribbon, football island, night market glow) so the first card is not empty
 
 ## Review 2026-12-06 visual (small, do after Priority)
