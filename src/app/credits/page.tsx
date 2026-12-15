@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import Link from "next/link";
 import FloatingShards from "@/components/FloatingShards";
 import { SKY } from "@/lib/sky";
@@ -14,19 +16,12 @@ const LIBRARIES: [string, string][] = [
   ["Tailwind", "MIT"],
   ["postprocessing", "Zlib"],
 ];
-// File sizes in KB, read from public/models (uncompressed GLBs).
-const MODELS: [string, number][] = [
-  ["crystals.glb", 184],
-  ["island.glb", 268],
-  ["palm.glb", 331],
-  ["pine.glb", 234],
-  ["race-car.glb", 419],
-  ["racing-island.glb", 932],
-  ["referee-chair.glb", 213],
-  ["stand.glb", 312],
-  ["tire-stack.glb", 490],
-  ["volleyball-net.glb", 214],
-];
+// File sizes in KB, read from public/models at build time (uncompressed GLBs).
+const MODELS: [string, number][] = fs
+  .readdirSync(path.join(process.cwd(), "public/models"))
+  .filter((f) => f.endsWith(".glb"))
+  .sort()
+  .map((f) => [f, Math.round(fs.statSync(path.join(process.cwd(), "public/models", f)).size / 1024)]);
 
 export default function Credits() {
   return (

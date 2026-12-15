@@ -58,7 +58,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Stale focus: in `focus.ts` remember the focused stop id and, on window resize, re-read that stop's point and set `focus` x, y, z to it (no per-frame work, no new Vector3 per frame); also drop the `ref.current!` assertion in `IslandLabels.tsx`
 - [x] `PitchCrowd.tsx`: give the color and placement layout effect a dependency list (`[reduced, w, d]`) so it stops running on every render
 - [x] A11y: in `PitchScore.tsx` keep the `aria-live="polite"` wrapper always mounted (visually hidden when empty) and render the badge inside it once goals is 1 or more, so the first goal is announced
-- [ ] Credits: in `src/app/credits/page.tsx` replace the hand-typed `MODELS` sizes with `fs.statSync` over `public/models` at build time (server component, no new dependency), keeping the same KB format
+- [x] Credits: in `src/app/credits/page.tsx` replace the hand-typed `MODELS` sizes with `fs.statSync` over `public/models` at build time (server component, no new dependency), keeping the same KB format
 
 ## Week of 2026-12-14 theme: Cinematography, a director's cut camera (original code and art, no film or studio marks)
 - [ ] (Needs: vibe round 1) Per-stop camera framing: add `view: { y, z }` to each entry of `STOPS` in `src/lib/islands.ts` and use it instead of the fixed `FOCUS_OFFSET` in `CameraRig.tsx`; give Racing y 1.6 and z 3.2 so the oval top faces the camera (this unblocks the race car loop ticket); check 1280 and 390 px shots
