@@ -33,3 +33,7 @@ Working branch: vibe-wip, merged to main per finished wave after npm run check, 
 - Tram oval widened (TRAM_SQUASH 0.8), no longer cuts through the hub.
 - Pines removed from hub rim; five pine.glb now form a Christmas islet (ice satellite in IslandRing).
 - Still open: wave 4 zoom-out overview, 3D timeline/credits, hub car model, court/pitch markings, BACKLOG reconcile, final code critic. Nothing pushed; ask Rahul before pushing main.
+
+## Tue Dec 15 (early)
+- Hub car now uses race-car.glb (committed locally, not pushed).
+- Next: wave 4 zoom-out overview, 3D timeline/credits, court/pitch markings, final code critic.
