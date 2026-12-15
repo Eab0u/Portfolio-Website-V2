@@ -58,3 +58,7 @@ Working branch: vibe-wip, merged to main per finished wave after npm run check, 
 - Black screen cause: arena suspended at the Canvas root Suspense and blanked the whole scene. Fixed with Suspense around the arena in PlayWorld plus dive() waiting for model fetches (arenaAssets.islandReady, 3.5s cap).
 - Overview bodies for football, volleyball, market now ArenaBody (same GLB as the arena, BASE_SCALE 0.07 shared with the dive). Racing and hub overview still use their own models (racing has baked track).
 - Not yet code-critic reviewed. Could not measure transition smoothness in this sandbox (no GPU).
+
+## Tue Dec 15 (11am)
+- Rahul: dive still stutters. Measured with renderer.info: racing arena was 165k tris (tire-stack.glb x32). Replaced by instanced tori fence (27k). Overview is ~100k tris, 230 draw calls (next target).
+- Added ShaderWarm (compiles each island GLB material while on the map). Arenas still add ~5-7 programs from procedural materials on first entry.
