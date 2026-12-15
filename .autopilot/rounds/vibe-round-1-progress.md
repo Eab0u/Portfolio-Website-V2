@@ -62,3 +62,7 @@ Working branch: vibe-wip, merged to main per finished wave after npm run check, 
 ## Tue Dec 15 (11am)
 - Rahul: dive still stutters. Measured with renderer.info: racing arena was 165k tris (tire-stack.glb x32). Replaced by instanced tori fence (27k). Overview is ~100k tris, 230 draw calls (next target).
 - Added ShaderWarm (compiles each island GLB material while on the map). Arenas still add ~5-7 programs from procedural materials on first entry.
+
+## Tue Dec 15 (1pm)
+- Critic round on seamless dive/perf: CHANGES, all applied (decor lowered on overview islands, ShaderWarm callback and not during play, dive finally, fetch cache). Not re-reviewed.
+- Open: overview island is ~100k tris/230 calls, hub and racing overview bodies not yet the arena models, unused tire-stack.glb (remove in its own commit), About/Contact into hub, credits 3D touch, BACKLOG reconcile.
