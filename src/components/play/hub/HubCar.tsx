@@ -10,6 +10,8 @@ import { ARENA_R, player } from "@/lib/play";
 import { useSpot } from "./useSpot";
 import Tag from "./Tag";
 
+useGLTF.preload("/models/race-car.glb");
+
 // The modeled car. Its nose points along +x, so it is turned a quarter to face +z.
 function CarBody() {
   const { scene } = useGLTF("/models/race-car.glb");

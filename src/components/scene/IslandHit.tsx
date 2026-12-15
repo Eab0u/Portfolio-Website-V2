@@ -9,6 +9,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { currentPlay, isPlaying, playZ, type PlayId } from "@/lib/play";
 import { setHover } from "@/lib/hover";
 import { dive } from "@/lib/arenaXf";
+import { warmIsland } from "@/lib/arenaAssets";
 
 // Makes one island a single hover and click target: hover draws a white outline around it, click dives into it.
 // The island itself hides the moment the dive starts, because its detailed arena grows out of the same spot.
@@ -31,7 +32,10 @@ export default function IslandHit({ id, children }: { id: PlayId; children: Reac
       ref={ref}
       onPointerOver={(e) => {
         e.stopPropagation();
-        if (!isPlaying()) setHovered(true);
+        if (!isPlaying()) {
+          setHovered(true);
+          warmIsland(id, true); // start fetching its models before the click
+        }
       }}
       onPointerOut={() => setHovered(false)}
       onClick={(e) => {

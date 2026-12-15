@@ -1,4 +1,5 @@
 import { anchorOf } from "./focus";
+import { warmIsland } from "./arenaAssets";
 import { enterPlay, isPlaying, playZ, type PlayId } from "./play";
 
 // Where the arena sits in the world during the dive. At z=0 it is tiny and sits exactly on the island in the overview
@@ -24,6 +25,7 @@ const HUB = { x: 0, y: 0.1, z: 0, s0: 0.23 };
 // Dive into an island: aim the arena at the island's spot in the overview, then start the transition.
 export function dive(id: PlayId, reduced: boolean) {
   if (isPlaying()) return; // already diving or leaving: leave the target alone
+  warmIsland(id, true);
   const a = id === "hub" ? null : anchorOf(id);
   if (a) Object.assign(target, { x: a.p.x, y: a.p.y, z: a.p.z, s0: BASE_SCALE * a.k });
   else Object.assign(target, HUB);

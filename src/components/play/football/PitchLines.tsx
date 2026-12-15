@@ -4,7 +4,7 @@ import { GW, GZ } from "./game";
 
 const T = 0.07;
 
-// Painted lines in front of the goal: the six-yard box, a bigger penalty box, a penalty spot and a halfway arc.
+// Painted lines in front of the goal: the six-yard box, a bigger penalty box, a penalty spot and the penalty arc.
 export default function PitchLines() {
   const gz = -GZ + 0.8; // goal line
   const box1 = { w: GW * 2 + 1.2, d: 1.0 };
@@ -27,8 +27,8 @@ export default function PitchLines() {
         <circleGeometry args={[0.08, 8]} />
         <meshBasicMaterial color="#f4f1ea" />
       </mesh>
-      <mesh position={[0, -(gz + 2.6), 0]}>
-        <ringGeometry args={[0.9 - T, 0.9, 24, 1, Math.PI * 0.18, Math.PI * 0.64]} />
+      <mesh position={[0, -(gz + 1.9), 0]}>
+        <ringGeometry args={[0.7 - T, 0.7, 24, 1, Math.PI * 1.18, Math.PI * 0.64]} />
         <meshBasicMaterial color="#f4f1ea" transparent opacity={0.8} />
       </mesh>
     </group>
