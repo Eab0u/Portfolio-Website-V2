@@ -28,3 +28,8 @@ Working branch: vibe-wip, merged to main per finished wave after npm run check, 
 - Local main is ~8 commits ahead of origin/main, NOT pushed (a safety check blocked a push earlier; push only when Rahul asks naming main). Code critic reviewed and its fixes applied through commit fbd4008; npm run check passes.
 - Done locally: all 5 hub props modeled; loader uses real island+crystals; racing island (race car, oval, lap timer); volleyball rally vs bot (first to 5, Space to hit/serve, one palm, chair and net facing); football shootout (footballer avatar, keeper, Space to shoot); night market serving game (3 stalls, customer orders).
 - Remaining: zoom-out overview wave, tram re-route outside hub, Christmas islet with pine.glb, 3D timeline and credits, hub car -> race-car.glb, court/pitch markings polish, backlog reconcile and removal of "(Needs: vibe round 1)" holds (only when resolved).
+
+## Mon Dec 14 (night) status
+- Tram oval widened (TRAM_SQUASH 0.8), no longer cuts through the hub.
+- Pines removed from hub rim; five pine.glb now form a Christmas islet (ice satellite in IslandRing).
+- Still open: wave 4 zoom-out overview, 3D timeline/credits, hub car model, court/pitch markings, BACKLOG reconcile, final code critic. Nothing pushed; ask Rahul before pushing main.
