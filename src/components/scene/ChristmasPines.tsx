@@ -4,16 +4,18 @@ import { useMemo } from "react";
 import { useGLTF } from "@react-three/drei";
 
 useGLTF.preload("/models/pine.glb");
-useGLTF.preload("/models/referee-chair.glb");
 
-// x, z on the hub island top (island local space), scale. Local y 0.12 sits the pine base in the grass.
+// x, z in island-local space and a scale: a little grove, tall one in the middle.
 const PINES: [number, number, number][] = [
-  [-0.85, -0.4, 0.08],
-  [0.8, -0.5, 0.07],
+  [0, 0, 0.13],
+  [0.95, 0.35, 0.09],
+  [-0.9, 0.5, 0.1],
+  [0.4, -0.95, 0.085],
+  [-0.55, -0.75, 0.075],
 ];
 
-// Two small pines on the hub island rim, behind the crystal. They are children of the island group, so they share its bob.
-export default function HubPines() {
+// The Christmas islet: all the pines live together on one small island instead of being dotted around the hub.
+export default function ChristmasPines() {
   const { scene } = useGLTF("/models/pine.glb");
   const clones = useMemo(() => PINES.map(() => scene.clone(true)), [scene]);
   return (
