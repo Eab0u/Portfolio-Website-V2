@@ -54,7 +54,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 ## Review 2026-12-13 (code review fixes, small, do after Priority)
 - [x] Wrap `<RacingIsland />` in `<Guarded>` in `Scene.tsx` so a slow or failed `racing-island.glb` no longer blocks the hub, and fix the mis-indented outer `ModelErrorBoundary` block (formatting only, no other change)
 - [x] Pitch ball hit area: in `PitchBall.tsx` add an invisible sphere mesh of radius 0.03 (transparent, opacity 0, `depthWrite` false) that owns the pointer handlers and the cursor, so the ball is easy to click on touch; the visible ball stays the same
-- [ ] Lights: in `PitchLights.tsx` replace the two floodlight point lights with one `PALETTE.sun` point light above the pitch center (intensity 1.0, distance 2.5), keep both lamp meshes; leaves four point lights in the scene
+- [x] Lights: in `PitchLights.tsx` replace the two floodlight point lights with one `PALETTE.sun` point light above the pitch center (intensity 1.0, distance 2.5), keep both lamp meshes; leaves four point lights in the scene
 - [x] Stale focus: in `focus.ts` remember the focused stop id and, on window resize, re-read that stop's point and set `focus` x, y, z to it (no per-frame work, no new Vector3 per frame); also drop the `ref.current!` assertion in `IslandLabels.tsx`
 - [x] `PitchCrowd.tsx`: give the color and placement layout effect a dependency list (`[reduced, w, d]`) so it stops running on every render
 - [x] A11y: in `PitchScore.tsx` keep the `aria-live="polite"` wrapper always mounted (visually hidden when empty) and render the badge inside it once goals is 1 or more, so the first goal is announced

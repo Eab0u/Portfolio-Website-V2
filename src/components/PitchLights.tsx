@@ -5,8 +5,8 @@ import { PALETTE } from "@/lib/palette";
 
 const LAMP_Y = 0.1; // lamp height above the pitch plane
 
-// Two floodlights above opposite pitch corners: a small emissive sun octahedron each, plus a sun point light
-// (skipped on low quality). Static, so it shares the island bob and needs no motion rule.
+// Two floodlights above opposite pitch corners: a small emissive sun octahedron each, plus one shared sun point
+// light above the pitch center (skipped on low quality). Static, so it shares the island bob and needs no motion rule.
 export default function PitchLights({ w, d }: { w: number; d: number }) {
   const { quality } = useSettings();
   return (
@@ -21,9 +21,9 @@ export default function PitchLights({ w, d }: { w: number; d: number }) {
             <octahedronGeometry args={[0.009, 0]} />
             <meshStandardMaterial color={PALETTE.sun} emissive={PALETTE.sun} emissiveIntensity={0.4} flatShading />
           </mesh>
-          {quality !== "low" && <pointLight position-y={LAMP_Y + 0.02} color={PALETTE.sun} intensity={0.7} distance={2} />}
         </group>
       ))}
+      {quality !== "low" && <pointLight position={[0, LAMP_Y * 3, 0]} color={PALETTE.sun} intensity={1} distance={2.5} />}
     </>
   );
 }
