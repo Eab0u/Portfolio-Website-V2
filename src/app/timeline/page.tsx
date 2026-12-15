@@ -42,6 +42,11 @@ export default function Timeline() {
               <p className="px-3 py-2 font-mono text-xs text-[var(--accent)]">
                 Week {w.week} · {w.date} · {w.commits} commits
               </p>
+              <p className="px-3 pb-1 font-mono text-xs">
+                <span style={{ color: PALETTE.mint }}>+{w.added.toLocaleString("en-US")}</span>{" "}
+                <span style={{ color: PALETTE.coral }}>-{w.removed.toLocaleString("en-US")}</span>
+                <span className="opacity-60"> lines</span>
+              </p>
               {w.caption && <p className="truncate px-3 pb-3 text-xs opacity-80">{w.caption}</p>}
             </li>
           ),
