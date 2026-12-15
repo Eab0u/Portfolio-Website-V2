@@ -7,6 +7,7 @@ import type { Group, Mesh } from "three";
 import ModelErrorBoundary from "../../ModelErrorBoundary";
 import { ball, bot, game, resetGame, stepGame } from "./game";
 import { BALL_R, WIN } from "./court";
+import CourtLines from "./CourtLines";
 import { playReady } from "@/lib/play";
 
 function Clone({ file, ...p }: { file: string; position?: [number, number, number]; rotation?: [number, number, number]; scale?: number | [number, number, number] }) {
@@ -44,6 +45,7 @@ export default function VolleyArena() {
   });
   return (
     <group>
+      <CourtLines />
       <ModelErrorBoundary>
         <Suspense fallback={null}>
           <Clone file="/models/volleyball-net.glb" scale={1.4} />
