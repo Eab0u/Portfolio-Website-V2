@@ -20,7 +20,9 @@ export default function FootballIsland() {
   return (
     <group ref={ref} position={BASE}>
       <ArenaBody file="/models/arena-island.glb" />
-      <Pitch />
+      <group position={[0, -0.07, 0]}>
+        <Pitch />
+      </group>
     </group>
   );
 }

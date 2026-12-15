@@ -29,12 +29,15 @@ export function dive(id: PlayId, reduced: boolean) {
   diving = true;
   warmIsland(id, true);
   // Wait for the island's models (usually already warm) so the arena never pops in late or blanks the scene.
-  void islandReady(id).then(() => {
-    diving = false;
-    if (isPlaying()) return;
-    const a = id === "hub" ? null : anchorOf(id);
-    if (a) Object.assign(target, { x: a.p.x, y: a.p.y, z: a.p.z, s0: BASE_SCALE * a.k });
-    else Object.assign(target, HUB);
-    enterPlay(id, reduced);
-  });
+  void islandReady(id)
+    .then(() => {
+      if (isPlaying()) return;
+      const a = id === "hub" ? null : anchorOf(id);
+      if (a) Object.assign(target, { x: a.p.x, y: a.p.y, z: a.p.z, s0: BASE_SCALE * a.k });
+      else Object.assign(target, HUB);
+      enterPlay(id, reduced);
+    })
+    .finally(() => {
+      diving = false;
+    });
 }

@@ -30,10 +30,12 @@ export default function VolleyballIsland() {
   return (
     <group ref={ref} position={BASE}>
       <ArenaBody file="/models/arena-island-sand.glb" />
+      <group position={[0, -0.07, 0]}>
       <primitive object={palmCopy} scale={0.2} position={[0, 0.07, 0]} />
       <primitive object={netCopy} scale={0.11} position={[0.06, 0.07, 0.24]} rotation={[0, -0.35, 0]} />
       <primitive object={chairCopy} scale={0.1} position={[0.3, 0.07, 0.18]} rotation={[0, -2.6, 0]} />
       <Volleyball position={[-0.45, 0.36, 0.16]} />
+      </group>
     </group>
   );
 }

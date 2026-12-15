@@ -36,11 +36,13 @@ export default function MarketIsland() {
   return (
     <group ref={ref} position={BASE}>
       <ArenaBody file="/models/arena-island-coral.glb" />
+      <group position={[0, -0.1, 0]}>
       {STALLS.map(({ position, rotY }) => (
         <Stall key={rotY} position={[...position]} rotation={[0, rotY, 0]} scale={STALL_SCALE} />
       ))}
       <Plates />
       <MarketLampPosts />
+      </group>
       {quality !== "low" && <pointLight position={[0, 0.5, 0.1]} color={PALETTE.coral} intensity={3} distance={2.5} />}
       <LanternString />
       <Steam />

@@ -33,8 +33,10 @@ export function warmAllLater() {
 }
 
 // Resolve once every file of an island has been fetched (or after `ms`, so a slow network never blocks the dive for long).
+const fetched = new Set<string>();
 export function islandReady(id: PlayId, ms = 3500): Promise<void> {
-  const files = [...COMMON, ...ASSETS[id]];
-  const all = Promise.all(files.map((f) => fetch(f).then((r) => r.arrayBuffer()).catch(() => undefined)));
+  const files = [...COMMON, ...ASSETS[id]].filter((f) => !fetched.has(f));
+  if (files.length === 0) return Promise.resolve();
+  const all = Promise.all(files.map((f) => fetch(f).then((r) => r.arrayBuffer()).then(() => void fetched.add(f)).catch(() => undefined)));
   return Promise.race([all.then(() => undefined), new Promise<void>((r) => setTimeout(r, ms))]);
 }
