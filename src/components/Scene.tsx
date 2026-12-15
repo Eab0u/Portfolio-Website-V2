@@ -4,6 +4,7 @@ import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { refocus } from "@/lib/focus";
 import { isPlaying, usePlay } from "@/lib/play";
 import PlayWorld from "./play/PlayWorld";
+import ShaderWarm from "./play/ShaderWarm";
 import LoaderIsland from "./scene/LoaderIsland";
 import RevealGroup from "./scene/RevealGroup";
 import IslandHit from "./scene/IslandHit";
@@ -89,6 +90,7 @@ export default function Scene() {
       <Stars />
       <Particles />
       <PlayWorld />
+      <ShaderWarm />
       {/* The overview is parked far below (not unmounted) while walking: no teardown hitches, and its click targets stay out of the way. */}
       <LoaderIsland />
       <RevealGroup>

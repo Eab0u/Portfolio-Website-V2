@@ -5,7 +5,7 @@ const COMMON = ["/models/traveler.glb"];
 export const ASSETS: Record<PlayId, string[]> = {
   hub: ["/models/arena-island.glb", "/models/hub-crates.glb", "/models/hub-console.glb", "/models/hub-signboard.glb", "/models/hub-mailbox.glb", "/models/hub-lamp.glb", "/models/race-car.glb"],
   football: ["/models/arena-island.glb", "/models/player.glb"],
-  racing: ["/models/arena-island-slate.glb", "/models/race-car.glb", "/models/tire-stack.glb"],
+  racing: ["/models/arena-island-slate.glb", "/models/race-car.glb"],
   volleyball: ["/models/arena-island-sand.glb", "/models/volleyball-net.glb", "/models/referee-chair.glb", "/models/palm.glb"],
   market: ["/models/arena-island-coral.glb", "/models/hub-crates.glb"],
 };
