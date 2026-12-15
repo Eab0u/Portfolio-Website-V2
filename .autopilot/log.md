@@ -292,3 +292,16 @@ Newest entries at the bottom.
 - fix: refocus camera after satellites rescale on resize (code rejected once because a raw resize listener read the point too early, reworked to an effect keyed on the scale, then approved).
 - Skipped: no Priority ticket skipped. Lights, mobile and title tickets (visual, need screenshots) left for later runs. No rate-limit stop.
 - Notes: checkout was shallow, unshallowed. Dev server on 3100 stopped before checks.
+
+## 2026-12-14 (run started 21:28 ET, planned 9, made 9; first run of the week, plan rolled: 12-14 x9, 12-15 x1, 12-17 x5, 12-18 x5, 12-19 x7, 12-20 x7)
+- (model) cine-camera: approved. Builder opus, 2 critic passes, avgs 7.17/7.50 (pass 2 scores 8/7/8/7/8/7), code critic approved. 2,354 tris, 256 KB.
+- feat: credits model sizes read from public/models at build time (code approved). Deploy success.
+- perf: one shared pitch point light instead of two (code approved; artist change mode approved, light is faint at hero scale). Deploy success.
+- style: night scrim behind the title block (code approved; artist approved). Deploy success.
+- feat: sun squash and spring on click (code approved; no artist run, idle scene is unchanged).
+- (model) floodlight: approved. Builder opus, 3 critic passes, avgs 7.00/7.33/7.50. 3,734 tris, 406 KB. Code approved.
+- (model) steamer: approved. Builder opus, 5 critic passes, avgs 6.00/6.83/7.00/7.33/7.50. 2,888 tris, 313 KB. Code approved.
+- feat: crystal click flash under reduced motion (code approved; the squash and shard burst already existed, ticket marked done; no artist run, only visible on click under reduced motion).
+- feat: timeline cards show lines added and removed (code approved; artist change mode approved).
+- Skipped: noodle bowl, tram and other (model) tickets after the three-model cap; every "(Needs: vibe round 1)" ticket held; compress:models not taken (needs a new devDependency and a Draco loader check, no safe small commit); AUTOPILOT.md docs ticket skipped (this run must not edit it). No Priority tickets open. No rate-limit stop.
+- Notes: checkout was shallow, unshallowed. Models are not yet placed in the scene (cine camera placement is Needs: cine-camera.glb, now unblocked). Steamer header says about 1.0 tall but bounds are 0.54, check scale when placing.
