@@ -42,3 +42,9 @@ Working branch: vibe-wip, merged to main per finished wave after npm run check, 
 - Zoom-out overview: home view already is the overview, scroll out from an island returns to it, map pill gone. Treated as done.
 - Volleyball court lines added (not checked by eye; verify floor height for z-fighting).
 - Next: 3D timeline/credits pages, football pitch markings, final code critic.
+
+## Tue Dec 15 (morning)
+- Football pitch markings and volleyball lines verified by eye, committed.
+- Timeline page: rotating 3D ring of weekly snapshots (src/components/timeline), reduced motion stops the spin.
+- Credits page still plain; hub integration of About/Contact still open.
+- Next: credits 3D touch, final code critic on everything since fbd4008, then ask Rahul about pushing main.
