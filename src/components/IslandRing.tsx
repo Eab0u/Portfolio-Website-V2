@@ -18,8 +18,6 @@ const ISLANDS: readonly { top: string; scale: number; kind?: string }[] = [
   { top: PALETTE.violet, scale: 0.18, kind: "crystals" },
 ];
 
-useGLTF.preload("/models/island.glb");
-
 const FAR_Z = -3;
 const TILT = (3 * Math.PI) / 180; // hover leans the island 3 degrees toward the pointer
 const tmp = new Vector3();

@@ -25,8 +25,6 @@ export const GROVES: Record<string, Prop[]> = {
   crystals: [{ file: "/models/crystals.glb", x: 0, z: 0, s: 0.35 }],
 };
 
-["/models/pine.glb", "/models/palm.glb", "/models/crystals.glb"].forEach((f) => useGLTF.preload(f));
-
 function One({ p }: { p: Prop }) {
   const { scene } = useGLTF(p.file);
   const model = useMemo(() => scene.clone(true), [scene]);

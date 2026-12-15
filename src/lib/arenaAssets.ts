@@ -1,4 +1,3 @@
-import { useGLTF } from "@react-three/drei";
 import type { PlayId } from "./play";
 
 const COMMON = ["/models/traveler.glb"];
@@ -18,16 +17,17 @@ const saveData = () => typeof navigator !== "undefined" && !!(navigator as Navig
 export function warmIsland(id: PlayId, force = false) {
   if (warmed.has(id) || (!force && saveData())) return;
   warmed.add(id);
-  [...COMMON, ...ASSETS[id]].forEach((f) => useGLTF.preload(f));
+  // drei is imported lazily so the sidebar and keyboard code that calls dive() does not pull three into the first bundle
+  void import("@react-three/drei").then(({ useGLTF }) => [...COMMON, ...ASSETS[id]].forEach((f) => useGLTF.preload(f)));
 }
 
 // After the page settles, warm every island one at a time so no single frame has to parse them all.
+let scheduled = false;
 export function warmAllLater() {
-  if (typeof window === "undefined" || saveData()) return;
+  if (typeof window === "undefined" || saveData() || scheduled) return;
+  scheduled = true;
   const ids = Object.keys(ASSETS) as PlayId[];
-  window.addEventListener(
-    "load",
-    () => ids.forEach((id, i) => setTimeout(() => warmIsland(id), 4000 + i * 1500)),
-    { once: true },
-  );
+  const go = () => ids.forEach((id, i) => setTimeout(() => warmIsland(id), 4000 + i * 1500));
+  if (document.readyState === "complete") go(); // this chunk can load after the window load event has already fired
+  else window.addEventListener("load", go, { once: true });
 }
