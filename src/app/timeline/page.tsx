@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import CareerStrip from "@/components/CareerStrip";
+import TimelineWorld from "@/components/timeline/TimelineWorldClient";
 import FloatingShards from "@/components/FloatingShards";
 import { PALETTE } from "@/lib/palette";
 import { SKY } from "@/lib/sky";
@@ -24,6 +25,7 @@ export default function Timeline() {
       <FloatingShards />
       <h1 className="text-3xl font-semibold tracking-tight">Timeline</h1>
       <p className="text-sm opacity-70">The road so far, one weekly snapshot at a time.</p>
+      <TimelineWorld shots={SORTED.map((w) => ({ week: w.week, image: w.image }))} />
       <CareerStrip />
       {WEEKS.length === 0 && <p className="text-sm opacity-70">No weekly snapshot yet. The first one lands soon.</p>}
       <ul className="grid w-full max-w-4xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
