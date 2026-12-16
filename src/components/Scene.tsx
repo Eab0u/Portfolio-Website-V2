@@ -20,6 +20,7 @@ import FootballIsland from "./FootballIsland";
 import HubHover from "./scene/HubHover";
 import HeroCrystal from "./scene/HeroCrystal";
 import CameraRig from "./scene/CameraRig";
+import HubCineCamera from "./scene/HubCineCamera";
 import HubPines from "./scene/HubPines";
 import Island from "./scene/Island";
 import ModelErrorBoundary from "./ModelErrorBoundary";
@@ -102,6 +103,9 @@ export default function Scene() {
                 <Island>
                   <Guarded>
                     <HubPines />
+                  </Guarded>
+                  <Guarded>
+                    <HubCineCamera />
                   </Guarded>
                 </Island>
               </HubHover>

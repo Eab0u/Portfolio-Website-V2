@@ -68,7 +68,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] (Needs: vibe round 1) Director's cut: new `DirectorsCut.tsx` pill styled like the map pill that runs the tour with `go()` every 4 s through `TOUR`; any key, pointer down or touch stops it; hidden under reduced motion
 - [ ] (Needs: vibe round 1) Help panel: add one line each for the arrow keys, swipe, map and the director's cut pill to the controls help (text only)
 - [x] (model) (artist critic APPROVE avg 7.50 on pass 2, builder opus, 2026-12-14) Generic cine camera on a tripod (`cine-camera.glb`): faceted `PALETTE.violet` and `night` body box, lens barrel with an `ice` glass disc and a `sun` glint, two round reel discs on top, three splayed legs, under 3k triangles, no brand marks, no text; follows `ART_DIRECTION.md`
-- [ ] (Needs: cine-camera.glb) Place the cine camera at the front edge of the hub island facing the crystal, sharing the island bob, with a slow 15 degree pan back and forth (still under reduced motion)
+- [x] (Needs: cine-camera.glb) Place the cine camera at the front edge of the hub island facing the crystal, sharing the island bob, with a slow 15 degree pan back and forth (still under reduced motion)
 
 ## Review 2026-12-06 (code review fixes, small, do after Priority)
 - [x] Lint: remove the unused `eslint-disable` directive at `src/components/LanternString.tsx:43` so `npm run check` prints no warnings (one line)

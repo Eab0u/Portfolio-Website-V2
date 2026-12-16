@@ -305,3 +305,8 @@ Newest entries at the bottom.
 - feat: timeline cards show lines added and removed (code approved; artist change mode approved).
 - Skipped: noodle bowl, tram and other (model) tickets after the three-model cap; every "(Needs: vibe round 1)" ticket held; compress:models not taken (needs a new devDependency and a Draco loader check, no safe small commit); AUTOPILOT.md docs ticket skipped (this run must not edit it). No Priority tickets open. No rate-limit stop.
 - Notes: checkout was shallow, unshallowed. Models are not yet placed in the scene (cine camera placement is Needs: cine-camera.glb, now unblocked). Steamer header says about 1.0 tall but bounds are 0.54, check scale when placing.
+
+## 2026-12-15 (run started 21:28 ET, planned 1, made 1)
+- feat: cine camera placed on the hub island front, facing the crystal, 15 degree slow pan, static under reduced motion. Code critic approved. Artist critic (change mode) rejected round 1 (camera hidden by mushrooms, too small), approved round 2 after moving it to open grass and scaling 0.14 to 0.22 (avg 7.33).
+- Skipped: no Priority ticket open; every "(Needs: vibe round 1)" ticket held. No rate-limit stop.
+- Notes: checkout was shallow, unshallowed.
