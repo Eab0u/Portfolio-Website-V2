@@ -66,3 +66,8 @@ Working branch: vibe-wip, merged to main per finished wave after npm run check, 
 ## Tue Dec 15 (1pm)
 - Critic round on seamless dive/perf: CHANGES, all applied (decor lowered on overview islands, ShaderWarm callback and not during play, dive finally, fetch cache). Not re-reviewed.
 - Open: overview island is ~100k tris/230 calls, hub and racing overview bodies not yet the arena models, unused tire-stack.glb (remove in its own commit), About/Contact into hub, credits 3D touch, BACKLOG reconcile.
+
+## Wed Dec 16 (1am)
+- Hub already has objects for About, Projects, Contact, Help, Settings (HubArena), so hub integration is treated as done.
+- Remaining: hub and racing overview bodies still own models, map view ~100k tris, BACKLOG hold reconcile (do not strip the tag until Rahul confirms), push to main only on Rahul request (29 local commits).
+- Waiting on Rahul device feedback on dive smoothness.
