@@ -310,3 +310,9 @@ Newest entries at the bottom.
 - feat: cine camera placed on the hub island front, facing the crystal, 15 degree slow pan, static under reduced motion. Code critic approved. Artist critic (change mode) rejected round 1 (camera hidden by mushrooms, too small), approved round 2 after moving it to open grass and scaling 0.14 to 0.22 (avg 7.33).
 - Skipped: no Priority ticket open; every "(Needs: vibe round 1)" ticket held. No rate-limit stop.
 - Notes: checkout was shallow, unshallowed.
+
+## 2026-12-17 (run started 21:28 ET, planned 5, made 2, partial)
+- feat: project detail view in the projects window (code critic approved, minor notes fixed in the next commit; text-only UI, no artist run). Deploy check below.
+- fix: keep focus inside the projects panel when views swap, stable close handler (code critic approved, no issues).
+- Skipped: every "(Needs: vibe round 1)" ticket held; (model) tickets not taken (no unblocked open model ticket worth a run); AUTOPILOT.md docs ticket skipped (run must not edit it); compress:models needs a new devDependency; remaining unblocked tickets are stale or vague (Adept Systems card would need invented facts, Tools list already shipped, dolly-in already shipped). Stopped at 2 rather than ship filler commits. No rate-limit stop.
+- Notes: checkout was shallow, unshallowed; npm ci was needed before checks.

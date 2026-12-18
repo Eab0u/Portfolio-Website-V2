@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePanel } from "@/context/PanelContext";
 import WindowPanel from "./WindowPanel";
 import { projects } from "../../content/projects";
@@ -8,10 +8,23 @@ import { projects } from "../../content/projects";
 export default function ProjectsButton() {
   const { open, show, close } = usePanel("projects");
   const [slug, setSlug] = useState<string | null>(null);
-  const shut = () => {
+  const shut = useCallback(() => {
     setSlug(null);
     close();
+  }, [close]);
+  // Keep keyboard focus inside the panel when the list and detail views swap.
+  const back = useRef<HTMLButtonElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const refocus = useRef(false);
+  const pick = (next: string | null) => {
+    refocus.current = true;
+    setSlug(next);
   };
+  useEffect(() => {
+    if (!refocus.current) return;
+    refocus.current = false;
+    (slug ? back.current : list.current?.querySelector("button"))?.focus();
+  }, [slug]);
 
   return (
     <>
@@ -30,17 +43,17 @@ export default function ProjectsButton() {
       {open && (
         <WindowPanel path={slug ? `~/projects/${slug}` : "~/projects"} onClose={shut}>
           {slug && (
-            <button type="button" onClick={() => setSlug(null)} className="mb-3 font-mono text-xs text-[var(--accent)] underline">
+            <button ref={back} type="button" onClick={() => pick(null)} className="mb-3 font-mono text-xs text-[var(--accent)] underline">
               back to list
             </button>
           )}
-          <ul className="space-y-4">
+          <ul ref={list} className="space-y-4">
             {projects.filter((p) => !slug || p.slug === slug).map((p) => (
               <li key={p.slug}>
                 {slug ? (
                   <p className="font-medium">{p.title}</p>
                 ) : (
-                  <button type="button" onClick={() => setSlug(p.slug)} className="text-left font-medium underline decoration-dotted underline-offset-4">
+                  <button type="button" onClick={() => pick(p.slug)} className="text-left font-medium underline decoration-dotted underline-offset-4">
                     {p.title}
                   </button>
                 )}
