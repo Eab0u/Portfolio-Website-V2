@@ -316,3 +316,8 @@ Newest entries at the bottom.
 - fix: keep focus inside the projects panel when views swap, stable close handler (code critic approved, no issues).
 - Skipped: every "(Needs: vibe round 1)" ticket held; (model) tickets not taken (no unblocked open model ticket worth a run); AUTOPILOT.md docs ticket skipped (run must not edit it); compress:models needs a new devDependency; remaining unblocked tickets are stale or vague (Adept Systems card would need invented facts, Tools list already shipped, dolly-in already shipped). Stopped at 2 rather than ship filler commits. No rate-limit stop.
 - Notes: checkout was shallow, unshallowed; npm ci was needed before checks.
+
+## 2026-12-18 (run started 21:28 ET, planned 5, made 1, partial)
+- chore: `compress:models` script (gltf-transform meshopt) plus approved devDependency `@gltf-transform/cli`. Code critic approved. Script not run on assets: Draco is not configured in the app, meshopt is bundled in drei. A test on racing-island.glb gave 954 KB to 168 KB (meshopt). Running it on all GLBs needs a visual check, follow-up ticket.
+- Skipped: every cinematography ticket and other "(Needs: vibe round 1)" ticket held; (model) tickets not taken (none unblocked); AUTOPILOT.md docs ticket skipped (run must not edit it). Remaining open tickets are stale, vague or need invented facts, so stopped at 1 rather than ship filler. No rate-limit stop.
+- Notes: checkout was shallow, unshallowed.

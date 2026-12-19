@@ -410,7 +410,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Add a Vitest setup with one test for the content files
 
 ## Using models in the scene
-- [ ] Add a `compress:models` npm script that runs glTF-Transform over `public/models/*.glb` (dev script only). Approved new devDependency for this ticket: `@gltf-transform/cli`
+- [x] Add a `compress:models` npm script that runs glTF-Transform over `public/models/*.glb` (dev script only). Approved new devDependency for this ticket: `@gltf-transform/cli`
 
 ## Housekeeping
 - [x] Add `.nvmrc` and an `engines` field in `package.json`
