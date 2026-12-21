@@ -6,6 +6,16 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 
 **Current theme: Sci-fi ruins, floating relics and a light beam (week of 2026-12-21; space-fantasy mood only, no game symbols, glyphs, creatures or maps). Cinematography tickets stay open but held by the vibe round; Football and Racing stay open.**
 
+## Review 2026-12-20 visual (small, do after Priority)
+- [ ] Timeline caption: set the week 8 `caption` in `public/snapshots/index.json` to one line (about 80 chars) like "Walkable hub with a traveler, floating arena islands, a project viewer and a 3D loader."
+- [ ] Button discoverability: the `◆ about`, `◆ projects`, `◆ contact`, `◆ settings` and `◆ help` buttons exist in the DOM but are not visible in 1280x800 shots at 25 s. Find the cause (opacity, transform or z-index on their wrapper); if they are meant to show, fix it; if they are meant to wait for the pointer, fade them to 60 percent after 6 s idle
+- [ ] Ribbon color: in `TramLoop.tsx` change the night ribbon from near black to a deep `PALETTE` indigo with a faint violet emissive (0.15) so the route reads as part of the palette; keep the mint edge
+- [ ] Ruins: on the empty small ring island at upper left add one broken arch from 4 instanced faceted blocks (sand and violet from `PALETTE`, procedural boxes, one block tilted), in a new `RuinArch.tsx` under 60 lines
+- [ ] Light beam: from the hero crystal island add a thin 6-sided cone (additive mint at 0.12 opacity, `depthWrite` off) reaching down toward the hub, slow opacity pulse between 0.08 and 0.16, static under reduced motion, in a new `CrystalBeam.tsx`
+- [ ] Floating relic: above the upper-right empty ring island add one slowly spinning faceted octahedron (violet with a mint emissive 0.3, procedural, bobbing 0.1 units), static under reduced motion; no symbols or glyphs
+- [ ] Hub dust: add a tiny instanced field of 24 sand-colored shards drifting up around the hub island base in `Particles.tsx`, or a new file if it would pass 200 lines; skip under reduced motion
+- [ ] Mobile labels: below 480 px give `IslandLabels.tsx` a text shadow in night at 0.8 and a 10 px size so "Football" stops blending into its island, and clamp x to 8 px inside the viewport so "Night market" stops clipping
+
 ## Review 2026-12-13 visual (small, do after Priority)
 - [ ] (Needs: vibe round 1) Start beat: in `Preloader.tsx` after the caption cycle finishes and the scene is ready, show a mono pill "enter the world" (mint, same style as the map pill); click, Enter or Space dismisses the preloader; under reduced motion show it at once; never autoplay sound
 - [ ] (Needs: vibe round 1) Hide the hero title block while focused: in `TitleReveal.tsx` use `useFocused` to fade the name and tagline to 0 over 0.3 s when an island is focused and back on hub, so it stops colliding with tram stations and boulders (leaves room for the lower third title card)
