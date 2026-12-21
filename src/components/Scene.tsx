@@ -20,6 +20,7 @@ import FootballIsland from "./FootballIsland";
 import HubHover from "./scene/HubHover";
 import CrystalBeam from "./scene/CrystalBeam";
 import HeroCrystal from "./scene/HeroCrystal";
+import HubDust from "./scene/HubDust";
 import CameraRig from "./scene/CameraRig";
 import HubCineCamera from "./scene/HubCineCamera";
 import HubPines from "./scene/HubPines";
@@ -112,6 +113,7 @@ export default function Scene() {
                 </Island>
               </HubHover>
             </IslandHit>
+            <HubDust />
             <Satellites>
               <IslandRing />
               <IslandLabels />
