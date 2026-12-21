@@ -18,6 +18,7 @@ import { markSceneReady } from "@/lib/sceneReady";
 import CloudLayer from "./CloudLayer";
 import FootballIsland from "./FootballIsland";
 import HubHover from "./scene/HubHover";
+import CrystalBeam from "./scene/CrystalBeam";
 import HeroCrystal from "./scene/HeroCrystal";
 import CameraRig from "./scene/CameraRig";
 import HubCineCamera from "./scene/HubCineCamera";
@@ -100,6 +101,7 @@ export default function Scene() {
             <IslandHit id="hub">
               <HubHover>
                 <HeroCrystal />
+                <CrystalBeam />
                 <Island>
                   <Guarded>
                     <HubPines />
