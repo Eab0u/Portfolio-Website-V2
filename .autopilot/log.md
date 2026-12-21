@@ -321,3 +321,14 @@ Newest entries at the bottom.
 - chore: `compress:models` script (gltf-transform meshopt) plus approved devDependency `@gltf-transform/cli`. Code critic approved. Script not run on assets: Draco is not configured in the app, meshopt is bundled in drei. A test on racing-island.glb gave 954 KB to 168 KB (meshopt). Running it on all GLBs needs a visual check, follow-up ticket.
 - Skipped: every cinematography ticket and other "(Needs: vibe round 1)" ticket held; (model) tickets not taken (none unblocked); AUTOPILOT.md docs ticket skipped (run must not edit it). Remaining open tickets are stale, vague or need invented facts, so stopped at 1 rather than ship filler. No rate-limit stop.
 - Notes: checkout was shallow, unshallowed.
+
+## 2026-12-20 (run started 21:28 ET, planned 7, made 7)
+- feat: broken ruin arch on the upper left ring island (code approved after one revision: blocks lowered onto the island; artist change mode approved 7.67). Deploy check below.
+- feat: mint light beam from the crystal island to the hub (code approved; artist 7.50).
+- feat: floating violet relic over the upper right ring island (code approved; artist 7.50).
+- feat: sand dust shards around the hub island base, new HubDust.tsx (code approved; artist 7.67).
+- docs: week 8 timeline caption (code approved; wording adjusted to "a projects window").
+- style: indigo tram ribbon with faint violet glow (code approved; artist 7.83).
+- fix: mobile island labels get a night text shadow, 10 px size and an 8 px viewport clamp (code approved; artist change mode approved 7.17, Football only partly improved).
+- Skipped: every "(Needs: vibe round 1)" ticket held; button discoverability ticket not taken (needs investigation, left open); no (model) tickets. No Priority tickets open. No rate-limit stop.
+- Notes: checkout was shallow, unshallowed; 12-19 plan entry (7) was missed and stays pending.

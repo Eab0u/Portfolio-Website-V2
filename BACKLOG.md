@@ -14,7 +14,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Light beam: from the hero crystal island add a thin 6-sided cone (additive mint at 0.12 opacity, `depthWrite` off) reaching down toward the hub, slow opacity pulse between 0.08 and 0.16, static under reduced motion, in a new `CrystalBeam.tsx`
 - [x] Floating relic: above the upper-right empty ring island add one slowly spinning faceted octahedron (violet with a mint emissive 0.3, procedural, bobbing 0.1 units), static under reduced motion; no symbols or glyphs
 - [x] Hub dust: add a tiny instanced field of 24 sand-colored shards drifting up around the hub island base in `Particles.tsx`, or a new file if it would pass 200 lines; skip under reduced motion
-- [ ] Mobile labels: below 480 px give `IslandLabels.tsx` a text shadow in night at 0.8 and a 10 px size so "Football" stops blending into its island, and clamp x to 8 px inside the viewport so "Night market" stops clipping
+- [x] Mobile labels: below 480 px give `IslandLabels.tsx` a text shadow in night at 0.8 and a 10 px size so "Football" stops blending into its island, and clamp x to 8 px inside the viewport so "Night market" stops clipping
 
 ## Review 2026-12-13 visual (small, do after Priority)
 - [ ] (Needs: vibe round 1) Start beat: in `Preloader.tsx` after the caption cycle finishes and the scene is ready, show a mono pill "enter the world" (mint, same style as the map pill); click, Enter or Space dismisses the preloader; under reduced motion show it at once; never autoplay sound
