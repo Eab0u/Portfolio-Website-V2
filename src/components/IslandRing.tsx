@@ -7,6 +7,7 @@ import { Vector3, type Group } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PALETTE } from "@/lib/palette";
 import { useTintedIsland } from "@/hooks/useTintedIsland";
+import FloatingRelic from "./FloatingRelic";
 import RuinArch from "./RuinArch";
 
 // Four small islands in a loose ring behind the hub. Each one swaps its green top for another palette color.
@@ -69,6 +70,7 @@ export default function IslandRing() {
         const a = (i / ISLANDS.length) * Math.PI * 2 + 0.9;
         return (
           <SmallIsland key={top} top={top} scale={scale} phase={i * 1.7} position={[Math.cos(a) * 4.6, Math.sin(a) * 1.8 - 0.6, -2 - 1.5 * Math.sin(a + i)]}>
+            {i === 0 && <FloatingRelic />}
             {i === 1 && <RuinArch />}
           </SmallIsland>
         );
