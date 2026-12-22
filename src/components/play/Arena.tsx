@@ -11,8 +11,15 @@ const FILE: Record<PlayId, string> = {
   volleyball: "/models/arena-island-sand.glb",
   market: "/models/arena-island-coral.glb",
 };
+const saveData = () => typeof navigator !== "undefined" && !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+
+// Fetch one arena early (called on first pointer over its island), never on data saver connections.
+export function warmArena(id: PlayId) {
+  if (!saveData()) useGLTF.preload(FILE[id]);
+}
+
 // Warm the models once the page has settled, and not on data saver connections.
-if (typeof window !== "undefined" && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) {
+if (typeof window !== "undefined" && !saveData()) {
   window.addEventListener("load", () => setTimeout(() => { useGLTF.preload(FILE.hub); useGLTF.preload("/models/traveler.glb"); }, 5000), { once: true });
 }
 
