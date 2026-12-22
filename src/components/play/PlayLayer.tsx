@@ -100,7 +100,7 @@ export default function PlayLayer() {
       <Stick />
       <button
         type="button"
-        aria-label="Action"
+        aria-label="Go"
         onClick={pressAction}
         className="absolute bottom-12 right-6 z-30 h-16 w-16 touch-none rounded-full border border-[var(--accent)]/60 bg-[var(--accent)]/20 font-mono text-xs text-[var(--accent)] backdrop-blur [@media(hover:hover)]:hidden"
       >

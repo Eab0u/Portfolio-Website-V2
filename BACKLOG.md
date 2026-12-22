@@ -65,7 +65,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Perf: run `npx gltf-transform meshopt` (the `compress:models` command) on the four `public/models/arena-island*.glb` files only (651 KB each), then take a play-mode shot of each island palette and compare with the old build; keep the GLBs only if they look identical, and log before and after sizes
 - [ ] Perf: run the same meshopt compression on `racing-island.glb`, `traveler.glb`, `floodlight.glb` and `stand.glb`; check `/dev/model-preview` for each and the 1280 px hero shot; revert any file that changes look or fails to load
 - [ ] Perf: in `Arena.tsx` export `warmArena(id)` that calls `useGLTF.preload(FILE[id])`, and call it from `IslandHit.tsx` on first pointer over, so slate, sand and coral arenas are fetched before the click (no change for reduced motion or data saver: skip when `saveData`)
-- [ ] A11y: in `PlayLayer.tsx` change the touch button `aria-label` from "Action" to "Go" (or the current spot label) so the accessible name contains the visible text
+- [x] A11y: in `PlayLayer.tsx` change the touch button `aria-label` from "Action" to "Go" (or the current spot label) so the accessible name contains the visible text
 - [ ] Docs: add a one line `caption` for week 8 in `public/snapshots/index.json` (2026-12-14 week: walkable island play mode, 3D loader intro, traveler avatar and a cine camera on the hub) so the newest timeline card is not blank
 - [ ] Place `steamer.glb` on one night market counter in `MarketIsland.tsx` (`useGLTF`, clone, share the island bob); the generator header says 1.0 tall but the bounds are 0.54, so measure first and scale to about 0.08; check 1280 and 390 px shots for no overlap with the plates
 
