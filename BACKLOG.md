@@ -75,7 +75,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] (Needs: ruin-arch.glb) Far ruins: new `FarRuins.tsx` places two arches in the far background (z about -6, scale 0.5, fog tinted, not clickable, not a stop), each drifting up and down 0.1 over 9 s at different phases; static under reduced motion; wrap in `Guarded`
 - [ ] Light beam: new `RelicBeam.tsx`, two crossing translucent prisms (additive, mint fading to transparent by vertex colors) about 3 tall, opacity easing between 0.25 and 0.4 over 6 s, skipped when `quality` is low and static under reduced motion; place it behind the hub at the far left
 - [ ] (Needs: relic.glb, Light beam) Place `relic.glb` floating at the base of the beam, spinning 0.2 rad/s and bobbing 0.06, with its core emissive feeding a small mint point light only when `quality` is high (keep the scene at four point lights or fewer)
-- [ ] Dust motes: 40 instanced ice tetrahedra drifting upward around the beam, wrapped by modulo, no per-frame allocation; static under reduced motion
+- [x] Dust motes: 40 instanced ice tetrahedra drifting upward around the beam, wrapped by modulo, no per-frame allocation; static under reduced motion
 - [ ] (Needs: relic.glb) Relic ripple: clicking the relic fires a ring (one torus scaling 0.2 to 1 and fading over 0.6 s) and cycles the beam color mint, ice, violet; with reduced motion show a single 0.2 s color flash; add the interaction to the controls help
 
 ## Review 2026-12-13 (code review fixes, small, do after Priority)
