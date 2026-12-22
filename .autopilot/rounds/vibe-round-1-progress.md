@@ -71,3 +71,6 @@ Working branch: vibe-wip, merged to main per finished wave after npm run check, 
 - Hub already has objects for About, Projects, Contact, Help, Settings (HubArena), so hub integration is treated as done.
 - Remaining: hub and racing overview bodies still own models, map view ~100k tris, BACKLOG hold reconcile (do not strip the tag until Rahul confirms), push to main only on Rahul request (29 local commits).
 - Waiting on Rahul device feedback on dive smoothness.
+
+## Tue Dec 22
+- Rahul asked to go back to the usual routine. Removed the 19 `(Needs: vibe round 1)` tickets from BACKLOG.md and the hold rule from AUTOPILOT.md. Resume chain ended (no further resume scheduled).
