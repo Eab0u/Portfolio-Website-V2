@@ -339,3 +339,14 @@ Newest entries at the bottom.
 - feat: BeamMotes, 40 ice motes rising inside the crystal beam (code approved with minor notes, forEach swapped for a for loop; artist change mode approved 7.67). Deploy checks: first two commits success, third checked after push.
 - Skipped: every "(Needs: vibe round 1)" ticket held; (model) tickets not taken. No rate-limit stop.
 - Notes: new week plan was rolled in memory and only saved in this last commit (the first commit of the week was made before the plan was written). A stale next-server from the screenshot step served an old build once; killed by pid because lsof by port did not stop it.
+
+## 2026-12-22 (run started 21:28 ET, planned 9, made 7, partial)
+- feat: faint mint light beam, new RelicBeam.tsx (code approved; artist change mode rejected once for a solid slab, fade reworked, approved 6.67 on re-review).
+- perf: meshopt on the four arena island GLBs (651 KB to 251 KB each) and on racing-island, traveler, floodlight, stand (954/292/416/319 KB to 168/86/89/66 KB). Previews matched before and after; code and artist critics approved both.
+- docs: week 9 timeline caption (code approved).
+- feat: (model) ruin-arch.glb, 2,847 triangles. Builder opus, 4 critic passes, avgs 7.00/7.17/7.33/7.50, APPROVE on pass 4; code critic approved.
+- feat: FarRuins.tsx, two faint arches in the far background (code approved with minor notes applied; artist change mode approved).
+- docs: save relic best round in `.autopilot/wip/relic/` (this commit). (model) relic.glb REJECTED: builder opus, 5 critic passes, avgs 7.00/7.17/7.00/7.17/7.17, every score 7+, early stop. Ticket stays open.
+- Skipped: steamer placement tried and marked `[!]` (counters are hidden from the hero camera); button discoverability needed no change (hidden by design, ticket closed); every "(Needs: vibe round 1)" ticket held; relic placement and relic ripple blocked on relic.glb. Model tickets used: 2 of 3. Stopped at 7 of 9 because no unblocked ticket was left worth a run. No rate-limit stop.
+- Deploy checks: success for every pushed commit checked (beam, both meshopt commits, caption, ruin arch, far ruins); the wip commit is checked after push.
+- Notes: checkout was shallow, unshallowed; port 3000 cleared with fuser since lsof missed the server once.
