@@ -1,5 +1,5 @@
 // Relic: one glowing artifact. A faceted mint and ice octahedron core floats in a violet cradle of
-// three open prongs with sun-yellow caps, inside a thin tilted ring with one clean cut.
+// three open prongs with sun-yellow caps and small fins, inside a thin tilted ring with one clean cut.
 // Origin at the core's center (it floats and spins around y), about 1 unit tall.
 // Parts live in tools/models/relic/.
 // Run from repo root: node tools/models/relic.mjs (GLB is uncompressed, no Draco here).
@@ -23,7 +23,7 @@ await writeGlb("public/models/relic.glb", "Relic", [
   { soup: violet, name: "VioletCradle", material: mat("VioletFlat", mix(P.violet, P.coral, 0.15), 0.28) },
   { soup: lavender, name: "LavenderTrim", material: mat("LavenderFlat", mix(P.violet, P.coral, 0.12), 0.4) },
   { soup: indigo, name: "IndigoInner", material: mat("IndigoFlat", C(P.violet), 0.12) },
-  { soup: hoop, name: "CutRing", material: mat("RingFlat", mix(P.violet, P.blue, 0.12), 0.28) },
-  { soup: gold, name: "SunCaps", material: mat("SunFlat", mix(P.sun, P.coral, 0.55), 0.42) },
+  { soup: hoop, name: "CutRing", material: mat("RingFlat", mix(P.violet, P.blue, 0.2), 0.45) },
+  { soup: gold, name: "SunCaps", material: mat("SunFlat", mix(P.sun, P.coral, 0.45), 0.55) },
   { soup: shards, name: "Shards", material: mat("ShardGlow", C(P.mint), 0.5) },
 ]);
