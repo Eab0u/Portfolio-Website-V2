@@ -78,7 +78,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Dust motes: 40 instanced ice tetrahedra drifting upward around the beam, wrapped by modulo, no per-frame allocation; static under reduced motion
 - [x] (2026-12-25: ring ripple only; beam color cycle and help line split into the next two tickets) (Needs: relic.glb) Relic ripple: clicking the relic fires a ring (one torus scaling 0.2 to 1 and fading over 0.6 s) and cycles the beam color mint, ice, violet; with reduced motion show a single 0.2 s color flash; add the interaction to the controls help
 - [x] (Needs: Relic ripple) Beam tint cycle: add `src/lib/relicTint.ts` (a tiny module with `cycleTint()` and `getTint()`, mint then ice then violet from `PALETTE`), call `cycleTint()` from the relic click in `BeamRelic.tsx`, and make `RelicBeam.tsx` read `getTint()` in its `useFrame` to set the material `color`; reduced motion gets one 0.2 s flash instead of a fade
-- [ ] (Needs: Relic ripple) Controls help: add one line to `HelpButton.tsx` saying the floating relic at the left can be clicked
+- [x] (Needs: Relic ripple) Controls help: add one line to `HelpButton.tsx` saying the floating relic at the left can be clicked
 
 ## Review 2026-12-13 (code review fixes, small, do after Priority)
 - [x] Wrap `<RacingIsland />` in `<Guarded>` in `Scene.tsx` so a slow or failed `racing-island.glb` no longer blocks the hub, and fix the mis-indented outer `ModelErrorBoundary` block (formatting only, no other change)
