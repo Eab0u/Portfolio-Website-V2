@@ -6,6 +6,7 @@ import { useGLTF } from "@react-three/drei";
 import { AdditiveBlending, type Group, type Mesh, type MeshBasicMaterial } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PALETTE } from "@/lib/palette";
+import { cycleTint } from "@/lib/relicTint";
 
 const BASE_Y = -0.9;
 
@@ -41,6 +42,7 @@ export default function BeamRelic() {
       onClick={(e) => {
         e.stopPropagation();
         t0.current = clock.elapsedTime;
+        cycleTint();
         if (ring.current) ring.current.visible = true;
       }}>
       <primitive object={copy} />
