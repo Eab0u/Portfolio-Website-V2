@@ -22,6 +22,7 @@ import CrystalBeam from "./scene/CrystalBeam";
 import BeamMotes from "./scene/BeamMotes";
 import RelicBeam from "./scene/RelicBeam";
 import FarRuins from "./scene/FarRuins";
+import BeamRelic from "./scene/BeamRelic";
 import HeroCrystal from "./scene/HeroCrystal";
 import HubDust from "./scene/HubDust";
 import CameraRig from "./scene/CameraRig";
@@ -120,6 +121,9 @@ export default function Scene() {
             <HubDust />
             <Guarded>
               <RelicBeam />
+            </Guarded>
+            <Guarded>
+              <BeamRelic />
             </Guarded>
             <Guarded>
               <FarRuins />
