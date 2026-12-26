@@ -365,7 +365,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] (Needs: vibe round 1) Add a nav link to `/timeline` in the world UI
 
 ## Football district (blue and garnet mood, original art only)
-- [ ] Add confetti burst on goal
+- [x] Add confetti burst on goal
 - [ ] Add a penalty shootout toy (aim and shoot with the pointer)
 
 ## Racing district (generic circuit)
