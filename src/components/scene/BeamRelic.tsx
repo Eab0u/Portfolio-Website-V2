@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useGLTF } from "@react-three/drei";
+import { useCursor, useGLTF } from "@react-three/drei";
 import { AdditiveBlending, type Group, type Mesh, type MeshBasicMaterial } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PALETTE } from "@/lib/palette";
@@ -20,6 +20,8 @@ export default function BeamRelic() {
   const ring = useRef<Mesh>(null);
   const ringMat = useRef<MeshBasicMaterial>(null);
   const clock = useThree((s) => s.clock);
+  const [hover, setHover] = useState(false);
+  useCursor(hover);
   const t0 = useRef(-1); // clock time of the last click, -1 when idle
   const { scene } = useGLTF("/models/relic.glb");
   const copy = useMemo(() => scene.clone(true), [scene]);
@@ -39,6 +41,8 @@ export default function BeamRelic() {
   });
   return (
     <group ref={ref} position={[-5.2, BASE_Y, -3]} scale={0.35}
+      onPointerOver={(e) => { e.stopPropagation(); setHover(true); }}
+      onPointerOut={() => setHover(false)}
       onClick={(e) => {
         e.stopPropagation();
         t0.current = clock.elapsedTime;
