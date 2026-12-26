@@ -355,3 +355,15 @@ Newest entries at the bottom.
 - feat: (model) relic.glb, 1,600 triangles. Builder opus, 3 builder rounds (20 to 22 from the saved round 8), 1 critic pass this run, avg 7.67 (8/8/8/7/8/7), APPROVE; code critic approved. Saved wip copy removed.
 - Skipped: every "(Needs: vibe round 1)" ticket held; relic placement and ripple tickets are now unblocked for a later run. Model tickets used: 1 of 3. No rate-limit stop.
 - Notes: checkout was shallow, unshallowed. Deploy check below.
+
+## 2026-12-25 (run started 21:28 ET, planned 8, made 8)
+- feat: BeamRelic.tsx floats relic.glb at the base of the beam (spin 0.2 rad/s, bob 0.06). Shipped without its own point light because the scene already has four (code critic rejected the fifth); emissive core only. Artist change mode approved 7.50.
+- feat: relic click fires a mint ripple ring (code approved; artist rejected once for a faint grey ring, fixed with toneMapped off, thicker tube, opacity 1; approved 7.67).
+- feat: relic click cycles the beam tint mint, ice, violet via new src/lib/relicTint.ts (code approved; artist 7.67).
+- docs: controls help line for the relic (code approved).
+- feat: PitchConfetti.tsx, 18 instanced tetrahedra at the goal end after a kick (code rejected once for missing frustumCulled false, fixed; artist 7.50, evidence was a forced still).
+- docs: refill backlog with 6 small relic polish tickets.
+- feat: pointer cursor over the relic (code approved).
+- style: ripple ease-out growth, full opacity for the first third (code approved; no artist review, motion curve only).
+- Skipped: every "(Needs: vibe round 1)" ticket held; (model) tickets not taken. Ripple ticket was split into ripple, tint and help tickets to stay under the line limit. No rate-limit stop.
+- Notes: checkout was a shallow detached HEAD, unshallowed and reset to origin/main. Deploy checks: earlier commits success; the last ones checked after push.

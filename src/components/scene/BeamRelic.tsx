@@ -31,13 +31,13 @@ export default function BeamRelic() {
       g.rotation.y += dt * 0.2;
       g.position.y = BASE_Y + Math.sin(state.clock.elapsedTime * 1.2) * 0.06;
     }
-    // Click ripple: a ring grows 0.2 to 1 and fades over 0.6 s. Reduced motion: one 0.2 s flash at a fixed size.
+    // Click ripple: a ring grows 0.2 to 1 (ease-out) and fades over 0.6 s. Reduced motion: one 0.2 s flash at a fixed size.
     const r = ring.current, m = ringMat.current;
     if (!r || !m || t0.current < 0) return;
     const p = (state.clock.elapsedTime - t0.current) / (reduced ? 0.2 : 0.6);
     if (p >= 1) { t0.current = -1; r.visible = false; return; }
-    r.scale.setScalar(reduced ? 0.6 : 0.2 + 0.8 * p);
-    m.opacity = 1 - p;
+    r.scale.setScalar(reduced ? 0.6 : 0.2 + 0.8 * (1 - (1 - p) ** 3)); // ease-out growth
+    m.opacity = reduced ? 1 - p : Math.min(1, 1.5 * (1 - p)); // full for the first third, then fade out
   });
   return (
     <group ref={ref} position={[-5.2, BASE_Y, -3]} scale={0.35}

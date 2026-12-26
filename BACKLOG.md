@@ -8,7 +8,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 
 ## Refill 2026-12-25 (sci-fi relic polish, small)
 - [x] Relic cursor: in `BeamRelic.tsx` use drei `useCursor` so the pointer becomes a hand while hovering the relic
-- [ ] Relic ripple easing: in `BeamRelic.tsx` grow the ring with an ease-out curve (`1 - (1 - p) ** 3`) and hold full opacity for the first third before fading, so it does not look linear
+- [x] Relic ripple easing: in `BeamRelic.tsx` grow the ring with an ease-out curve (`1 - (1 - p) ** 3`) and hold full opacity for the first third before fading, so it does not look linear
 - [ ] Violet beam weight: in `relicTint.ts` lighten the violet step toward `#8b5cff` (blend `PALETTE.violet` with `PALETTE.ice` about 25 percent) so all three beam tints carry similar glow
 - [ ] Beam footprint: add a faint flat mint disc (additive, 0.1 opacity, radius about 0.35) at the base of the beam under the relic, in a new `BeamFootprint.tsx`, static under reduced motion
 - [ ] Third far ruin: add a smaller third arch to `FarRuins.tsx` at about `[0.6, 3.2, -7.5]`, scale 0.35, own phase
