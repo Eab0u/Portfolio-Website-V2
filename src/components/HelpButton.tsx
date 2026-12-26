@@ -6,6 +6,7 @@ import WindowPanel from "./WindowPanel";
 const CONTROLS = [
   ["Mouse", "Move the pointer to tilt the view and light the nearby islands."],
   ["Crystal", "Click or tap the hero crystal to squash it."],
+  ["Relic", "Click the small relic floating in the beam at the far left to send out a ring and change the beam color."],
   ["Market", "Hover the stalls for a snack, then click one."],
   ["Tram", "Watch the tram loop the islands, hover it for a glow and click it to stop it for a moment."],
   ["Hello", "Press the hello pill, top left, to greet in another language."],

@@ -33,7 +33,7 @@ export default function TramLoop() {
       </mesh>
       <mesh rotation-x={-Math.PI / 2} position-y={0.02} scale={[1, SQUASH, 1]}>
         <ringGeometry args={[R - 0.24, R + 0.24, 64]} />
-        <meshStandardMaterial color={PALETTE.night} flatShading polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
+        <meshStandardMaterial color={PALETTE.navy} emissive={PALETTE.violet} emissiveIntensity={0.15} flatShading polygonOffset polygonOffsetFactor={-2} polygonOffsetUnits={-2} />
       </mesh>
       <instancedMesh ref={sleepers} args={[undefined, undefined, SLEEPERS]} frustumCulled={false}>
         <boxGeometry args={[0.5, 0.03, 0.12]} />

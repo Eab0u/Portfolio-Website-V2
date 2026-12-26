@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useRef, useState } from "react";
+import { Suspense, useRef, useState, type ReactNode } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useCursor, useGLTF } from "@react-three/drei";
 import { Vector3, type Group } from "three";
@@ -8,6 +8,8 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PALETTE } from "@/lib/palette";
 import { useTintedIsland } from "@/hooks/useTintedIsland";
 import ModelErrorBoundary from "./ModelErrorBoundary";
+import FloatingRelic from "./FloatingRelic";
+import RuinArch from "./RuinArch";
 import IslandProps from "./scene/IslandProps";
 
 // Four small islands in a loose ring behind the hub. Each one swaps its green top for another palette color.
@@ -22,7 +24,7 @@ const FAR_Z = -3;
 const TILT = (3 * Math.PI) / 180; // hover leans the island 3 degrees toward the pointer
 const tmp = new Vector3();
 
-function SmallIsland({ top, scale, position, phase, kind }: { top: string; scale: number; position: [number, number, number]; phase: number; kind?: string }) {
+function SmallIsland({ top, scale, position, phase, kind, children }: { top: string; scale: number; position: [number, number, number]; phase: number; kind?: string; children?: ReactNode }) {
   const fade = position[2] < FAR_Z ? 0.35 : 0; // the farthest islands sink toward navy for depth
   const ref = useRef<Group>(null);
   const reduced = useReducedMotion();
@@ -65,6 +67,7 @@ function SmallIsland({ top, scale, position, phase, kind }: { top: string; scale
           </ModelErrorBoundary>
         </group>
       )}
+      {children}
     </group>
   );
 }
@@ -74,7 +77,12 @@ export default function IslandRing() {
     <group>
       {ISLANDS.map(({ top, scale, kind }, i) => {
         const a = (i / ISLANDS.length) * Math.PI * 2 + 0.9;
-        return <SmallIsland key={top} top={top} scale={scale} kind={kind} phase={i * 1.7} position={[Math.cos(a) * 4.6, Math.sin(a) * 1.8 - 0.6, -2 - 1.5 * Math.sin(a + i)]} />;
+        return (
+          <SmallIsland key={top} top={top} scale={scale} kind={kind} phase={i * 1.7} position={[Math.cos(a) * 4.6, Math.sin(a) * 1.8 - 0.6, -2 - 1.5 * Math.sin(a + i)]}>
+            {i === 0 && <FloatingRelic />}
+            {i === 1 && <RuinArch />}
+          </SmallIsland>
+        );
       })}
     </group>
   );

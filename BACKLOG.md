@@ -4,11 +4,29 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done, `[!]` blocked (reason after i
 Each ticket is ONE small problem (about 30 to 50 changed lines). Take the top unchecked ticket that fits the current theme. If none fit, take the top unchecked ticket. Reviewers add new tickets at the top.
 Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before planning new tickets.
 
-**Current theme: Cinematography, a director's cut camera (week of 2026-12-14). Per-island camera framing, title cards, letterbox and depth of field on focus, an auto tour, one cine camera prop. Football (player model stuck) and Racing (needs the camera framing) stay open.**
+**Current theme: Sci-fi ruins, floating relics and a light beam (week of 2026-12-21; space-fantasy mood only, no game symbols, glyphs, creatures or maps). Cinematography, Football and Racing tickets stay open.**
+
+## Refill 2026-12-25 (sci-fi relic polish, small)
+- [x] Relic cursor: in `BeamRelic.tsx` use drei `useCursor` so the pointer becomes a hand while hovering the relic
+- [x] Relic ripple easing: in `BeamRelic.tsx` grow the ring with an ease-out curve (`1 - (1 - p) ** 3`) and hold full opacity for the first third before fading, so it does not look linear
+- [ ] Violet beam weight: in `relicTint.ts` lighten the violet step toward `#8b5cff` (blend `PALETTE.violet` with `PALETTE.ice` about 25 percent) so all three beam tints carry similar glow
+- [ ] Beam footprint: add a faint flat mint disc (additive, 0.1 opacity, radius about 0.35) at the base of the beam under the relic, in a new `BeamFootprint.tsx`, static under reduced motion
+- [ ] Third far ruin: add a smaller third arch to `FarRuins.tsx` at about `[0.6, 3.2, -7.5]`, scale 0.35, own phase
+- [ ] Beam motes tint: make `BeamMotes.tsx` motes follow `getTint()` from `relicTint.ts` so the dust matches the beam color
+
+## Review 2026-12-20 visual (small, do after Priority)
+- [x] Timeline caption: set the week 8 `caption` in `public/snapshots/index.json` to one line (about 80 chars) like "Walkable hub with a traveler, floating arena islands, a project viewer and a 3D loader."
+- [x] (2026-12-22: no change needed, hiding is by design: `globals.css` clips the five pills to `clip-path: inset(50%)` after load because the window buttons now live in the hub; they show on keyboard focus) Button discoverability: the `◆ about`, `◆ projects`, `◆ contact`, `◆ settings` and `◆ help` buttons exist in the DOM but are not visible in 1280x800 shots at 25 s. Find the cause (opacity, transform or z-index on their wrapper); if they are meant to show, fix it; if they are meant to wait for the pointer, fade them to 60 percent after 6 s idle
+- [x] Ribbon color: in `TramLoop.tsx` change the night ribbon from near black to a deep `PALETTE` indigo with a faint violet emissive (0.15) so the route reads as part of the palette; keep the mint edge
+- [x] Ruins: on the empty small ring island at upper left add one broken arch from 4 instanced faceted blocks (sand and violet from `PALETTE`, procedural boxes, one block tilted), in a new `RuinArch.tsx` under 60 lines
+- [x] Light beam: from the hero crystal island add a thin 6-sided cone (additive mint at 0.12 opacity, `depthWrite` off) reaching down toward the hub, slow opacity pulse between 0.08 and 0.16, static under reduced motion, in a new `CrystalBeam.tsx`
+- [x] Floating relic: above the upper-right empty ring island add one slowly spinning faceted octahedron (violet with a mint emissive 0.3, procedural, bobbing 0.1 units), static under reduced motion; no symbols or glyphs
+- [x] Hub dust: add a tiny instanced field of 24 sand-colored shards drifting up around the hub island base in `Particles.tsx`, or a new file if it would pass 200 lines; skip under reduced motion
+- [x] Mobile labels: below 480 px give `IslandLabels.tsx` a text shadow in night at 0.8 and a 10 px size so "Football" stops blending into its island, and clamp x to 8 px inside the viewport so "Night market" stops clipping
 
 ## Review 2026-12-13 visual (small, do after Priority)
-- [ ] Title scrim: add a 160 px bottom gradient (night at 0.55 to transparent, `pointer-events-none`) behind the title block in `TitleReveal.tsx` so the tagline reads over the bright peach boulders
-- [ ] Sun pop: clicking the sun in `Sun.tsx` squashes it to 0.92 and springs to 1.08 and back over 0.4 s with a GSAP timeline; static under reduced motion
+- [x] Title scrim: add a 160 px bottom gradient (night at 0.55 to transparent, `pointer-events-none`) behind the title block in `TitleReveal.tsx` so the tagline reads over the bright peach boulders
+- [x] Sun pop: clicking the sun in `Sun.tsx` squashes it to 0.92 and springs to 1.08 and back over 0.4 s with a GSAP timeline; static under reduced motion
 - [x] Timeline caption: add a one line `caption` for week 7 to `public/snapshots/index.json` (the 2026-12-07 week: tram ribbon, football island, night market glow) so the first card is not empty
 
 ## Review 2026-12-06 visual (small, do after Priority)
@@ -46,18 +64,37 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Replace the percent counter in the preloader with a small looping loading animation (a spinning faceted crystal made of CSS or a tiny R3F mesh, palette colors only). Keep the auto fade out.
 
 
+## Review 2026-12-20 (code review fixes, small, do after Priority)
+- [x] (2026-12-22: 651 KB to about 251 KB each, four files; /dev/model-preview renders matched the old files) Perf: run `npx gltf-transform meshopt` (the `compress:models` command) on the four `public/models/arena-island*.glb` files only (651 KB each), then take a play-mode shot of each island palette and compare with the old build; keep the GLBs only if they look identical, and log before and after sizes
+- [x] (2026-12-22: racing-island 954 to 168 KB, traveler 292 to 86 KB, floodlight 416 to 89 KB, stand 319 to 66 KB; previews matched) Perf: run the same meshopt compression on `racing-island.glb`, `traveler.glb`, `floodlight.glb` and `stand.glb`; check `/dev/model-preview` for each and the 1280 px hero shot; revert any file that changes look or fails to load
+- [x] Perf: in `Arena.tsx` export `warmArena(id)` that calls `useGLTF.preload(FILE[id])`, and call it from `IslandHit.tsx` on first pointer over, so slate, sand and coral arenas are fetched before the click (no change for reduced motion or data saver: skip when `saveData`)
+- [x] A11y: in `PlayLayer.tsx` change the touch button `aria-label` from "Action" to "Go" (or the current spot label) so the accessible name contains the visible text
+- [x] (already shipped 2026-12-20; 2026-12-22 added the week 9 caption) Docs: add a one line `caption` for week 8 in `public/snapshots/index.json` (2026-12-14 week: walkable island play mode, 3D loader intro, traveler avatar and a cine camera on the hub) so the newest timeline card is not blank
+- [!] (2026-12-22 tried, not viable: the hero camera sees the counters from below, so a steamer on a counter top is hidden behind the counter front even at scale 0.13; needs a visible spot such as the island rim or a raised shelf) Place `steamer.glb` on one night market counter in `MarketIsland.tsx` (`useGLTF`, clone, share the island bob); the generator header says 1.0 tall but the bounds are 0.54, so measure first and scale to about 0.08; check 1280 and 390 px shots for no overlap with the plates
+
+## Week of 2026-12-21 theme: Sci-fi ruins, floating relics and a light beam (original shapes, quiet space-fantasy mood only; no game symbols, glyphs, creatures or maps)
+- [x] (model) (approved 2026-12-22, artist critic APPROVE avg 7.50 on pass 4, builder opus; 2,847 triangles; the paved deck sits at y 0.46 above the model origin, so lower it by 0.46 times the scale when placing) Floating ruin arch (`ruin-arch.glb`): ONE broken arch of faceted stone in violet, lavender and sand-rose value steps (never grey), one missing keystone gap, two cracked pillars with a few small floating chunks, thin mint glow seams as plain geometric lines (no letters or symbols), under 3k triangles, shaded sides lean violet via `ramp()`
+- [x] (model) Relic (`relic.glb`): approved 2026-12-23, artist critic APPROVE avg 7.67 on round 22 (builder opus, 1 critic pass this run), 1,600 triangles, glowing faceted core with violet three prong cradle, periwinkle ring and sand skirt
+- [x] (Needs: ruin-arch.glb) Far ruins: new `FarRuins.tsx` places two arches in the far background (z about -6, scale 0.5, fog tinted, not clickable, not a stop), each drifting up and down 0.1 over 9 s at different phases; static under reduced motion; wrap in `Guarded`
+- [x] Light beam: new `RelicBeam.tsx`, two crossing translucent prisms (additive, mint fading to transparent by vertex colors) about 3 tall, opacity easing between 0.25 and 0.4 over 6 s, skipped when `quality` is low and static under reduced motion; place it behind the hub at the far left
+- [x] (2026-12-25: shipped without its own point light, the scene already has four; emissive core only) (Needs: relic.glb, Light beam) Place `relic.glb` floating at the base of the beam, spinning 0.2 rad/s and bobbing 0.06, with its core emissive feeding a small mint point light only when `quality` is high (keep the scene at four point lights or fewer)
+- [x] Dust motes: 40 instanced ice tetrahedra drifting upward around the beam, wrapped by modulo, no per-frame allocation; static under reduced motion
+- [x] (2026-12-25: ring ripple only; beam color cycle and help line split into the next two tickets) (Needs: relic.glb) Relic ripple: clicking the relic fires a ring (one torus scaling 0.2 to 1 and fading over 0.6 s) and cycles the beam color mint, ice, violet; with reduced motion show a single 0.2 s color flash; add the interaction to the controls help
+- [x] (Needs: Relic ripple) Beam tint cycle: add `src/lib/relicTint.ts` (a tiny module with `cycleTint()` and `getTint()`, mint then ice then violet from `PALETTE`), call `cycleTint()` from the relic click in `BeamRelic.tsx`, and make `RelicBeam.tsx` read `getTint()` in its `useFrame` to set the material `color`; reduced motion gets one 0.2 s flash instead of a fade
+- [x] (Needs: Relic ripple) Controls help: add one line to `HelpButton.tsx` saying the floating relic at the left can be clicked
+
 ## Review 2026-12-13 (code review fixes, small, do after Priority)
 - [x] Wrap `<RacingIsland />` in `<Guarded>` in `Scene.tsx` so a slow or failed `racing-island.glb` no longer blocks the hub, and fix the mis-indented outer `ModelErrorBoundary` block (formatting only, no other change)
 - [x] Pitch ball hit area: in `PitchBall.tsx` add an invisible sphere mesh of radius 0.03 (transparent, opacity 0, `depthWrite` false) that owns the pointer handlers and the cursor, so the ball is easy to click on touch; the visible ball stays the same
-- [ ] Lights: in `PitchLights.tsx` replace the two floodlight point lights with one `PALETTE.sun` point light above the pitch center (intensity 1.0, distance 2.5), keep both lamp meshes; leaves four point lights in the scene
+- [x] Lights: in `PitchLights.tsx` replace the two floodlight point lights with one `PALETTE.sun` point light above the pitch center (intensity 1.0, distance 2.5), keep both lamp meshes; leaves four point lights in the scene
 - [x] Stale focus: in `focus.ts` remember the focused stop id and, on window resize, re-read that stop's point and set `focus` x, y, z to it (no per-frame work, no new Vector3 per frame); also drop the `ref.current!` assertion in `IslandLabels.tsx`
 - [x] `PitchCrowd.tsx`: give the color and placement layout effect a dependency list (`[reduced, w, d]`) so it stops running on every render
 - [x] A11y: in `PitchScore.tsx` keep the `aria-live="polite"` wrapper always mounted (visually hidden when empty) and render the badge inside it once goals is 1 or more, so the first goal is announced
-- [ ] Credits: in `src/app/credits/page.tsx` replace the hand-typed `MODELS` sizes with `fs.statSync` over `public/models` at build time (server component, no new dependency), keeping the same KB format
+- [x] Credits: in `src/app/credits/page.tsx` replace the hand-typed `MODELS` sizes with `fs.statSync` over `public/models` at build time (server component, no new dependency), keeping the same KB format
 
 ## Week of 2026-12-14 theme: Cinematography, a director's cut camera (original code and art, no film or studio marks)
-- [ ] (model) Generic cine camera on a tripod (`cine-camera.glb`): faceted `PALETTE.violet` and `night` body box, lens barrel with an `ice` glass disc and a `sun` glint, two round reel discs on top, three splayed legs, under 3k triangles, no brand marks, no text; follows `ART_DIRECTION.md`
-- [ ] (Needs: cine-camera.glb) Place the cine camera at the front edge of the hub island facing the crystal, sharing the island bob, with a slow 15 degree pan back and forth (still under reduced motion)
+- [x] (model) (artist critic APPROVE avg 7.50 on pass 2, builder opus, 2026-12-14) Generic cine camera on a tripod (`cine-camera.glb`): faceted `PALETTE.violet` and `night` body box, lens barrel with an `ice` glass disc and a `sun` glint, two round reel discs on top, three splayed legs, under 3k triangles, no brand marks, no text; follows `ART_DIRECTION.md`
+- [x] (Needs: cine-camera.glb) Place the cine camera at the front edge of the hub island facing the crystal, sharing the island bob, with a slow 15 degree pan back and forth (still under reduced motion)
 
 ## Review 2026-12-06 (code review fixes, small, do after Priority)
 - [x] Lint: remove the unused `eslint-disable` directive at `src/components/LanternString.tsx:43` so `npm run check` prints no warnings (one line)
@@ -65,9 +102,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Lint hygiene: add `.autopilot/**` to `globalIgnores` in `eslint.config.mjs` so the saved wip generators stop printing unused-variable warnings on every check (one line)
 - [x] Perf: in `TramCar`, merge the four window boxes into one geometry with `mergeGeometries` from `three/examples/jsm/utils/BufferGeometryUtils.js` (no new dependency) and render it as one mesh with the glass material; same look, 3 fewer draw calls
 - [x] Perf: in `Stall`, stop the awning emissive lerp once it is within 0.002 of the target (early return in `useFrame`), so settled stalls do no per-frame work; hover still fades over 0.2 s
-- [ ] Docs only: in `AUTOPILOT.md` step 4d and 4g, write the commands as `npm run check && git commit ...` (never chained with `;`) and add that no `Claude-Session:` line may follow the `Co-Authored-By` trailer in this repo
 - [x] A11y: update the `aria-label` in `SceneClient.tsx` to also name the night market, the tram loop and the football island (one sentence, keep it under 250 characters)
-- [ ] Do the open `compress:models` ticket (under "Using models in the scene") early this week: `racing-island.glb` is 954 KB and the models total 3.3 MB; report before and after sizes in the log, keep every GLB visually identical
 - [!] (artist critic rejected twice on 2026-12-09: at 2x and 3x the figure is under 6 px at the hero camera and its blue shirt is lost in the pink and blue stripes and the pitch bloom; needs a bigger figure on a plain grass patch or a different placement, not a size tweak) Procedural footballer (replaces the stuck `player.glb` route, tell the owner if it is accepted): a new `Footballer.tsx` of at most 60 lines built from chamfered boxes and one low octahedron head in `PALETTE.blue` shirt, `offWhite` shorts, `sand` limbs, mid-stride pose, no face or marks, placed on the pitch deck, still under reduced motion (Needs: Pitch deck)
 
 ## Week of 2026-12-07 theme: Football district, the pitch island (blue and garnet mood only, no crests, stripes on kits, numbers or sponsor marks)
@@ -109,7 +144,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] (Needs: Stall) Steam: 10 instanced offWhite shards rising from each stall counter, fading over 2 s, one `useFrame`, off under reduced motion
 - [x] (Needs: Stall) Stall hover: hovering a stall sets pointer cursor and brightens its awning 0.3 over 0.2 s; a click makes a small `Html` pill read "Fresh" with a 3 s fade (plain text, no brands)
 - [ ] (model) Noodle bowl (`bowl.glb`): a faceted bowl in `PALETTE.coral` and `offWhite` with a heap of sun colored noodle ridges, a mint garnish and two chopsticks, under 3k triangles, no printing or logos, to sit on a stall counter Attempt 2026-12-04 (Opus builder, 7 critic passes, avgs 6.50/7.00/6.83/7.17/7.17/7.17/7.17, every score 7+, early stop): best round 10 (2,644 tris, 286 KB) saved in `.autopilot/wip/bowl/` (`generator/` and `bowl.glb`; copy `generator/*` into `tools/models/` and the GLB into `public/models/`); open: belly shade facets dusty brick lit (retarget the dark coral step toward garnet-leaning coral via ramp), mint garnish small and vanishes at angles 1 and 3 (scale 1.4x, add leaves on the front-left), broth and noodles still warm-on-warm, add one small tertiary touch Attempt 2026-12-05 (Opus builder, 5 critic passes, avgs 7.00/7.17/7.33/7.33/7.33, every score 7+, early stop): best round 82 (2,932 tris, 320 KB) saved in `.autopilot/wip/bowl/` (replaces the older save); open: bare amber broth dome between strands at angles 2 and 3 (split into 4 to 6 facets with alternating value steps), long front strands still read as parallel fries at angles 2 and 3, chopsticks lose their facets when lit (ice top steps lighter, shade toward blue)
-- [ ] (model) Dumpling steamer stack (`steamer.glb`): three stacked faceted bamboo trays in `PALETTE.sand` tones with a mint lid, a tiny glowing sun lamp on top, under 3k triangles, generic, no marks
+- [x] (model) Dumpling steamer stack (`steamer.glb`): three stacked faceted bamboo trays in `PALETTE.sand` tones with a mint lid, a tiny glowing sun lamp on top, under 3k triangles, generic, no marks
 - [x] Help panel: add one line for the market ("hover the stalls for a snack")
 
 ## Review 2026-11-22 (visual review, small, do after Priority)
@@ -151,7 +186,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] (Needs: pitch deck) Two generic goals at the pitch ends: thin offWhite box posts and crossbar plus a net drawn as a lattice of thin instanced bars (reads as mesh, not a solid plane); no logos
 - [x] (Needs: pitch deck) Ball kick: a low-poly ball (icosahedron detail 1, `PALETTE.offWhite`) rests on the center spot; a click sends it on a short arc toward the nearer goal and it rolls back after 1.5 s; `useCursor` pointer on hover; reduced motion shows a 0.3 s hop only
 - [x] (Needs: ball kick) Score pill: a small `Html` badge over the pitch (same style as the serve badge) showing "Goals N", up by one on each kick; `aria-live="polite"`, count in React state
-- [ ] (model) Floodlight tower, ONE tower in its own GLB (`floodlight.glb`): tapered faceted mast with cross braces, a head of 6 lamp panels with soft `PALETTE.ice` and `offWhite` emissive faces, a `PALETTE.garnet` ladder stripe on the mast, concrete-free palette base. Not a copy of any stadium; keep under 6k triangles
+- [x] (model) Floodlight tower, ONE tower in its own GLB (`floodlight.glb`): tapered faceted mast with cross braces, a head of 6 lamp panels with soft `PALETTE.ice` and `offWhite` emissive faces, a `PALETTE.garnet` ladder stripe on the mast, concrete-free palette base. Not a copy of any stadium; keep under 6k triangles
 
 ## Review 2026-11-15 (code review fixes, small, do after Priority)
 - [x] Refactor only (done 2026-11-21 over four commits): move `HeroCrystal`, `Island`, `HubHover` and `CameraRig` out of `src/components/Scene.tsx` (195 of 200 lines) into `src/components/scene/` files, and fix the mis-indented `ModelErrorBoundary` children. No behavior change; keep each diff under the limit by moving two components per commit if needed
@@ -165,7 +200,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Preloader gem: raise its brightness (emissive mint, offWhite rim light) so it is clearly visible on the dark page from the first frame, and add a slow spin
 - [x] Place `referee-chair.glb` on the volleyball island beside the net (`useGLTF` clone, scale to the deck, share the island bob)
 - [x] Hub island hover: lift about 0.15 units and show a soft ice rim glow when the pointer is over the hub or crystal island; none under reduced motion
-- [ ] Crystal click: a click on the hero crystal island gives a short squash and a burst of 8 shards using the existing particle colors; reduced motion shows a color flash only
+- [x] Crystal click: a click on the hero crystal island gives a short squash and a burst of 8 shards using the existing particle colors; reduced motion shows a color flash only
 - [x] Timeline and credits: add 6 slow floating `Particles`-style shards (CSS-only triangles) behind the text so the sub-pages move
 - [x] Clouds: shift the two bottom-right clouds so none sits behind the volleyball island at 1280 wide, and keep the title band clear
 - [x] Small islands: tint the two plain brown islands with `PALETTE.mint` and `PALETTE.coral` via `tintIsland` so the ring has more color variety (done: sand island is now mint; coral was already in the ring. Artist critic optional polish: a coral top on the bottom-right island)
@@ -282,19 +317,12 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Set canvas `dpr` from the quality setting
 
 ## 3D models (one per ticket, follow `ART_DIRECTION.md`, original and generic art only)
-- [ ] (model) Generic open-wheel race car: bright body, contrasting wing and nose, visible wheels and a small cockpit detail
-- [ ] (model) Low-poly tram: 2 coupled cars, rounded roof, window row, coral and ice colors, small pantograph
-- [ ] (model) Stadium floodlight tower with a glowing lamp bank
 - [x] (model) Volleyball net with posts, referee stand, and a ball
-- [ ] (model) Street-food stall: striped awning, counter, lanterns, steaming pot
-- [ ] (model) Tire stack and barrier set (generic, no sponsor marks)
-- [ ] (model) Ancient arch ruin with glowing glyph lines (generic sci-fi, no game symbols)
 
 ## World base
 - [x] Add a sky gradient background and distance fog (done: sky gradient and fog shipped)
 - [!] Add a slow drifting cloud layer below the islands (instanced low-poly clouds) (2026-11-01: split into the cloud puff and cloud placement tickets at the top, do those instead. 2026-10-31: artist critic rejected twice. Notes: single squashed icosahedrons read as boulders, need 3 to 5 clustered puffs per cloud with flat base; use off-white, ice, violet value steps not grey-teal; keep the band behind the title clear; spread evenly; dim far clouds toward the night base. Split into a cloud-puff geometry ticket and a placement ticket)
 - [x] Add camera pointer parallax (done: pointer parallax shipped)
-- [ ] Add a slow camera dolly-in after the loader fades out
 - [x] Add 300 drifting low-poly particles (instanced tetrahedrons)
 - [x] Add subtle bloom with low intensity
 - [x] Add a vignette pass
@@ -314,31 +342,23 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Add an Experience section to the About window from `content/experience.ts`
 - [x] Show experience entries on the `/timeline` route as a career strip above the snapshots
 - [x] Add a Projects `WindowPanel` listing project cards from `content/projects.ts` (hide link buttons when a link is null) (Needs: WindowPanel)
-- [ ] Add a project detail view inside the Projects window
+- [x] Add a project detail view inside the Projects window
 - [x] Add a Contact `WindowPanel` with email and social links (Needs: WindowPanel)
-- [ ] Add a Tools list (React, Three.js, TypeScript, AI agents) to About
-- [ ] Add an "Adept Systems" highlight card to About
 - [x] Add a footer line: "Built by Claude, one commit at a time" (done: footer credit shipped)
 - [x] Add a `404` page with a broken low-poly crystal
 
 ## Timeline and snapshots
 - [x] Add a `/timeline` route with a placeholder list (done: stub shipped)
-- [ ] Add a snapshot entry type and a loader for `public/snapshots/index.json`
-- [ ] Render snapshot entries as cards on `/timeline`
 - [x] Add an empty state for weeks with no snapshot yet
-- [ ] Show commits, lines added, and lines removed on each card
+- [x] Show commits, lines added, and lines removed on each card
 - [ ] Add a 3D gallery layout for snapshot cards (flat planes in a row)
 - [ ] Move the camera between snapshot planes on scroll
 
 ## Football district (blue and garnet mood, original art only)
-- [ ] Add confetti burst on goal
+- [x] Add confetti burst on goal
 - [ ] Add a penalty shootout toy (aim and shoot with the pointer)
-- [ ] Add a generic faceless low-poly player figure that idles near the ball
 
 ## Racing district (generic circuit)
-- [ ] Add a spline-based low-poly race circuit
-- [ ] Add a generic open-wheel car that drives the circuit on a loop
-- [ ] Add tire stacks and barriers as instanced meshes
 - [ ] Add a lap timer and best lap saved in state
 - [ ] Add speed lines when the car passes the camera
 - [ ] Add a pit building with a small light gantry
@@ -352,10 +372,6 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Add a rally counter
 
 ## Sci-fi ruins district (mood only)
-- [ ] Add floating faceted ruins with arches
-- [ ] Add a glowing artifact with bloom and slow rotation
-- [ ] Add a vertical light beam and drifting shards
-- [ ] Add a quiet sky change when the camera is near this island
 
 ## Voxel quarry district
 - [ ] Add a voxel terrain using instanced cubes
@@ -391,7 +407,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Add a Vitest setup with one test for the content files
 
 ## Using models in the scene
-- [ ] Add a `compress:models` npm script that runs glTF-Transform over `public/models/*.glb` (dev script only). Approved new devDependency for this ticket: `@gltf-transform/cli`
+- [x] Add a `compress:models` npm script that runs glTF-Transform over `public/models/*.glb` (dev script only). Approved new devDependency for this ticket: `@gltf-transform/cli`
 
 ## Housekeeping
 - [x] Add `.nvmrc` and an `engines` field in `package.json`

@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Color, Object3D, type InstancedMesh } from "three";
 import { PALETTE } from "@/lib/palette";
 import PitchBall from "./PitchBall";
+import PitchConfetti from "./PitchConfetti";
 import PitchCrowd from "./PitchCrowd";
 import PitchGoals from "./PitchGoals";
 import PitchFlags from "./PitchFlags";
@@ -56,6 +57,7 @@ export default function Pitch() {
       <PitchFlags w={W} d={D} />
       <PitchBall w={W} onKick={() => setGoals((n) => n + 1)} />
       <PitchScore goals={goals} />
+      <PitchConfetti w={W} goals={goals} />
       <PitchGoals w={W} />
       <PitchLights w={W} d={D} />
       <PitchCrowd w={W} d={D} />

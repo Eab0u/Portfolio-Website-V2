@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
+import gsap from "gsap";
 import { BackSide, Color, Float32BufferAttribute, IcosahedronGeometry, type Group } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PALETTE } from "@/lib/palette";
@@ -27,8 +28,20 @@ function useSunGeometry() {
 export default function Sun() {
   const ref = useRef<Group>(null);
   const reduced = useReducedMotion();
+  const popRef = useRef<Group>(null);
+  const tl = useRef<gsap.core.Timeline | null>(null);
   const geometry = useSunGeometry();
   useEffect(() => () => geometry.dispose(), [geometry]);
+  useEffect(() => () => void tl.current?.kill(), []);
+  // Click: squash to 0.92, spring to 1.08, settle at 1 (skipped under reduced motion).
+  const pop = () => {
+    if (reduced || !popRef.current) return;
+    tl.current?.kill();
+    const s = popRef.current.scale;
+    tl.current = gsap.timeline().to(s, { x: 0.92, y: 0.92, z: 0.92, duration: 0.1, ease: "power2.out" })
+      .to(s, { x: 1.08, y: 1.08, z: 1.08, duration: 0.14, ease: "power2.out" })
+      .to(s, { x: 1, y: 1, z: 1, duration: 0.16, ease: "power2.inOut" });
+  };
   useFrame((state) => {
     if (!ref.current) return;
     if (reduced) {
@@ -41,12 +54,14 @@ export default function Sun() {
   });
   return (
     <group ref={ref} position={[1.2, -0.7, -8]}>
-      <mesh geometry={geometry}>
-        <meshBasicMaterial vertexColors fog={false} />
-      </mesh>
-      <mesh geometry={geometry} scale={1.1}>
-        <meshBasicMaterial color={PALETTE.coral} side={BackSide} fog={false} transparent opacity={0.55} depthWrite={false} />
-      </mesh>
+      <group ref={popRef}>
+        <mesh geometry={geometry} onClick={pop}>
+          <meshBasicMaterial vertexColors fog={false} />
+        </mesh>
+        <mesh geometry={geometry} scale={1.1}>
+          <meshBasicMaterial color={PALETTE.coral} side={BackSide} fog={false} transparent opacity={0.55} depthWrite={false} />
+        </mesh>
+      </group>
     </group>
   );
 }

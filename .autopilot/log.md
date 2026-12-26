@@ -292,3 +292,78 @@ Newest entries at the bottom.
 - fix: refocus camera after satellites rescale on resize (code rejected once because a raw resize listener read the point too early, reworked to an effect keyed on the scale, then approved).
 - Skipped: no Priority ticket skipped. Lights, mobile and title tickets (visual, need screenshots) left for later runs. No rate-limit stop.
 - Notes: checkout was shallow, unshallowed. Dev server on 3100 stopped before checks.
+
+## 2026-12-14 (run started 21:28 ET, planned 9, made 9; first run of the week, plan rolled: 12-14 x9, 12-15 x1, 12-17 x5, 12-18 x5, 12-19 x7, 12-20 x7)
+- (model) cine-camera: approved. Builder opus, 2 critic passes, avgs 7.17/7.50 (pass 2 scores 8/7/8/7/8/7), code critic approved. 2,354 tris, 256 KB.
+- feat: credits model sizes read from public/models at build time (code approved). Deploy success.
+- perf: one shared pitch point light instead of two (code approved; artist change mode approved, light is faint at hero scale). Deploy success.
+- style: night scrim behind the title block (code approved; artist approved). Deploy success.
+- feat: sun squash and spring on click (code approved; no artist run, idle scene is unchanged).
+- (model) floodlight: approved. Builder opus, 3 critic passes, avgs 7.00/7.33/7.50. 3,734 tris, 406 KB. Code approved.
+- (model) steamer: approved. Builder opus, 5 critic passes, avgs 6.00/6.83/7.00/7.33/7.50. 2,888 tris, 313 KB. Code approved.
+- feat: crystal click flash under reduced motion (code approved; the squash and shard burst already existed, ticket marked done; no artist run, only visible on click under reduced motion).
+- feat: timeline cards show lines added and removed (code approved; artist change mode approved).
+- Skipped: noodle bowl, tram and other (model) tickets after the three-model cap; every "(Needs: vibe round 1)" ticket held; compress:models not taken (needs a new devDependency and a Draco loader check, no safe small commit); AUTOPILOT.md docs ticket skipped (this run must not edit it). No Priority tickets open. No rate-limit stop.
+- Notes: checkout was shallow, unshallowed. Models are not yet placed in the scene (cine camera placement is Needs: cine-camera.glb, now unblocked). Steamer header says about 1.0 tall but bounds are 0.54, check scale when placing.
+
+## 2026-12-15 (run started 21:28 ET, planned 1, made 1)
+- feat: cine camera placed on the hub island front, facing the crystal, 15 degree slow pan, static under reduced motion. Code critic approved. Artist critic (change mode) rejected round 1 (camera hidden by mushrooms, too small), approved round 2 after moving it to open grass and scaling 0.14 to 0.22 (avg 7.33).
+- Skipped: no Priority ticket open; every "(Needs: vibe round 1)" ticket held. No rate-limit stop.
+- Notes: checkout was shallow, unshallowed.
+
+## 2026-12-17 (run started 21:28 ET, planned 5, made 2, partial)
+- feat: project detail view in the projects window (code critic approved, minor notes fixed in the next commit; text-only UI, no artist run). Deploy check below.
+- fix: keep focus inside the projects panel when views swap, stable close handler (code critic approved, no issues).
+- Skipped: every "(Needs: vibe round 1)" ticket held; (model) tickets not taken (no unblocked open model ticket worth a run); AUTOPILOT.md docs ticket skipped (run must not edit it); compress:models needs a new devDependency; remaining unblocked tickets are stale or vague (Adept Systems card would need invented facts, Tools list already shipped, dolly-in already shipped). Stopped at 2 rather than ship filler commits. No rate-limit stop.
+- Notes: checkout was shallow, unshallowed; npm ci was needed before checks.
+
+## 2026-12-18 (run started 21:28 ET, planned 5, made 1, partial)
+- chore: `compress:models` script (gltf-transform meshopt) plus approved devDependency `@gltf-transform/cli`. Code critic approved. Script not run on assets: Draco is not configured in the app, meshopt is bundled in drei. A test on racing-island.glb gave 954 KB to 168 KB (meshopt). Running it on all GLBs needs a visual check, follow-up ticket.
+- Skipped: every cinematography ticket and other "(Needs: vibe round 1)" ticket held; (model) tickets not taken (none unblocked); AUTOPILOT.md docs ticket skipped (run must not edit it). Remaining open tickets are stale, vague or need invented facts, so stopped at 1 rather than ship filler. No rate-limit stop.
+- Notes: checkout was shallow, unshallowed.
+
+## 2026-12-20 (run started 21:28 ET, planned 7, made 7)
+- feat: broken ruin arch on the upper left ring island (code approved after one revision: blocks lowered onto the island; artist change mode approved 7.67). Deploy check below.
+- feat: mint light beam from the crystal island to the hub (code approved; artist 7.50).
+- feat: floating violet relic over the upper right ring island (code approved; artist 7.50).
+- feat: sand dust shards around the hub island base, new HubDust.tsx (code approved; artist 7.67).
+- docs: week 8 timeline caption (code approved; wording adjusted to "a projects window").
+- style: indigo tram ribbon with faint violet glow (code approved; artist 7.83).
+- fix: mobile island labels get a night text shadow, 10 px size and an 8 px viewport clamp (code approved; artist change mode approved 7.17, Football only partly improved).
+- Skipped: every "(Needs: vibe round 1)" ticket held; button discoverability ticket not taken (needs investigation, left open); no (model) tickets. No Priority tickets open. No rate-limit stop.
+- Notes: checkout was shallow, unshallowed; 12-19 plan entry (7) was missed and stays pending.
+
+## 2026-12-21 (run started 21:28 ET, planned 3, made 3)
+- fix: touch action button aria-label now "Go" (code approved).
+- perf: warmArena preloads an arena model on first pointer over its island, skipped on data saver (code approved).
+- feat: BeamMotes, 40 ice motes rising inside the crystal beam (code approved with minor notes, forEach swapped for a for loop; artist change mode approved 7.67). Deploy checks: first two commits success, third checked after push.
+- Skipped: every "(Needs: vibe round 1)" ticket held; (model) tickets not taken. No rate-limit stop.
+- Notes: new week plan was rolled in memory and only saved in this last commit (the first commit of the week was made before the plan was written). A stale next-server from the screenshot step served an old build once; killed by pid because lsof by port did not stop it.
+
+## 2026-12-22 (run started 21:28 ET, planned 9, made 7, partial)
+- feat: faint mint light beam, new RelicBeam.tsx (code approved; artist change mode rejected once for a solid slab, fade reworked, approved 6.67 on re-review).
+- perf: meshopt on the four arena island GLBs (651 KB to 251 KB each) and on racing-island, traveler, floodlight, stand (954/292/416/319 KB to 168/86/89/66 KB). Previews matched before and after; code and artist critics approved both.
+- docs: week 9 timeline caption (code approved).
+- feat: (model) ruin-arch.glb, 2,847 triangles. Builder opus, 4 critic passes, avgs 7.00/7.17/7.33/7.50, APPROVE on pass 4; code critic approved.
+- feat: FarRuins.tsx, two faint arches in the far background (code approved with minor notes applied; artist change mode approved).
+- docs: save relic best round in `.autopilot/wip/relic/` (this commit). (model) relic.glb REJECTED: builder opus, 5 critic passes, avgs 7.00/7.17/7.00/7.17/7.17, every score 7+, early stop. Ticket stays open.
+- Skipped: steamer placement tried and marked `[!]` (counters are hidden from the hero camera); button discoverability needed no change (hidden by design, ticket closed); every "(Needs: vibe round 1)" ticket held; relic placement and relic ripple blocked on relic.glb. Model tickets used: 2 of 3. Stopped at 7 of 9 because no unblocked ticket was left worth a run. No rate-limit stop.
+- Deploy checks: success for every pushed commit checked (beam, both meshopt commits, caption, ruin arch, far ruins); the wip commit is checked after push.
+- Notes: checkout was shallow, unshallowed; port 3000 cleared with fuser since lsof missed the server once.
+
+## 2026-12-23 (run started 21:28 ET, planned 1, made 1)
+- feat: (model) relic.glb, 1,600 triangles. Builder opus, 3 builder rounds (20 to 22 from the saved round 8), 1 critic pass this run, avg 7.67 (8/8/8/7/8/7), APPROVE; code critic approved. Saved wip copy removed.
+- Skipped: every "(Needs: vibe round 1)" ticket held; relic placement and ripple tickets are now unblocked for a later run. Model tickets used: 1 of 3. No rate-limit stop.
+- Notes: checkout was shallow, unshallowed. Deploy check below.
+
+## 2026-12-25 (run started 21:28 ET, planned 8, made 8)
+- feat: BeamRelic.tsx floats relic.glb at the base of the beam (spin 0.2 rad/s, bob 0.06). Shipped without its own point light because the scene already has four (code critic rejected the fifth); emissive core only. Artist change mode approved 7.50.
+- feat: relic click fires a mint ripple ring (code approved; artist rejected once for a faint grey ring, fixed with toneMapped off, thicker tube, opacity 1; approved 7.67).
+- feat: relic click cycles the beam tint mint, ice, violet via new src/lib/relicTint.ts (code approved; artist 7.67).
+- docs: controls help line for the relic (code approved).
+- feat: PitchConfetti.tsx, 18 instanced tetrahedra at the goal end after a kick (code rejected once for missing frustumCulled false, fixed; artist 7.50, evidence was a forced still).
+- docs: refill backlog with 6 small relic polish tickets.
+- feat: pointer cursor over the relic (code approved).
+- style: ripple ease-out growth, full opacity for the first third (code approved; no artist review, motion curve only).
+- Skipped: every "(Needs: vibe round 1)" ticket held; (model) tickets not taken. Ripple ticket was split into ripple, tint and help tickets to stay under the line limit. No rate-limit stop.
+- Notes: checkout was a shallow detached HEAD, unshallowed and reset to origin/main. Deploy checks: earlier commits success; the last ones checked after push.

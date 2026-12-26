@@ -19,8 +19,15 @@ import { markSceneReady } from "@/lib/sceneReady";
 import CloudLayer from "./CloudLayer";
 import FootballIsland from "./FootballIsland";
 import HubHover from "./scene/HubHover";
+import CrystalBeam from "./scene/CrystalBeam";
+import BeamMotes from "./scene/BeamMotes";
+import RelicBeam from "./scene/RelicBeam";
+import FarRuins from "./scene/FarRuins";
+import BeamRelic from "./scene/BeamRelic";
 import HeroCrystal from "./scene/HeroCrystal";
+import HubDust from "./scene/HubDust";
 import CameraRig from "./scene/CameraRig";
+import HubCineCamera from "./scene/HubCineCamera";
 import Island from "./scene/Island";
 import ModelErrorBoundary from "./ModelErrorBoundary";
 import IslandLabels from "./IslandLabels";
@@ -100,9 +107,25 @@ export default function Scene() {
             <IslandHit id="hub">
               <HubHover>
                 <HeroCrystal />
-                <Island />
+                <CrystalBeam />
+                <BeamMotes />
+                <Island>
+                  <Guarded>
+                    <HubCineCamera />
+                  </Guarded>
+                </Island>
               </HubHover>
             </IslandHit>
+            <HubDust />
+            <Guarded>
+              <RelicBeam />
+            </Guarded>
+            <Guarded>
+              <BeamRelic />
+            </Guarded>
+            <Guarded>
+              <FarRuins />
+            </Guarded>
             <Satellites>
               <IslandRing />
               <IslandLabels />

@@ -2,12 +2,22 @@
 
 import { useEffect, useRef } from "react";
 import { Html } from "@react-three/drei";
-import { Vector3, type Group } from "three";
+import { Vector3, type Camera, type Group, type Object3D } from "three";
 import { STOPS } from "@/lib/islands";
 import { registerAnchor, registerStop } from "@/lib/focus";
 
+const _v = new Vector3();
+// Same projection as drei's default, then the centre is clamped so the chip stays 8 px inside the viewport.
+function clampToView(obj: Object3D, camera: Camera, size: { width: number; height: number }, chip: HTMLElement | null): [number, number] {
+  const p = _v.setFromMatrixPosition(obj.matrixWorld).project(camera);
+  const half = (chip?.offsetWidth ?? 0) / 2 + 8;
+  const x = (p.x * size.width) / 2 + size.width / 2;
+  return [Math.min(Math.max(x, half), size.width - half), (-p.y * size.height) / 2 + size.height / 2];
+}
+
 function Label({ id, name, position, lift }: { id: string; name: string; position: [number, number, number]; lift: number }) {
   const ref = useRef<Group>(null);
+  const chip = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const a = registerStop(id, () => ref.current?.getWorldPosition(new Vector3()) ?? new Vector3());
     // The island top sits `lift` below the label, in the satellites' scaled space.
@@ -25,8 +35,8 @@ function Label({ id, name, position, lift }: { id: string; name: string; positio
   }, [id, lift]);
   return (
     <group ref={ref} position={position}>
-      <Html center zIndexRange={[10, 0]} style={{ pointerEvents: "none" }}>
-        <span className="label-chip whitespace-nowrap font-mono text-[11px] text-[var(--accent)] [text-shadow:0_0_6px_#000]">{name}</span>
+      <Html center zIndexRange={[10, 0]} style={{ pointerEvents: "none" }} calculatePosition={(o, c, sz) => clampToView(o, c, sz, chip.current)}>
+        <span ref={chip} className="label-chip whitespace-nowrap font-mono text-[11px] max-[479px]:text-[10px] text-[var(--accent)] [text-shadow:0_0_6px_#000] max-[479px]:[text-shadow:0_0_4px_rgba(10,11,16,0.8),0_1px_2px_rgba(10,11,16,0.8)]">{name}</span>
       </Html>
     </group>
   );
