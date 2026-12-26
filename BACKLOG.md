@@ -6,6 +6,14 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 
 **Current theme: Sci-fi ruins, floating relics and a light beam (week of 2026-12-21; space-fantasy mood only, no game symbols, glyphs, creatures or maps). Cinematography tickets stay open but held by the vibe round; Football and Racing stay open.**
 
+## Refill 2026-12-25 (sci-fi relic polish, small)
+- [ ] Relic cursor: in `BeamRelic.tsx` use drei `useCursor` so the pointer becomes a hand while hovering the relic
+- [ ] Relic ripple easing: in `BeamRelic.tsx` grow the ring with an ease-out curve (`1 - (1 - p) ** 3`) and hold full opacity for the first third before fading, so it does not look linear
+- [ ] Violet beam weight: in `relicTint.ts` lighten the violet step toward `#8b5cff` (blend `PALETTE.violet` with `PALETTE.ice` about 25 percent) so all three beam tints carry similar glow
+- [ ] Beam footprint: add a faint flat mint disc (additive, 0.1 opacity, radius about 0.35) at the base of the beam under the relic, in a new `BeamFootprint.tsx`, static under reduced motion
+- [ ] Third far ruin: add a smaller third arch to `FarRuins.tsx` at about `[0.6, 3.2, -7.5]`, scale 0.35, own phase
+- [ ] Beam motes tint: make `BeamMotes.tsx` motes follow `getTint()` from `relicTint.ts` so the dust matches the beam color
+
 ## Review 2026-12-20 visual (small, do after Priority)
 - [x] Timeline caption: set the week 8 `caption` in `public/snapshots/index.json` to one line (about 80 chars) like "Walkable hub with a traveler, floating arena islands, a project viewer and a 3D loader."
 - [x] (2026-12-22: no change needed, hiding is by design: `globals.css` clips the five pills to `clip-path: inset(50%)` after load because the window buttons now live in the hub; they show on keyboard focus) Button discoverability: the `◆ about`, `◆ projects`, `◆ contact`, `◆ settings` and `◆ help` buttons exist in the DOM but are not visible in 1280x800 shots at 25 s. Find the cause (opacity, transform or z-index on their wrapper); if they are meant to show, fix it; if they are meant to wait for the pointer, fade them to 60 percent after 6 s idle
