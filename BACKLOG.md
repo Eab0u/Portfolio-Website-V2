@@ -4,7 +4,7 @@ Status: `[ ]` todo, `[~]` in progress, `[x]` done, `[!]` blocked (reason after i
 Each ticket is ONE small problem (about 30 to 50 changed lines). Take the top unchecked ticket that fits the current theme. If none fit, take the top unchecked ticket. Reviewers add new tickets at the top.
 Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before planning new tickets.
 
-**Current theme: Sci-fi ruins, floating relics and a light beam (week of 2026-12-21; space-fantasy mood only, no game symbols, glyphs, creatures or maps). Cinematography, Football and Racing tickets stay open.**
+**Current theme: Racing district, pit lane and a sense of speed (week of 2026-12-28; original shapes and palette only, no team colors, numbers, sponsor marks or real circuits). Cinematography, Football and Sci-fi tickets stay open.**
 
 ## Refill 2026-12-25 (sci-fi relic polish, small)
 - [x] Relic cursor: in `BeamRelic.tsx` use drei `useCursor` so the pointer becomes a hand while hovering the relic
@@ -63,6 +63,23 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Make the `/dev/model-preview` lights neutral so palette colors show true: warm white sun (`#fff4e0`), neutral fill (`#e8ecff`) at lower intensity, ambient up a little. The old orange sun and blue fill shifted mint toward teal and caused model rejections.
 - [x] Replace the percent counter in the preloader with a small looping loading animation (a spinning faceted crystal made of CSS or a tiny R3F mesh, palette colors only). Keep the auto fade out.
 
+
+## Review 2026-12-27 (code review fixes, small, do after Priority)
+- [ ] Lint: in `PitchConfetti.tsx` line 26 add the missing `reduced` dependency to the `useEffect` (or read it from a ref) so `npm run lint` is clean; confetti must still fire once per kick
+- [ ] Perf: run `npx gltf-transform meshopt` on `ruin-arch.glb`, `relic.glb`, `cine-camera.glb` and `steamer.glb` only; check `/dev/model-preview` and the 1280 px hero shot, keep a file only if it looks identical, log before and after sizes
+- [ ] Perf: run the same meshopt compression on `race-car.glb`, `palm.glb`, `hub-signboard.glb`, `island.glb` and `hub-mailbox.glb`; check the hub, racing and volleyball play views, revert any file that changes look or fails to load
+- [ ] Place `steamer.glb` in `MarketArena.tsx` on a counter or crate the play camera sees from the front (measure bounds first, the header says 1.0 tall but it is 0.54); check 1280 and 390 px shots for no overlap with plates
+- [ ] A11y: add a visually hidden button (focus ring visible, label "Change the beam color") in a new `RelicKey.tsx` that calls `cycleTint()` from `relicTint.ts`, rendered next to the help button; no new dependency
+- [ ] Docs: when `public/snapshots/index.json` has the week 10 entry, set its one line `caption` (2026-12-21 week: light beam, floating relic you can click, far ruins, goal confetti); skip if the entry is not there yet
+
+## Week of 2026-12-28 theme: Racing district, pit lane and a sense of speed (original shapes and palette only, no team colors, numbers, sponsor marks or real circuits)
+- [ ] (model) Pit garage (`pit-garage.glb`): ONE open-front garage with a sloped roof, two bays, a mint light strip and a sun-yellow canopy edge, in `PALETTE` ice, violet and coral value steps (never grey), under 3k triangles, no signage text or marks
+- [ ] (model) Start light gantry (`light-gantry.glb`): ONE arch over the track with five round lamps in a row (offWhite housings, emissive coral), faceted pylons in violet steps, under 2k triangles, no marks
+- [ ] Best lap kept: in `Timer.tsx` save the best lap to `localStorage` (wrapped in try/catch) and load it on mount so the best time survives a reload; show it as "best" from the first frame
+- [ ] Speed lines: new `SpeedLines.tsx` with 24 instanced thin ice quads streaming past the camera while `car.speed` is above 70 percent of top speed, wrapped by modulo, no per-frame allocation; none under reduced motion
+- [ ] Grass dust: new `GrassDust.tsx` with 12 instanced sand tetrahedra puffing behind the car while `ratio()` is outside `LO` to `HI` and the car moves, fading over 0.5 s; none under reduced motion
+- [ ] (Needs: pit-garage.glb) Place the pit garage beside the start line, just outside the tire fence near `START` in `track.ts`, scale so it is about the height of the car times 3, in `RacingArena.tsx` inside the existing `Suspense`
+- [ ] (Needs: light-gantry.glb) Place the gantry over the start line in `RacingArena.tsx`, and flash the five lamps one by one (0.3 s apart) when the car first moves; static lit lamps under reduced motion
 
 ## Review 2026-12-20 (code review fixes, small, do after Priority)
 - [x] (2026-12-22: 651 KB to about 251 KB each, four files; /dev/model-preview renders matched the old files) Perf: run `npx gltf-transform meshopt` (the `compress:models` command) on the four `public/models/arena-island*.glb` files only (651 KB each), then take a play-mode shot of each island palette and compare with the old build; keep the GLBs only if they look identical, and log before and after sizes
@@ -359,10 +376,8 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Add a penalty shootout toy (aim and shoot with the pointer)
 
 ## Racing district (generic circuit)
-- [ ] Add a lap timer and best lap saved in state
 - [ ] Add speed lines when the car passes the camera
 - [ ] Add a pit building with a small light gantry
-- [ ] Let the player drive the car with WASD
 
 ## Volleyball district
 - [x] Add a sand court island with a net
