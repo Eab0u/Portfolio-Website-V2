@@ -7,7 +7,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 **Current theme: Racing district, pit lane and a sense of speed (week of 2026-12-28; original shapes and palette only, no team colors, numbers, sponsor marks or real circuits). Cinematography, Football and Sci-fi tickets stay open.**
 
 ## Review 2026-12-27 visual (small, do after Priority)
-- [ ] Label collision: in `IslandLabels.tsx` raise the Racing and Football label anchors about 0.25 units above their island tops so the text no longer draws over the track and pitch at the 1280 px hero view
+- [x] Label collision: in `IslandLabels.tsx` raise the Racing and Football label anchors about 0.25 units above their island tops so the text no longer draws over the track and pitch at the 1280 px hero view
 - [ ] Mobile labels: below 480 px stagger Racing and Football labels (Racing up 14 px, Football down 14 px) so they stop overlapping each other at 390 px
 - [ ] Title on focus: in `TitleReveal.tsx` fade the name block to 0.25 opacity (0.4 s) while an island is focused and restore it on back to hub; no change under reduced motion beyond an instant swap
 - [ ] Mobile title size: below 480 px cap the hero name at about 28 px with tighter line height so the two lines take under 20 percent of the height
