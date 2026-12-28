@@ -367,3 +367,15 @@ Newest entries at the bottom.
 - style: ripple ease-out growth, full opacity for the first third (code approved; no artist review, motion curve only).
 - Skipped: every "(Needs: vibe round 1)" ticket held; (model) tickets not taken. Ripple ticket was split into ripple, tint and help tickets to stay under the line limit. No rate-limit stop.
 - Notes: checkout was a shallow detached HEAD, unshallowed and reset to origin/main. Deploy checks: earlier commits success; the last ones checked after push.
+
+## 2026-12-27 (run started 21:28 ET, planned 7, made 7)
+- feat: RacingStreaks.tsx, 10 ice streaks circling the racing island (code approved; artist change mode 7.67).
+- feat: best racing lap saved to localStorage (code rejected once: best not shown before first move; fixed, approved).
+- feat: SpeedLines.tsx in the racing arena (code approved; no artist review, a play-view screenshot could not be captured reliably under software GL).
+- feat: GrassDust.tsx sand puffs off the asphalt (code approved; no artist review, same reason).
+- fix: PitchConfetti `reduced` dependency, lint now clean (code approved).
+- style: Racing and Football labels lifted 0.25 via `lift` (code approved, artist 7.67). Note: focus camera stop for those two sits 0.25 higher.
+- feat: TramDashes.tsx dashed center line (code approved; artist 7.67).
+- Skipped: no open Priority tickets; (model) tickets not taken (pit garage, light gantry stay open). No rate-limit stop.
+- Deploy checks: success for all 7 commits.
+- Notes: checkout was a detached HEAD and shallow, fixed. The week plan day 2026-12-26 (7 commits) is still `pending` and was missed. This bookkeeping went into a separate commit because the last feature commit was already pushed.
