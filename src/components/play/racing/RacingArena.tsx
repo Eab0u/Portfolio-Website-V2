@@ -6,6 +6,7 @@ import { useFrame } from "@react-three/fiber";
 import { car, resetCar } from "@/lib/drive";
 import { cam } from "@/lib/play";
 import Course from "./Course";
+import GrassDust from "./GrassDust";
 import RaceCar from "./RaceCar";
 import SpeedLines from "./SpeedLines";
 import Timer from "./Timer";
@@ -34,6 +35,7 @@ export default function RacingArena() {
           <RaceCar />
         </Suspense>
       </ModelErrorBoundary>
+      <GrassDust />
       <SpeedLines />
       <Timer />
     </group>
