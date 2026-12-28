@@ -36,6 +36,7 @@ import MarketIsland from "./MarketIsland";
 import PointerLight from "./PointerLight";
 import Particles from "./Particles";
 import RacingIsland from "./RacingIsland";
+import RacingStreaks from "./scene/RacingStreaks";
 import Stars from "./Stars";
 import Sun from "./Sun";
 import TramLoop from "./TramLoop";
@@ -139,6 +140,7 @@ export default function Scene() {
                   <RacingIsland />
                 </IslandHit>
               </Guarded>
+              <RacingStreaks />
               <Guarded>
                 <IslandHit id="football">
                   <FootballIsland />

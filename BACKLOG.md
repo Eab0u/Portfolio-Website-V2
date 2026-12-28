@@ -12,7 +12,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Title on focus: in `TitleReveal.tsx` fade the name block to 0.25 opacity (0.4 s) while an island is focused and restore it on back to hub; no change under reduced motion beyond an instant swap
 - [ ] Mobile title size: below 480 px cap the hero name at about 28 px with tighter line height so the two lines take under 20 percent of the height
 - [ ] Timeline layout: on `/timeline` reduce the gap between the 3D carousel and the card strip by about 120 px, and add a 40 px right edge fade mask on the card strip so cards stop clipping hard
-- [ ] Racing speed cue: new `RacingStreaks.tsx` with 10 instanced thin ice quads drifting around the racing island at hero view, wrapped by modulo, no per-frame allocation, static under reduced motion
+- [x] Racing speed cue: new `RacingStreaks.tsx` with 10 instanced thin ice quads drifting around the racing island at hero view, wrapped by modulo, no per-frame allocation, static under reduced motion
 - [ ] Ribbon dashes: in `TramLoop.tsx` add a dashed ice center line (about 40 instanced thin quads along the ribbon) so the ribbon reads as a road and gives scale; keep the mint edge
 - [ ] Relic hover hint: at the hero view make the far relic under the mint beam scale to 1.15 on pointer hover with `useCursor` pointer, so the sci-fi pieces reward a hover; none under reduced motion
 
