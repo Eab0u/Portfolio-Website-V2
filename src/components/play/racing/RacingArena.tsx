@@ -7,6 +7,7 @@ import { car, resetCar } from "@/lib/drive";
 import { cam } from "@/lib/play";
 import Course from "./Course";
 import RaceCar from "./RaceCar";
+import SpeedLines from "./SpeedLines";
 import Timer from "./Timer";
 import { HI, LO, START, ratio } from "./track";
 
@@ -33,6 +34,7 @@ export default function RacingArena() {
           <RaceCar />
         </Suspense>
       </ModelErrorBoundary>
+      <SpeedLines />
       <Timer />
     </group>
   );
