@@ -23,7 +23,11 @@ export default function PitchConfetti({ w, goals }: { w: number; goals: number }
   useLayoutEffect(() => {
     COLORS.forEach((c, k) => { for (let i = k; i < N; i += COLORS.length) ref.current?.setColorAt(i, new Color(c)); });
   }, [reduced]);
-  useEffect(() => { if (goals > 0 && !reduced) t.current = -DELAY; }, [goals]);
+  const fired = useRef(0); // the goals count already celebrated, so a reduced-motion change never re-fires it
+  useEffect(() => {
+    if (goals > fired.current && !reduced) t.current = -DELAY;
+    fired.current = goals;
+  }, [goals, reduced]);
   useFrame((_, dt) => {
     const m = ref.current;
     if (!m || t.current >= LIFE) return void (m && (m.visible = false));
