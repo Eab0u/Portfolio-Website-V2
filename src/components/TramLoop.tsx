@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef } from "react";
 import { Object3D, type InstancedMesh } from "three";
 import { PALETTE } from "@/lib/palette";
 import { TRAM_R, TRAM_SQUASH } from "@/lib/tram";
+import TramDashes from "./TramDashes";
 import TramCar from "./TramCar";
 import TramStations from "./TramStations";
 
@@ -39,6 +40,7 @@ export default function TramLoop() {
         <boxGeometry args={[0.5, 0.03, 0.12]} />
         <meshStandardMaterial color={PALETTE.sand} flatShading />
       </instancedMesh>
+      <TramDashes />
       <TramStations />
       <TramCar />
     </group>
