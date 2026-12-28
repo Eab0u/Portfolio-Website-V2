@@ -94,5 +94,17 @@
     "summary": "",
     "caption": "A ruin arch, a floating relic, a mint light beam and an indigo-tinted tram ribbon.",
     "deploymentUrl": null
+  },
+  {
+    "week": 10,
+    "date": "2026-12-28",
+    "image": "/snapshots/week-10.png",
+    "sha": "5be2783",
+    "commits": 31,
+    "added": 1456,
+    "removed": 153,
+    "summary": "",
+    "caption": "",
+    "deploymentUrl": null
   }
 ]
