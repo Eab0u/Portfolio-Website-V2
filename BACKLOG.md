@@ -84,7 +84,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 
 ## Week of 2026-12-28 theme: Racing district, pit lane and a sense of speed (original shapes and palette only, no team colors, numbers, sponsor marks or real circuits)
 - [x] (model) (approved 2026-12-29, artist critic APPROVE avg 7.50, builder opus, 1 pass) Pit garage (`pit-garage.glb`): ONE open-front garage with a sloped roof, two bays, a mint light strip and a sun-yellow canopy edge, in `PALETTE` ice, violet and coral value steps (never grey), under 3k triangles, no signage text or marks
-- [ ] (model) Start light gantry (`light-gantry.glb`): ONE arch over the track with five round lamps in a row (offWhite housings, emissive coral), faceted pylons in violet steps, under 2k triangles, no marks
+- [x] (model) (approved 2026-12-29, artist critic APPROVE avg 7.67 on round 5 after one reject at 7.33, builder opus) Start light gantry (`light-gantry.glb`): ONE arch over the track with five round lamps in a row (offWhite housings, emissive coral), faceted pylons in violet steps, under 2k triangles, no marks
 - [x] Best lap kept: in `Timer.tsx` save the best lap to `localStorage` (wrapped in try/catch) and load it on mount so the best time survives a reload; show it as "best" from the first frame
 - [x] Speed lines: new `SpeedLines.tsx` with 24 instanced thin ice quads streaming past the camera while `car.speed` is above 70 percent of top speed, wrapped by modulo, no per-frame allocation; none under reduced motion
 - [x] Grass dust: new `GrassDust.tsx` with 12 instanced sand tetrahedra puffing behind the car while `ratio()` is outside `LO` to `HI` and the car moves, fading over 0.5 s; none under reduced motion
