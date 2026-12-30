@@ -7,6 +7,7 @@ import { car, resetCar } from "@/lib/drive";
 import { cam } from "@/lib/play";
 import Course from "./Course";
 import GrassDust from "./GrassDust";
+import PitGarage from "./PitGarage";
 import RaceCar from "./RaceCar";
 import SpeedLines from "./SpeedLines";
 import Timer from "./Timer";
@@ -33,6 +34,7 @@ export default function RacingArena() {
         <Suspense fallback={null}>
           <Course />
           <RaceCar />
+          <PitGarage />
         </Suspense>
       </ModelErrorBoundary>
       <GrassDust />

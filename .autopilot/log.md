@@ -379,3 +379,12 @@ Newest entries at the bottom.
 - Skipped: no open Priority tickets; (model) tickets not taken (pit garage, light gantry stay open). No rate-limit stop.
 - Deploy checks: success for all 7 commits.
 - Notes: checkout was a detached HEAD and shallow, fixed. The week plan day 2026-12-26 (7 commits) is still `pending` and was missed. This bookkeeping went into a separate commit because the last feature commit was already pushed.
+
+## 2026-12-29 (run started 21:28 ET, planned 3, made 3)
+- New week plan rolled (week of 2026-12-28): 12-29 x3, 12-30 x10, 01-01 x5, 01-02 x1, 01-03 x9.
+- feat: (model) pit-garage.glb, 2,958 triangles. Builder opus, 4 builder rounds, 1 critic pass, avg 7.50 (7/8/8/7/8/7), APPROVE; code critic approved.
+- feat: (model) light-gantry.glb, 1,864 triangles, lamps named Lamp0 to Lamp4. Builder opus, 5 builder rounds, 2 critic passes, avgs 7.33 (reject) then 7.67 (8/8/8/8/7/7), APPROVE; code critic approved.
+- feat: PitGarage.tsx places the garage beside the start line (code approved; no artist review, a play-view screenshot could not be captured reliably under software GL).
+- Skipped: gantry placement ticket not reached (plan was 3). Model tickets used: 2 of 3. No rate-limit stop.
+- Deploy checks: commit 1 success; commits 2 and 3 checked after push.
+- Notes: checkout was shallow, unshallowed. Commit trailers use the CLAUDE.md form.
