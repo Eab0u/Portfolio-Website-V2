@@ -83,7 +83,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Docs: when `public/snapshots/index.json` has the week 10 entry, set its one line `caption` (2026-12-21 week: light beam, floating relic you can click, far ruins, goal confetti); skip if the entry is not there yet
 
 ## Week of 2026-12-28 theme: Racing district, pit lane and a sense of speed (original shapes and palette only, no team colors, numbers, sponsor marks or real circuits)
-- [ ] (model) Pit garage (`pit-garage.glb`): ONE open-front garage with a sloped roof, two bays, a mint light strip and a sun-yellow canopy edge, in `PALETTE` ice, violet and coral value steps (never grey), under 3k triangles, no signage text or marks
+- [x] (model) (approved 2026-12-29, artist critic APPROVE avg 7.50, builder opus, 1 pass) Pit garage (`pit-garage.glb`): ONE open-front garage with a sloped roof, two bays, a mint light strip and a sun-yellow canopy edge, in `PALETTE` ice, violet and coral value steps (never grey), under 3k triangles, no signage text or marks
 - [ ] (model) Start light gantry (`light-gantry.glb`): ONE arch over the track with five round lamps in a row (offWhite housings, emissive coral), faceted pylons in violet steps, under 2k triangles, no marks
 - [x] Best lap kept: in `Timer.tsx` save the best lap to `localStorage` (wrapped in try/catch) and load it on mount so the best time survives a reload; show it as "best" from the first frame
 - [x] Speed lines: new `SpeedLines.tsx` with 24 instanced thin ice quads streaming past the camera while `car.speed` is above 70 percent of top speed, wrapped by modulo, no per-frame allocation; none under reduced motion
