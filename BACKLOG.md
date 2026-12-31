@@ -89,7 +89,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Speed lines: new `SpeedLines.tsx` with 24 instanced thin ice quads streaming past the camera while `car.speed` is above 70 percent of top speed, wrapped by modulo, no per-frame allocation; none under reduced motion
 - [x] Grass dust: new `GrassDust.tsx` with 12 instanced sand tetrahedra puffing behind the car while `ratio()` is outside `LO` to `HI` and the car moves, fading over 0.5 s; none under reduced motion
 - [x] (Needs: pit-garage.glb) Place the pit garage beside the start line, just outside the tire fence near `START` in `track.ts`, scale so it is about the height of the car times 3, in `RacingArena.tsx` inside the existing `Suspense`
-- [ ] (Needs: light-gantry.glb) Place the gantry over the start line in `RacingArena.tsx`, and flash the five lamps one by one (0.3 s apart) when the car first moves; static lit lamps under reduced motion
+- [x] (Needs: light-gantry.glb) Place the gantry over the start line in `RacingArena.tsx`, and flash the five lamps one by one (0.3 s apart) when the car first moves; static lit lamps under reduced motion
 
 ## Review 2026-12-20 (code review fixes, small, do after Priority)
 - [x] (2026-12-22: 651 KB to about 251 KB each, four files; /dev/model-preview renders matched the old files) Perf: run `npx gltf-transform meshopt` (the `compress:models` command) on the four `public/models/arena-island*.glb` files only (651 KB each), then take a play-mode shot of each island palette and compare with the old build; keep the GLBs only if they look identical, and log before and after sizes
