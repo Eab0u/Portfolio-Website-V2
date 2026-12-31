@@ -15,6 +15,9 @@ function clampToView(obj: Object3D, camera: Camera, size: { width: number; heigh
   return [Math.min(Math.max(x, half), size.width - half), (-p.y * size.height) / 2 + size.height / 2];
 }
 
+// Below 480 px the Racing and Football chips would overlap, so they slide 14 px apart.
+const STAGGER: Record<string, string> = { racing: "max-[479px]:-translate-y-[14px]", football: "max-[479px]:translate-y-[14px]" };
+
 function Label({ id, name, position, lift }: { id: string; name: string; position: [number, number, number]; lift: number }) {
   const ref = useRef<Group>(null);
   const chip = useRef<HTMLSpanElement>(null);
@@ -36,7 +39,7 @@ function Label({ id, name, position, lift }: { id: string; name: string; positio
   return (
     <group ref={ref} position={position}>
       <Html center zIndexRange={[10, 0]} style={{ pointerEvents: "none" }} calculatePosition={(o, c, sz) => clampToView(o, c, sz, chip.current)}>
-        <span ref={chip} className="label-chip whitespace-nowrap font-mono text-[11px] max-[479px]:text-[10px] text-[var(--accent)] [text-shadow:0_0_6px_#000] max-[479px]:[text-shadow:0_0_4px_rgba(10,11,16,0.8),0_1px_2px_rgba(10,11,16,0.8)]">{name}</span>
+        <span ref={chip} className={`label-chip inline-block ${STAGGER[id] ?? ""} whitespace-nowrap font-mono text-[11px] max-[479px]:text-[10px] text-[var(--accent)] [text-shadow:0_0_6px_#000] max-[479px]:[text-shadow:0_0_4px_rgba(10,11,16,0.8),0_1px_2px_rgba(10,11,16,0.8)]`}>{name}</span>
       </Html>
     </group>
   );
