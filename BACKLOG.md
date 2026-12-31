@@ -80,7 +80,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Perf: run the same meshopt compression on `race-car.glb`, `palm.glb`, `hub-signboard.glb`, `island.glb` and `hub-mailbox.glb`; check the hub, racing and volleyball play views, revert any file that changes look or fails to load
 - [ ] Place `steamer.glb` in `MarketArena.tsx` on a counter or crate the play camera sees from the front (measure bounds first, the header says 1.0 tall but it is 0.54); check 1280 and 390 px shots for no overlap with plates
 - [x] A11y: add a visually hidden button (focus ring visible, label "Change the beam color") in a new `RelicKey.tsx` that calls `cycleTint()` from `relicTint.ts`, rendered next to the help button; no new dependency
-- [ ] Docs: when `public/snapshots/index.json` has the week 10 entry, set its one line `caption` (2026-12-21 week: light beam, floating relic you can click, far ruins, goal confetti); skip if the entry is not there yet
+- [x] Docs: when `public/snapshots/index.json` has the week 10 entry, set its one line `caption` (2026-12-21 week: light beam, floating relic you can click, far ruins, goal confetti); skip if the entry is not there yet
 
 ## Week of 2026-12-28 theme: Racing district, pit lane and a sense of speed (original shapes and palette only, no team colors, numbers, sponsor marks or real circuits)
 - [x] (model) (approved 2026-12-29, artist critic APPROVE avg 7.50, builder opus, 1 pass) Pit garage (`pit-garage.glb`): ONE open-front garage with a sloped roof, two bays, a mint light strip and a sun-yellow canopy edge, in `PALETTE` ice, violet and coral value steps (never grey), under 3k triangles, no signage text or marks

@@ -388,3 +388,18 @@ Newest entries at the bottom.
 - Skipped: gantry placement ticket not reached (plan was 3). Model tickets used: 2 of 3. No rate-limit stop.
 - Deploy checks: commit 1 success; commits 2 and 3 checked after push.
 - Notes: checkout was shallow, unshallowed. Commit trailers use the CLAUDE.md form.
+
+## 2026-12-30 (run started 21:28 ET, planned 10, made 10)
+- feat: LightGantry.tsx over the start line, five lamps light 0.3 s apart on first move, lit under reduced motion (code approved; no artist review, play view not captured under software GL).
+- style: Racing and Football labels staggered 14 px apart below 480 px (code approved; no artist review, shot tool is fixed at 1280 px).
+- feat: TitleReveal dims to 0.25 while an island is focused (code approved).
+- style: hero name capped at 28 px below 480 px (code approved).
+- style: /timeline career strip tucked up 100 px with a 40 px right fade (code rejected once: mask clipped the focus ring, fixed by moving it to a wrapper, approved; artist change mode 7.67 on the first version).
+- style: violet beam tint lightened 25 percent toward ice, #8f7fff (code approved; palette violet was already #8b5cff).
+- feat: third far ruin arch (code approved; artist 7.50, optional polish: it overlaps the crystal tips, move x to about 1.5).
+- feat: relic scales to 1.15 on hover (code approved).
+- feat: RelicKey.tsx keyboard button for the beam color (code approved).
+- docs: week 10 caption set (code approved).
+- Skipped: Beam motes tint (the motes sit in the crystal beam, not the relic beam, so following the relic tint would mismatch; ticket needs rewording). No (model) tickets taken. No rate-limit stop.
+- Deploy checks: see below.
+- Notes: checkout was shallow, unshallowed. A stale `next start` on port 3000 served old chunks once (fuser -k works; lsof -ti did not stop it).
