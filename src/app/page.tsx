@@ -3,6 +3,7 @@ import CursorDot from "@/components/CursorDot";
 import Letterbox from "@/components/Letterbox";
 import Preloader from "@/components/Preloader";
 import HelpButton from "@/components/HelpButton";
+import RelicKey from "@/components/RelicKey";
 import ContactButton from "@/components/ContactButton";
 import IslandSwipe from "@/components/IslandSwipe";
 import IslandKeys from "@/components/IslandKeys";
@@ -30,6 +31,7 @@ export default function Home() {
       <CursorDot />
       <div className="chrome">
         <HelpButton />
+        <RelicKey />
         <ContactButton />
         <AboutButton />
         <ProjectsButton />
