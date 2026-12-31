@@ -3,12 +3,13 @@
 import { useMemo, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useCursor, useGLTF } from "@react-three/drei";
-import { AdditiveBlending, type Group, type Mesh, type MeshBasicMaterial } from "three";
+import { AdditiveBlending, MathUtils, type Group, type Mesh, type MeshBasicMaterial } from "three";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PALETTE } from "@/lib/palette";
 import { cycleTint } from "@/lib/relicTint";
 
 const BASE_Y = -0.9;
+const SCALE = 0.35;
 
 useGLTF.preload("/models/relic.glb");
 
@@ -30,6 +31,7 @@ export default function BeamRelic() {
     if (g && !reduced) {
       g.rotation.y += dt * 0.2;
       g.position.y = BASE_Y + Math.sin(state.clock.elapsedTime * 1.2) * 0.06;
+      g.scale.setScalar(MathUtils.damp(g.scale.x, hover ? SCALE * 1.15 : SCALE, 10, dt)); // hover hint
     }
     // Click ripple: a ring grows 0.2 to 1 (ease-out) and fades over 0.6 s. Reduced motion: one 0.2 s flash at a fixed size.
     const r = ring.current, m = ringMat.current;
@@ -40,7 +42,7 @@ export default function BeamRelic() {
     m.opacity = reduced ? 1 - p : Math.min(1, 1.5 * (1 - p)); // full for the first third, then fade out
   });
   return (
-    <group ref={ref} position={[-5.2, BASE_Y, -3]} scale={0.35}
+    <group ref={ref} position={[-5.2, BASE_Y, -3]} scale={SCALE}
       onPointerOver={(e) => { e.stopPropagation(); setHover(true); }}
       onPointerOut={() => setHover(false)}
       onClick={(e) => {

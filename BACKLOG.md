@@ -14,7 +14,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Timeline layout: on `/timeline` reduce the gap between the 3D carousel and the card strip by about 120 px, and add a 40 px right edge fade mask on the card strip so cards stop clipping hard
 - [x] Racing speed cue: new `RacingStreaks.tsx` with 10 instanced thin ice quads drifting around the racing island at hero view, wrapped by modulo, no per-frame allocation, static under reduced motion
 - [x] Ribbon dashes: in `TramLoop.tsx` add a dashed ice center line (about 40 instanced thin quads along the ribbon) so the ribbon reads as a road and gives scale; keep the mint edge
-- [ ] Relic hover hint: at the hero view make the far relic under the mint beam scale to 1.15 on pointer hover with `useCursor` pointer, so the sci-fi pieces reward a hover; none under reduced motion
+- [x] Relic hover hint: at the hero view make the far relic under the mint beam scale to 1.15 on pointer hover with `useCursor` pointer, so the sci-fi pieces reward a hover; none under reduced motion
 
 ## Refill 2026-12-25 (sci-fi relic polish, small)
 - [x] Relic cursor: in `BeamRelic.tsx` use drei `useCursor` so the pointer becomes a hand while hovering the relic
