@@ -43,7 +43,7 @@ export default function Home() {
       <header className="pointer-events-none absolute inset-x-0 bottom-12 text-center">
         <LookHint />
         <TitleReveal>
-          <h1 className="px-4 text-4xl font-semibold tracking-tight text-balance"><ScrambleText text={profile.name.replace("-", "\u2011")} /></h1>
+          <h1 className="px-4 text-4xl max-[479px]:text-[28px] max-[479px]:leading-[1.1] font-semibold tracking-tight text-balance"><ScrambleText text={profile.name.replace("-", "\u2011")} /></h1>
           <p className="mt-2 text-sm opacity-70">{profile.tagline}</p>
         </TitleReveal>
       </header>

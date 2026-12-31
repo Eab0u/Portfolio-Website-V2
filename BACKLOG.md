@@ -10,7 +10,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Label collision: in `IslandLabels.tsx` raise the Racing and Football label anchors about 0.25 units above their island tops so the text no longer draws over the track and pitch at the 1280 px hero view
 - [x] Mobile labels: below 480 px stagger Racing and Football labels (Racing up 14 px, Football down 14 px) so they stop overlapping each other at 390 px
 - [x] Title on focus: in `TitleReveal.tsx` fade the name block to 0.25 opacity (0.4 s) while an island is focused and restore it on back to hub; no change under reduced motion beyond an instant swap
-- [ ] Mobile title size: below 480 px cap the hero name at about 28 px with tighter line height so the two lines take under 20 percent of the height
+- [x] Mobile title size: below 480 px cap the hero name at about 28 px with tighter line height so the two lines take under 20 percent of the height
 - [ ] Timeline layout: on `/timeline` reduce the gap between the 3D carousel and the card strip by about 120 px, and add a 40 px right edge fade mask on the card strip so cards stop clipping hard
 - [x] Racing speed cue: new `RacingStreaks.tsx` with 10 instanced thin ice quads drifting around the racing island at hero view, wrapped by modulo, no per-frame allocation, static under reduced motion
 - [x] Ribbon dashes: in `TramLoop.tsx` add a dashed ice center line (about 40 instanced thin quads along the ribbon) so the ribbon reads as a road and gives scale; keep the mint edge
