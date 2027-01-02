@@ -76,7 +76,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 
 ## Review 2026-12-27 (code review fixes, small, do after Priority)
 - [x] Lint: in `PitchConfetti.tsx` line 26 add the missing `reduced` dependency to the `useEffect` (or read it from a ref) so `npm run lint` is clean; confetti must still fire once per kick
-- [ ] Perf: run `npx gltf-transform meshopt` on `ruin-arch.glb`, `relic.glb`, `cine-camera.glb` and `steamer.glb` only; check `/dev/model-preview` and the 1280 px hero shot, keep a file only if it looks identical, log before and after sizes
+- [x] Perf: run `npx gltf-transform meshopt` on `ruin-arch.glb`, `relic.glb`, `cine-camera.glb` and `steamer.glb` only; check `/dev/model-preview` and the 1280 px hero shot, keep a file only if it looks identical, log before and after sizes
 - [ ] Perf: run the same meshopt compression on `race-car.glb`, `palm.glb`, `hub-signboard.glb`, `island.glb` and `hub-mailbox.glb`; check the hub, racing and volleyball play views, revert any file that changes look or fails to load
 - [ ] Place `steamer.glb` in `MarketArena.tsx` on a counter or crate the play camera sees from the front (measure bounds first, the header says 1.0 tall but it is 0.54); check 1280 and 390 px shots for no overlap with plates
 - [x] A11y: add a visually hidden button (focus ring visible, label "Change the beam color") in a new `RelicKey.tsx` that calls `cycleTint()` from `relicTint.ts`, rendered next to the help button; no new dependency
