@@ -429,7 +429,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [x] Add a `noscript` fallback with links
 - [x] Add a Lighthouse CI config with performance budgets
 - [ ] Add alt text and aria labels to all non-decorative elements
-- [ ] Add a Vitest setup with one test for the content files
+- [x] Add a Vitest setup with one test for the content files
 
 ## Using models in the scene
 - [x] Add a `compress:models` npm script that runs glTF-Transform over `public/models/*.glb` (dev script only). Approved new devDependency for this ticket: `@gltf-transform/cli`

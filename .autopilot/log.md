@@ -403,3 +403,13 @@ Newest entries at the bottom.
 - Skipped: Beam motes tint (the motes sit in the crystal beam, not the relic beam, so following the relic tint would mismatch; ticket needs rewording). No (model) tickets taken. No rate-limit stop.
 - Deploy checks: see below.
 - Notes: checkout was shallow, unshallowed. A stale `next start` on port 3000 served old chunks once (fuser -k works; lsof -ti did not stop it).
+
+## 2027-01-01 (run started 21:28 ET, planned 5, made 5)
+- feat: BeamFootprint.tsx mint glow pool under the relic beam (code approved; artist change mode rejected once at 7.33 because 0.1 opacity read as a smear, revised to 0.28 opacity and radius 0.3, approved 7.83).
+- perf: meshopt on ruin-arch, relic, cine-camera, steamer (314600 to 73676, 184944 to 52048, 262404 to 54920, 320140 to 68952 bytes; code and artist approved; steamer is not placed yet so only checked by inspect).
+- perf: meshopt on race-car, palm, hub-signboard, island, hub-mailbox (429056 to 77424, 338992 to 77976, 281060 to 60784, 274196 to 59344, 263812 to 67184; code and artist approved; hero shot only, play views not captured under software GL).
+- chore: lighthouserc.json with performance budgets (code approved; optional follow-up: ignore .lighthouseci/ in .gitignore).
+- chore: Vitest setup with one content test and a `test` script (code approved).
+- Skipped: Beam motes tint (still needs rewording, motes sit in the crystal beam); steamer placement (needs a play view screenshot that cannot be captured under software GL). No (model) tickets taken. No rate-limit stop.
+- Deploy checks: commit 2 success; others checked after push.
+- Notes: checkout was shallow, unshallowed. Commit trailers use the CLAUDE.md form. Racing tickets "speed lines" and "pit building with gantry" are already shipped but still unchecked in the Racing section.
