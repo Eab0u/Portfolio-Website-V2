@@ -427,7 +427,7 @@ Direction comes from `VISION.md` and `benchmarks/BRIEF.md`. Read both before pla
 - [ ] Memoize shared geometries and materials
 - [x] Add a simple error boundary around the canvas with a text fallback
 - [x] Add a `noscript` fallback with links
-- [ ] Add a Lighthouse CI config with performance budgets
+- [x] Add a Lighthouse CI config with performance budgets
 - [ ] Add alt text and aria labels to all non-decorative elements
 - [ ] Add a Vitest setup with one test for the content files
 
